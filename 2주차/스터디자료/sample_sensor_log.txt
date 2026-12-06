@@ -1,0 +1,18 @@
+# ROKEY 12기 1조 - 로봇 주행 센서 로그 샘플
+# 형식: [HH:MM:SS] SENSOR_ID dist=<값>m status=<상태>
+
+[14:00:01] LIDAR_01 dist=2.45m status=OK
+[14:00:02] LIDAR_01 dist=1.92m status=OK
+[14:00:03] ULTRA_01 dist=1.50m status=OK
+[14:00:04] LIDAR_01 dist=0.48m status=WARN
+[14:00:05] CORRUPTED_LINE_NO_DIST_DATA
+[14:00:06] ULTRA_01 dist=0.32m status=WARN
+[14:00:07] LIDAR_01 dist=-0.50m status=ERR
+[14:00:08] LIDAR_01 dist=1.15m status=OK
+[14:00:09] ULTRA_01 dist=2.10m status=OK
+[14:00:10] LIDAR_01 dist=0.39m status=WARN
+[14:00:11] ULTRA_01 dist=1.78m status=OK
+[14:00:12] LIDAR_01 dist=2.88m status=OK
+[14:00:13] ULTRA_01 dist=not_a_number status=ERR
+[14:00:14] ULTRA_01 dist=0.45m status=WARN
+[14:00:15] LIDAR_01 dist=3.05m status=OK
