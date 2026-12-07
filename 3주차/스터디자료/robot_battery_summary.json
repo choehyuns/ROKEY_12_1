@@ -1,0 +1,7 @@
+{
+  "formula": "y = -14.24x + 100.71",
+  "slope_per_hour": -14.24,
+  "intercept": 100.71,
+  "r_squared": 0.9991,
+  "predicted_battery_at_4_5h": 36.6
+}
