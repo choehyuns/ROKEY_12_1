@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1·2주차 복습 퀴즈</title>
+<meta name="claude:search" content="딥러닝 입문 1·2주차 내용을 점검하는 4지선다 30문항 복습 퀴즈입니다. 문제를 풀고 채점하면 점수, 단원별 정답 수, 다시 볼 단원과 문항별 해설이 나오고, 풀이용 메모장과 공부 목록이 담긴 마크다운 기록 저장 기능이 있습니다. 베이지 바탕에 짙은 갈회색 포인트의 게임 메뉴 같은 탭과 상태 패널 화면입니다. 파이썬, NumPy, PyTorch, 신경망, 손실함수, 회귀와 분류를 다루는 모의고사, 자가진단 시험지입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#CDC8B0;--ink:#4E4B42;--ac:#57544A;--panel:#DAD5BF;--line:rgb(var(--rgb)/.35);--dim:rgb(var(--rgb)/.78);--bad:#A8453A;--code:#C5C0A6;--onac:#DAD4BB;--rgb:78 75 66;--optbg:var(--optbg);--memobg:#E2DEC9;--badbg:var(--badbg)}
+:root.dark{color-scheme:dark;--bg:#26251F;--ink:#D9D3BA;--ac:#CFC8AB;--panel:#302F29;--line:rgb(217 211 186/.28);--dim:rgb(217 211 186/.72);--bad:#E0927F;--code:#1F1E19;--onac:#26251F;--rgb:217 211 186;--optbg:rgb(48 47 41/.8);--memobg:#1F1E19;--badbg:rgb(224 146 127/.14)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:96px}
+body{margin:0;background:var(--bg) repeating-linear-gradient(-58deg,transparent 0 220px,rgb(var(--rgb)/.07) 220px 221px);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+.en{font-family:"Rajdhani","Noto Sans KR",sans-serif;letter-spacing:.08em}
+.dots{height:10px;background:radial-gradient(circle,var(--ac) 1.2px,transparent 1.6px) 0 50%/14px 10px repeat-x;opacity:.55;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+/* top tabs */
+.top{position:sticky;top:0;z-index:15;background:var(--bg)}
+.top .wrap{display:flex;align-items:center;gap:8px;padding-block:10px;overflow-x:auto}
+.tab{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;flex:none;border:1px solid var(--line);background:rgb(var(--rgb)/.06);color:var(--ink);font:600 17px "Rajdhani","Noto Sans KR",sans-serif;letter-spacing:.08em;text-decoration:none;cursor:pointer;border-radius:0}
+.tab::before{content:"";width:10px;height:10px;border:2px solid currentColor;transform:rotate(45deg);flex:none}
+.tab.on,.tab[aria-expanded=true]{background:var(--ac);color:var(--onac);border-color:var(--ac)}
+.tab[aria-disabled=true]{opacity:.4;pointer-events:none}
+.tab:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#clock{margin-left:auto;flex:none;font:600 22px "Rajdhani",sans-serif;letter-spacing:.1em;font-variant-numeric:tabular-nums;padding-left:12px}
+#clock.over,#leftT.over{color:var(--bad)}
+.tbtn button{width:100%;min-height:40px;font-size:15px}.tbtn button:disabled{background:transparent;color:var(--dim);border-color:var(--line);cursor:default}
+/* title */
+.title{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 18px;padding-block:28px 18px}
+h1{margin:0;font:700 clamp(34px,6vw,54px)/1.05 "Rajdhani","Noto Sans KR",sans-serif;letter-spacing:.12em}
+.title p{margin:0;font-size:17px;color:var(--dim)}
+.title p b{color:var(--ac);font-weight:500}
+/* layout */
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start;padding-top:24px}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}aside{order:-1}}
+/* question */
+.q{position:relative;background:rgb(var(--rgb)/.03);border:1px solid var(--line);border-left:4px solid var(--ac);margin:0 0 18px;padding:18px clamp(14px,3vw,24px) 20px}
+.q h3{margin:0 0 4px;font:700 17px/1.55 "Noto Sans KR",sans-serif}
+.num{font:700 20px "Rajdhani",sans-serif;color:var(--ac);margin-right:10px;letter-spacing:.06em}
+.tag{font-size:13px;color:var(--dim);margin:0 0 12px;letter-spacing:.02em}
+pre{background:var(--code);border:1px solid var(--line);padding:12px 14px;margin:8px 0 14px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;color:var(--ink)}
+.opts{display:grid;gap:6px;margin:0;padding:0;border:0}
+.opts label{position:relative;display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:10px 14px 10px 30px;border:1px solid rgb(var(--rgb)/.14);background:var(--optbg);cursor:pointer}
+.opts label::before{content:"";position:absolute;left:11px;top:19px;width:7px;height:7px;border:1.5px solid var(--dim);transform:rotate(45deg)}
+.opts label:hover{border-color:var(--ac)}
+.opts label:has(input:checked){background:var(--ac);color:var(--onac);border-color:var(--ac);font-weight:500}
+.opts label:has(input:checked)::before{background:var(--onac);border-color:var(--onac)}
+.opts input{position:absolute;opacity:0;width:1px;height:1px}
+.opts label:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+.opts code,.q h3 code,.ex code{font:14px ui-monospace,Menlo,Consolas,monospace;background:rgb(var(--rgb)/.1);padding:1px 5px}
+.opts label:has(input:checked) code{background:rgb(218 212 187/.15)}
+.done .opts label{cursor:default}
+.opts label.right{border:2px solid var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}
+.opts label.right::after{content:"정답";margin-left:auto;font-size:13px;font-weight:700;color:var(--ac);flex:none}
+.opts label.right:has(input:checked)::after{color:var(--onac)}
+.opts label.wrong{background:var(--badbg);border:2px solid var(--bad);color:var(--ink)}
+.opts label.wrong::before{border-color:var(--bad);background:var(--bad)}
+.ex{display:none;margin-top:14px;padding:12px 14px;border-top:1px dashed var(--line);font-size:15px;color:var(--ink)}
+.done .ex{display:block}
+.ex b.ok{color:var(--ac)}.ex b.no{color:var(--bad)}
+/* status panel */
+aside{position:sticky;top:84px}
+@media(max-width:900px){aside{position:static}}
+.panel{border:1px solid var(--line);background:var(--panel)}
+#about{margin-bottom:20px}
+#about>summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:14px}#about>summary::-webkit-details-marker{display:none}
+#about>summary small{font:500 13px "Noto Sans KR",sans-serif;letter-spacing:.04em;opacity:.75}
+#about>summary::after{content:"펼치기 ▾";margin-left:auto;font:600 13px "Noto Sans KR",sans-serif;letter-spacing:.04em}#about[open]>summary::after{content:"접기 ▴"}
+#about .body{padding:clamp(18px,3vw,28px)}
+#about h3{font:700 18px "Noto Sans KR",sans-serif;letter-spacing:.14em;margin:34px 0 12px;padding-top:22px;border-top:1px dashed var(--line);display:flex;align-items:center;gap:10px}#about .who+h3{margin-top:22px;padding-top:0;border-top:0}
+#about .chat{margin:34px 0 14px;padding-top:22px;border-top:1px dashed var(--line)}
+#about .chat-h{display:flex;justify-content:space-between;font:700 13px "Rajdhani","Noto Sans KR",sans-serif;letter-spacing:.14em;color:var(--dim);margin-bottom:12px}
+#about .msg-row{display:flex;align-items:flex-end;gap:10px;margin:0 0 10px}
+#about .msg-row.me{justify-content:flex-end;text-align:right}
+#about .av{width:36px;height:36px;flex:none;display:grid;place-items:center;font:700 15px "Noto Sans KR",sans-serif;border:1px solid var(--ac);background:var(--panel);color:var(--ink)}
+#about .me .av{background:var(--ac);color:var(--onac)}
+#about .nm{display:block;font-size:12px;color:var(--dim);margin:0 4px 4px}
+#about p.bub{display:inline-block;margin:0;padding:10px 16px;font-size:16px;font-weight:700;color:var(--ink);letter-spacing:.03em;max-width:32em;text-align:left;line-height:1.5}
+#about .other .bub{background:rgb(var(--rgb)/.1);border:1px solid var(--line);border-radius:2px 16px 16px 16px}
+#about .me .bub{background:var(--ac);color:var(--onac);border-radius:16px 2px 16px 16px}
+#about h3.q{display:flex;width:fit-content;max-width:100%;padding:10px 18px 10px 10px;border:1px solid var(--ac);background:rgb(var(--rgb)/.06);border-radius:0 18px 18px 18px;letter-spacing:.06em;margin-top:34px}#about h3.q::before{display:none}#about .qmark{display:inline-grid;place-items:center;width:28px;height:28px;background:var(--ac);color:var(--onac);font:700 17px "Rajdhani",sans-serif;letter-spacing:0;flex:none}#about h3.q+p.say{margin-left:24px;display:flex;align-items:center;gap:10px;border-left:0;padding-left:0}#about h3.q+p.say::before{content:"A";display:inline-grid;place-items:center;width:28px;height:28px;border:1px solid var(--ac);color:var(--ink);font:700 17px "Rajdhani",sans-serif;letter-spacing:0;flex:none}
+#about h3::before{content:"";width:8px;height:8px;border:2px solid var(--ac);transform:rotate(45deg);flex:none}
+#about p{margin:0 0 8px;line-height:1.75;color:var(--dim)}#about p.say{color:var(--ink);font-weight:700;font-size:17.5px;letter-spacing:.06em;margin:10px 0 12px;padding:6px 0 6px 14px;border-left:3px solid var(--ac)}#about .who{color:var(--ink)}#about .who{padding:8px 12px;border-left:4px solid var(--ac);background:rgb(var(--rgb)/.08);margin-bottom:4px}
+body:not(.locked) #about{display:none}
+#gate .body{padding:clamp(22px,4vw,40px);text-align:center}
+#gate .gbig{font:700 clamp(22px,3.4vw,30px)/1.3 "Noto Sans KR",sans-serif;margin:0 0 8px;letter-spacing:.02em}
+#gate p{margin:0 0 20px;color:var(--dim)}
+#gate button{min-height:56px;font-size:18px;padding:0 28px}
+body.locked #quiz{display:none}body:not(.locked) #gate{display:none}
+#matrix{position:fixed;inset:0;width:100vw;height:100vh;z-index:50;display:none;pointer-events:auto}
+.help button:disabled{opacity:.4;cursor:default}
+#matrix.on{display:block}#matrix.fade{opacity:0}
+
+aside{display:flex;flex-direction:column;gap:16px;max-height:calc(100vh - 190px);overflow:auto}
+#gradeList{list-style:none;margin:0;padding:6px 0}
+#gradeList li{display:flex;align-items:center;gap:12px;padding:7px 14px;border-bottom:1px dashed var(--line);font-size:14px}
+#gradeList li:last-child{border-bottom:0}
+#gradeList li small{display:block;color:var(--dim);font-size:12px}
+#gradeList li .tier{min-width:2.4em}
+#gradeList li.me{background:var(--ac);color:var(--onac)}#gradeList li.me small{color:inherit;opacity:.8}
+.rule{padding:8px 14px 12px;border-top:1px solid var(--line);font-size:13px;color:var(--dim)}.rule summary{cursor:pointer}.rule p{margin:6px 0 0}
+.tier{display:inline-block;min-width:1.6em;letter-spacing:.04em;text-align:center;font:700 15px "Rajdhani",sans-serif;border:1px solid currentColor;padding:0 4px;margin-right:4px}
+.rankmsg{font-size:15px;padding:10px 14px;border-left:4px solid var(--ac);background:rgb(var(--rgb)/.08)}.rankmsg:empty{display:none}
+@media(max-width:900px){aside{max-height:none;overflow:visible}}
+
+.ph{background:var(--ac);color:var(--onac);font:700 19px "Rajdhani","Noto Sans KR",sans-serif;letter-spacing:.14em;padding:8px 14px}
+.pr{display:flex;justify-content:space-between;gap:12px;padding:8px 14px;border-bottom:1px solid rgb(var(--rgb)/.08);font-size:15px}
+.pr span:first-child{color:var(--dim)}
+.pr b{font:600 18px "Rajdhani",sans-serif;letter-spacing:.06em}
+.cells{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;padding:14px}
+.cells a{aspect-ratio:1;border:1.5px solid rgb(var(--rgb)/.45);display:block}
+.cells a.on{background:var(--ac);border-color:var(--ac)}
+.cells a.r{background:var(--ac);border-color:var(--ac)}
+.cells a.w{background:var(--bad);border-color:var(--bad)}
+#stat{text-align:center;padding:12px;font:600 15px "Rajdhani","Noto Sans KR",sans-serif;letter-spacing:.2em;color:var(--dim);border-top:1px solid rgb(var(--rgb)/.08)}
+/* buttons */
+button{font:700 16px "Noto Sans KR",sans-serif;min-height:48px;padding:0 22px;border:1px solid var(--ac);background:var(--ac);color:var(--onac);cursor:pointer;border-radius:0}
+button.ghost{background:transparent;color:var(--ink);border-color:rgb(var(--rgb)/.4)}
+/* result */
+#result{display:none;margin:8px 0 24px}
+#result.show{display:block}
+#result .body{padding:18px clamp(14px,3vw,24px)}
+#score{font:700 clamp(40px,7vw,64px)/1 "Rajdhani",sans-serif;letter-spacing:.06em;margin:0;color:var(--ac)}
+.scorebox{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;margin:0 0 10px}
+#gradeBadge{display:flex;align-items:center;gap:12px}#gradeBadge .big{font:700 clamp(34px,6vw,52px)/1 "Rajdhani",sans-serif;background:var(--ac);color:var(--onac);padding:6px 14px;letter-spacing:.06em}#gradeBadge .pts{font:700 20px "Rajdhani","Noto Sans KR",sans-serif;line-height:1.2}#gradeBadge .pts small{display:block;font:500 13px "Noto Sans KR",sans-serif;color:var(--dim)}
+#verdict{font-size:17px;margin:0 0 20px;max-width:62ch}
+.rows{display:grid;gap:9px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3.5em;gap:12px;align-items:center;font-size:15px}
+.track{height:12px;background:rgb(var(--rgb)/.1)}
+.fill{height:100%;background:var(--ac)}
+.row.low .fill{background:var(--bad)}
+.row span:last-child{text-align:right;font:600 17px "Rajdhani",sans-serif}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr) 3.5em}.row .track{grid-column:1/-1;order:3}}
+#review{margin:20px 0 0;padding-left:1.2em}
+#review li{margin:6px 0}
+#review b{color:var(--ac);font-weight:500}
+.rbtns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px}
+#saveMsg{font-size:15px;color:var(--ac)}
+/* bottom help bar */
+.help{position:fixed;left:0;right:0;bottom:0;z-index:16;background:var(--bg);border-top:1px solid var(--line)}
+.help .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-block:10px}
+.help .msg{flex:1 1 220px;display:flex;align-items:center;gap:12px;border-left:4px solid var(--ac);padding-left:12px;min-height:44px;font-size:15px;letter-spacing:.04em}
+#warn{color:var(--bad)}
+.help button{min-height:44px;padding:0 18px}
+/* memo */
+#memo{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:84px;z-index:19;width:min(420px,calc(100vw - 32px));height:min(60vh,520px);display:none;flex-direction:column;background:var(--panel);border:1px solid var(--ac);box-shadow:0 12px 40px rgb(var(--rgb)/.3)}
+.hintbox{margin-top:10px}.hbtn{min-height:36px;padding:0 14px;font-size:14px;background:transparent;color:var(--ink);border:1px dashed var(--ac)}.hbtn[aria-expanded=true]{background:var(--ac);color:var(--onac);border-style:solid}.htxt{margin:8px 0 0;padding:10px 14px;border-left:4px solid var(--ac);background:rgb(var(--rgb)/.08);font-size:15px}
+#memo.open{display:flex}
+.rz{position:absolute;z-index:2;touch-action:none}.rz.n,.rz.s{left:10px;right:10px;height:10px;cursor:ns-resize}.rz.n{top:-5px}.rz.s{bottom:-5px}.rz.e,.rz.w{top:10px;bottom:10px;width:10px;cursor:ew-resize}.rz.e{right:-5px}.rz.w{left:-5px}.rz.ne,.rz.nw,.rz.se,.rz.sw{width:16px;height:16px}.rz.ne{top:-6px;right:-6px;cursor:nesw-resize}.rz.sw{bottom:-6px;left:-6px;cursor:nesw-resize}.rz.nw{top:-6px;left:-6px;cursor:nwse-resize}.rz.se{bottom:-2px;right:-2px;cursor:nwse-resize;background:linear-gradient(135deg,transparent 0 50%,var(--ac) 50% 58%,transparent 58% 70%,var(--ac) 70% 78%,transparent 78%)}
+
+#memo header{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--ac);color:var(--onac);padding:4px 4px 4px 14px;cursor:move;touch-action:none;user-select:none}#memo.drag{opacity:.92;box-shadow:0 18px 50px rgb(var(--rgb)/.4)}#memo{overflow:visible;min-width:260px;min-height:200px;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px)}
+#memo header b{font:700 18px "Rajdhani","Noto Sans KR",sans-serif;letter-spacing:.14em}
+#memo header button{min-height:40px;padding:0 14px;font-size:15px;background:var(--bg);color:var(--ink);border-color:var(--onac)}
+#memoTxt{flex:1;width:100%;border:0;resize:none;padding:12px 14px;font:16px/1.6 ui-monospace,Menlo,Consolas,"Noto Sans KR",monospace;background:var(--memobg);color:var(--ink)}
+#memoTxt:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
+#memo small{padding:6px 14px;color:var(--dim);font-size:13px;border-top:1px solid var(--line)}
+@media(max-width:600px){#memo{left:16px;right:16px;width:auto;height:50vh;bottom:120px}.help .msg{flex-basis:100%;min-height:0;font-size:14px}.help .wrap{gap:8px;padding-block:8px}.help button{flex:1}#hint{display:none}#warn:empty{display:none}.help .msg:has(#warn:empty){display:none}.top .wrap{gap:6px}.tab{padding:0 8px;font-size:14px;gap:5px}.tab::before{width:8px;height:8px}#clock{font-size:18px;padding-left:6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="퀴즈 메뉴"><div class="wrap">
+<a class="tab on" href="#qtop">문제</a>
+<a class="tab" href="#result" id="tabRes" aria-disabled="true">결과</a>
+<button type="button" class="tab" id="memoBtn" aria-expanded="false" aria-controls="memo">메모장</button>
+<button type="button" class="tab" id="themeBtn" aria-label="다크 모드">다크</button>
+<span id="clock" aria-live="off">20:00</span>
+</div><div class="dots"></div></nav>
+
+<div class="wrap">
+<header class="title" id="qtop"><h1>복습 퀴즈</h1><p>— 1·2주차: <b>1~9차시 · 주말과제 · 보충학습 · AI 기초반</b></p></header>
+<div class="dots"></div>
+<div class="main">
+<div>
+<section id="result" aria-live="polite" class="panel"><div class="ph">결과</div><div class="body">
+<div class="scorebox"><h2 id="score"></h2><div id="gradeBadge"></div></div>
+<p id="rankMsg" class="rankmsg"></p>
+<p id="verdict"></p>
+<div class="rows" id="rows"></div>
+<ol id="review"></ol>
+<div class="rbtns"><button type="button" id="saveMd" hidden>기록 저장 (.md)</button><button type="button" id="copyMd" class="ghost">기록 복사</button><span id="saveMsg" role="status"></span></div>
+</div></section>
+<details id="about" class="panel"><summary class="ph"><span>제작 의도</span><small>굳이 이거 안 봐도 됨</small></summary><div class="body">
+<p class="who"><b>제작자</b> 로보틱스 부트캠프 12기 수강생 배송한</p>
+<h3>제작 의도</h3>
+<p>6명이 모여서 1시간 스터디를 해야 하는 상황인데, 스터디 잡은 날짜는 평일이고, 다들 할 일 있고, 애초에 모르는 거 배우러 온 사람들이라 어디서부터 해야 할지 감부터 안 잡힌다는 문제가 있었어요.</p>
+<p>실제로 해 보니 스터디의 대부분은 입을 터는 게 주요 활동이었고요. 물론 이전 조장님이 잘 이끌고 갔다고 생각했지만요.</p>
+<p>강사님과 매니저님들 의도는 같은 기수끼리 친해져야 나중에 팀 작업할 때 안 불편하다는 거니까. 하지만 친목 자체를 그리 좋아하는 편이 아니어서 말이죠. 팀 작업도 해 봤기에 친목만 있는 활동은 결국에는 좋지 못한 결과로 이어지는 것도 경험했고요.</p>
+<h3>그래서 조장 함</h3>
+<p>조장 하고 싶은 사람을 물으면 아무도 손을 안 들 게 뻔해서 제가 스터디 팀원들에게 이렇게 질문을 했죠.</p>
+<p class="say">"조장 하실 분 계신가요? 없으면 다음 주부터 제가 하고요." …… (정적)</p>
+<p>그렇게 12월 21일부터 조장이 제가 되었고요. 예.</p>
+<h3>근데 문제는</h3>
+<p>저는 실무를 해 본 사람도 아니고요. 대단한 능력자도 아니고, 그렇다고 꿈이 엄청 뚜렷한 것도 아니고요. 할 수 있는 건 복습뿐인데, '저도 잘 모르는 걸 좀 배웠다고 설명한다고 해서 다들 들을까?'라는 생각이 들었고 아니라고 판단했어요.</p>
+<h3>그래서 만든 게 이거</h3>
+<p>설명 대신 문제를 주기로 했어요. 그리고 단순히 문제를 주면 안 할 것 같아서, 1시간 중에 20분 정도면 풀 수 있게 난이도를 낮췄어요. 어떻게든 풀게만 하면 되지 않을까 싶었거든요.</p>
+<p class="say">20분 안에 풀고, 바로 채점되고, 등급 나오고, 뭘 다시 공부해야 하는지 알려 주는 퀴즈.</p>
+<p>이렇게 좀 실용적인 걸 만들면 나중에 정기 평가 테스트 준비하는 데도 도움이 될 것 같고요…</p>
+<p>솔직히 강사님이 보충 강의 가져와서 강의하실 때 제대로 듣는 사람은 별로 없을 거라는 생각도 들거든요. (제가 그렇고요)</p>
+<p>그래서 보충 강의 때 딴짓하다가 놓친 부분도 여기서 잡을 수 있고요. 아무튼 그렇습니다.</p>
+<p class="say">그러니 다들 한 번은 풀어 주시면 감사하겠습니다.</p>
+</div></details>
+<section id="gate" class="panel"><div class="ph">대기 중</div><div class="body">
+<p class="gbig">문제는 타이머를 켜야 열려요.</p>
+<p>준비됐으면 누르세요. 누르는 순간 20분 시작임. 메모장이랑 펜은 미리 챙기세요.</p>
+<button type="button" id="gateStart">▶ 타이머 시작하고 문제 열기</button>
+</div></section>
+<form id="quiz" novalidate></form>
+</div>
+<aside><div class="panel">
+<div class="ph">상태</div>
+<div class="pr"><span>응답</span><b id="cnt">0 / 30</b></div>
+<div class="pr"><span id="leftL">남은 시간</span><b id="leftT">20:00</b></div>
+<div class="pr tbtn"><button type="button" id="startT">▶ 타이머 시작</button></div>
+<div class="pr"><span>통과 기준</span><b>25 / 30</b></div>
+<div class="cells" id="cells" aria-label="문항 진행 상황"></div>
+<div id="stat">풀이 중</div>
+</div>
+<div class="panel gradep"><div class="ph">등급 기준</div>
+<ol id="gradeList"><li id="gSS"><span class="tier">SS</span><span>3300점 이상<small>30개 전부 + 10분 안에</small></span></li><li id="gS"><span class="tier">S</span><span>3000점 이상<small>29개 이상</small></span></li><li id="gA"><span class="tier">A</span><span>2700점 이상</span></li><li id="gB"><span class="tier">B</span><span>2400점 이상<small>통과선(25개) 근처</small></span></li><li id="gC"><span class="tier">C</span><span>2100점 이상</span></li><li id="gD"><span class="tier">D</span><span>1800점 이상</span></li><li id="gF"><span class="tier">F</span><span>1800점 미만</span></li></ol>
+<div class="rule"><b>점수 계산법</b><p>정답 1개 = 100점. 빨리 풀면 최대 600점 보너스인데, 보너스는 정답률의 세제곱만큼만 줘요. 다 맞히면 100%, 25개면 58%, 20개면 30%, 10개면 4%. 대충 찍고 빨리 내면 보너스 거의 없음. 힌트 1개당 −20점, 20분 넘기면 보너스 0.</p></div>
+</div></aside>
+</div>
+</div>
+
+<div class="help"><div class="dots"></div><div class="wrap">
+<div class="msg"><span id="hint">보기 골라서 풀면 돼요. 계산 문제는 머리로 하지 말고 메모장 쓰세요. 막히면 힌트 눌러도 돼요. 근데 여러분 같은 상남자라면 힌트 따위 안 보실 거라 믿습니다.</span><span id="warn" role="status"></span></div>
+<button type="button" id="grade">채점하기</button>
+<button type="button" id="reset" class="ghost">처음부터</button>
+</div></div>
+
+<div id="memo" role="dialog" aria-label="메모장"><header title="잡고 끌어서 옮기기"><b>메모장 ✥</b><button type="button" id="memoClose">닫기</button></header><textarea id="memoTxt" placeholder="계산이나 풀이를 자유롭게 적어 보세요. 적은 내용은 자동으로 저장되고, 기록 저장 때 함께 들어가요."></textarea><small>자동 저장됨 · 가장자리를 끌면 크기 조절</small><i class="rz n" data-d="n" aria-hidden="true"></i><i class="rz s" data-d="s" aria-hidden="true"></i><i class="rz e" data-d="e" aria-hidden="true"></i><i class="rz w" data-d="w" aria-hidden="true"></i><i class="rz ne" data-d="ne" aria-hidden="true"></i><i class="rz nw" data-d="nw" aria-hidden="true"></i><i class="rz se" data-d="se" aria-hidden="true"></i><i class="rz sw" data-d="sw" aria-hidden="true"></i></div>
+
+<script>
+{
+const T={
+ s1:"1차시 · 딥러닝 필수 파이썬",
+ s2:"2차시 · NumPy·Matplotlib",
+ s3:"3차시 · PyTorch 텐서와 자동 미분",
+ s4:"4차시 · 신경망·역전파·활성화 함수",
+ s5:"5차시 · 경사하강법 구현",
+ s6:"6차시 · 손실함수",
+ s7:"7차시 · 선형회귀",
+ s8:"8차시 · 이진분류",
+ s9:"9차시 · 다중분류",
+ bo:"보충학습 · 이미지 데이터",
+ ai:"AI 기초반 · Day 01~05"
+};
+const Q=[
+{"t":"s1","q":"다음 코드를 실행했을 때 출력은?","c":"x = np.array([5, 7, 9])\ny = x\nx[0] = 100\nprint(y)","o":["[100 7 9]","[5 7 9]","[100 100 100]","오류가 난다"],"a":0,"e":"y = x는 복사가 아님. 같은 배열에 이름표만 하나 더 붙인 거예요. 그래서 x 바꾸면 y도 같이 바뀜. 원본 지키고 싶으면? y = x.copy()로 진짜 복사하면 됩니다."},
+{"t":"s1","q":"PyTorch 모델을 <code>model.forward(x)</code>가 아니라 <code>model(x)</code>처럼 함수처럼 호출할 수 있는 이유는?","o":["forward가 자동으로 전역 함수로 등록되기 때문에","__init__이 호출될 때마다 forward가 실행되기 때문에","nn.Module에 정의된 __call__ 메서드가 forward를 실행해 주기 때문에","model이 클래스가 아니라 함수이기 때문에"],"a":2,"e":"비밀은 __call__임. 인스턴스 뒤에 괄호 붙이면 __call__이 불리는데, nn.Module의 __call__이 안에서 forward를 대신 실행해 줘요. 그래서 net(inputs)만 써도 순전파 끝. 편하죠?"},
+{"t":"s1","w":1,"q":"다음 중 파이썬의 기본 자료구조가 아닌 것은?","o":["리스트 (list)","데이터프레임 (DataFrame)","딕셔너리 (dict)","튜플 (tuple)"],"a":1,"e":"리스트, 튜플, 딕셔너리, 집합(set)은 파이썬 깔면 그냥 딸려 오는 기본 자료구조예요. 데이터프레임은요? pandas 깔아야 쓸 수 있는 남의 집 물건입니다."},
+{"t":"s2","q":"shape이 (4, 3)인 배열에 더했을 때 브로드캐스팅 오류가 나는 배열은?","o":["shape (3,)","shape (4, 1)","shape (1, 3)","shape (4,)"],"a":3,"e":"브로드캐스팅은 뒤쪽 차원부터 비교해요. 같거나 1이면 통과, 아니면 탈락. (4,)는 마지막 축 3이랑 비교되는데 4 ≠ 3이고 1도 아님. 그래서 오류. (4, 1)은 1이 3으로 쭉 늘어나서 문제없어요."},
+{"t":"s2","q":"학생 5명 × 과목 3개 점수 배열(shape (5, 3))에서 <code>scores.mean(axis=0)</code>의 결과 shape은?","o":["(5, 1)","(1, 3)","(5,)","(3,)"],"a":3,"e":"집계 함수는 지정한 축을 날려 버려요. (5, 3)에서 axis=0(학생 축)을 날리면 과목별 평균 (3,)만 남음. (1, 3)처럼 축 모양 남기고 싶으면 keepdims=True 주면 됩니다."},
+{"t":"s2","q":"데이터 [2, 4, 6, 8]을 Min-Max 정규화할 때 6의 정규화 값은?","o":["0.5","약 0.67","1.34","0.75"],"a":1,"e":"공식 그대로 넣으면 끝. (6 − 2) / (8 − 2) = 4/6 ≈ 0.67이에요. 참고로 표준화는 z = (x − 평균) / 표준편차라서 다른 거예요. 둘이 헷갈리면 시험장에서 울게 됩니다."},
+{"t":"s3","q":"<code>r3 = torch.randn((3, 2, 2))</code>일 때 오류가 나는 코드는?","o":["r3.view(5, -1)","r3.view(3, -1)","r3.view(2, -1, 3)","r3.view(-1)"],"a":0,"e":"원소가 3 × 2 × 2 = 12개죠? -1은 나누어떨어질 때만 알아서 계산해 줘요. 12를 5로 나눠 보세요. 안 떨어지죠? 그래서 view(5, -1)은 RuntimeError. 나머지는 [12], [3, 4], [2, 2, 3]으로 잘 바뀝니다."},
+{"t":"s3","q":"224×224 컬러 이미지 32장을 PyTorch 학습용 텐서로 담을 때 shape은?","o":["(32, 224, 224, 3)","(3, 32, 224, 224)","(32, 3, 224, 224)","(224, 224, 3, 32)"],"a":2,"e":"PyTorch는 (개수, 채널, 세로, 가로) = (N, C, H, W) 순서를 좋아해요. (32, 224, 224, 3)은 채널을 맨 뒤에 두는 이미지 파일·NumPy 스타일이고요. 둘이 다르다는 거, 이거 진짜 자주 틀림."},
+{"t":"s4","q":"신경망에서 활성화 함수 없이 Linear 층만 여러 개 쌓으면 어떻게 될까요?","o":["층을 많이 쌓을수록 곡선도 잘 학습한다","기울기 폭발이 반드시 일어난다","여러 층이 결국 하나의 선형 층과 같아진다","출력이 항상 0과 1 사이가 된다"],"a":2,"e":"선형 + 선형 = 선형이에요. 그래서 Linear만 100층 쌓아도 결국 직선 하나랑 똑같음. 층 쌓은 보람이 없죠? 활성화 함수가 비선형성을 넣어 줘야 깊게 쌓는 의미가 생겨요. 5차시 y = x² 실험에서도 ReLU 넣은 모델만 곡선을 따라갔어요."},
+{"t":"s4","q":"훈련(Train) 오차는 낮은데 검증(Validation) 오차는 높고, 분산(Variance)이 큰 상태는?","o":["과대적합 (Overfitting)","과소적합 (Underfitting)","국소 최적해","기울기 소실"],"a":0,"e":"과대적합은 시험 문제를 이해 안 하고 답만 외운 상태예요. 훈련 데이터는 100점인데 새 문제 나오면 와르르. 편향은 낮고 분산은 큼. 반대로 과소적합은 모델이 너무 단순해서 Train, Val 둘 다 못 맞혀요."},
+{"t":"s4","q":"시그모이드나 tanh를 쓴 깊은 신경망에서 역전파 중 기울기가 0에 가까워져 앞쪽 층이 학습되지 않는 문제와, 은닉층에 주로 쓰는 해결책의 짝은?","o":["국소 최적해 / 은닉층 제거","기울기 폭발 / Sigmoid 사용","과적합 / 학습률 키우기","기울기 소실 / ReLU 사용"],"a":3,"e":"이게 기울기 소실(Vanishing Gradient)이에요. 시그모이드 미분은 최대 0.25라 층마다 곱하면 점점 0이 됨. 은닉층에 ReLU 쓰면 많이 나아져요. He·Xavier 초기화, BatchNorm도 도움 되고요. 강사님이 시험에 나온다고 찍어 준 거니까 꼭 챙기세요."},
+{"t":"s5","q":"다음 모델에 <code>torch.randn(100, 784)</code>를 넣으면 출력 shape은?","c":"net = nn.Sequential(\n    nn.Linear(784, 128),\n    nn.ReLU(inplace=True),\n    nn.Linear(128, 10)\n)","o":["(100, 128)","(100, 10)","(784, 10)","(10,)"],"a":1,"e":"배치 100은 건드리지 않고, 특성만 784 → 128 → 10으로 바뀌어요. 그래서 (100, 10). 그리고 앞 층 출력(128)이랑 다음 층 입력(128)이 같아야 한다는 거, 안 맞으면 바로 에러 뿜습니다."},
+{"t":"s5","q":"활성화 함수에 맞는 가중치 초기화 짝으로 맞는 것은?","o":["ReLU → Xavier, Tanh → He","ReLU → He(Kaiming), Tanh → Xavier","ReLU와 Tanh 모두 0으로 초기화","ReLU → 직교 초기화, Tanh → He"],"a":1,"e":"ReLU(특히 CNN + ReLU)면 nn.init.kaiming_normal_ (He), Linear + Tanh면 nn.init.xavier_normal_ (Xavier). 이렇게 짝으로 외우면 돼요. 0으로 다 초기화하면요? 뉴런들이 전부 똑같이 학습해서 망합니다."},
+{"t":"s5","w":1,"q":"\"훈련 데이터 전체가 아닌 일부만 랜덤하게 선택해 기울기를 계산하므로 속도가 빠르다.\" 이 설명에 해당하는 경사하강법은?","o":["배치 경사하강법","최소제곱법 (OLS)","뉴턴 방법","확률적 경사하강법 (SGD)"],"a":3,"e":"SGD는 랜덤하게 몇 개만 뽑아서 기울기를 구해요. 그래서 빠르고 메모리도 덜 먹음. 대신 방향이 왔다 갔다 좀 불안정해요. 작은 묶음 단위로 하는 건 미니배치 경사하강법이라고 부릅니다."},
+{"t":"s6","q":"실제값 [10, 20, 30], 예측값 [12, 19, 35]일 때 MSE는?","o":["30","약 2.67","10","8"],"a":2,"e":"오차 2, −1, 5를 제곱하면 4, 1, 25. 다 더하면 30, 3으로 나누면 10. 끝이에요. MAE로 하면 (2 + 1 + 5) / 3 ≈ 2.67인데, 제곱하는 MSE가 큰 오차(이상치)에 훨씬 민감하다는 것도 같이 기억하세요."},
+{"t":"s6","q":"라벨 스무딩(Label Smoothing)으로 정답 1을 0.9 정도로 낮춰 학습하는 목적은?","o":["모델이 지나치게 확신(과신)하지 않게 하려고","학습 속도를 높이려고","클래스 개수를 줄이려고","손실을 항상 0으로 만들려고"],"a":0,"e":"정답을 1이 아니라 0.9 정도로 살짝 낮춰서, 모델이 '100% 확실함!' 하고 깝치지 않게 하는 거예요. 식은 y_smooth = y × (1 − α) + α / K이고 α = 0.1을 제일 많이 써요."},
+{"t":"s6","w":1,"q":"손실 함수(Loss)와 비용 함수(Cost)의 차이로 알맞은 것은?","o":["손실은 샘플 하나의 오차, 비용은 전체(또는 배치) 데이터의 평균 오차이다","손실은 회귀에만, 비용은 분류에만 쓴다","손실은 클수록 좋고 비용은 작을수록 좋다","둘은 완전히 같은 뜻이라 구분하지 않는다"],"a":0,"e":"손실은 샘플 하나의 오차, 비용은 그걸 전체(또는 배치)로 모아 평균 낸 거예요. 실무에선 막 섞어 부르기도 하는데, 주말과제에선 이 구분이 핵심이었죠?"},
+{"t":"s7","q":"회귀 모델의 R² Score가 0보다 작게 나왔다면 의미는?","o":["모델이 데이터 변동을 거의 완벽하게 설명한다","과소적합이 전혀 없다는 뜻이다","손실이 0이라는 뜻이다","평균값만 출력하는 모델보다도 못하다"],"a":3,"e":"R² ≈ 1이면 잘 설명, R² ≈ 0이면 평균만 찍는 수준, R² < 0이면요? 평균만 찍는 것보다 못한 모델이에요. 그냥 평균 내는 게 낫다는 뜻이니까 꽤 굴욕적인 점수죠. 참고로 R²는 학습 끝나고 보는 평가 지표, MSE는 학습 중 쓰는 손실 함수예요."},
+{"t":"s7","q":"가중치를 정확히 0으로 만들 수 있어 특성(변수) 선택 효과가 있는 규제는?","o":["Ridge (L2)","Lasso (L1)","Batch Normalization","Dropout"],"a":1,"e":"Lasso(L1)는 가중치 절댓값 합을 벌점으로 줘서 쓸모없는 계수를 딱 0으로 만들어 버려요. 그래서 변수 선택 효과가 있음. Ridge(L2)는 제곱합이라 0 근처까지만 줄여요. PyTorch에선 optimizer의 weight_decay로 넣어요."},
+{"t":"s8","q":"Sigmoid 없이 로짓을 출력하고 <code>nn.BCEWithLogitsLoss</code>로 학습한 모델에서, 로짓으로 바로 1(양성)을 판정할 기준값은?","o":["로짓 > 0.5","로짓 > 1.0","로짓 > 0.0","로짓 > −1.0"],"a":2,"e":"sigmoid(0) = 0.5예요. 그러니까 '확률 > 0.5'랑 '로짓 > 0.0'은 같은 말. 수업 코드에서 predicted = (net(inputs) > 0.0).long()을 쓴 이유가 이거예요. 모델 끝에 Sigmoid 붙이고 BCELoss 쓰면 기준은 다시 0.5고요."},
+{"t":"s8","w":1,"q":"혼동 행렬이 TP = 40, FN = 10, FP = 20, TN = 30일 때 정밀도(Precision)는? (소수점 셋째 자리)","o":["0.700","0.800","0.667","0.571"],"a":2,"e":"정밀도 = TP / (TP + FP) = 40 / 60 ≈ 0.667. 내가 '양성!' 하고 외친 것 중에 진짜 양성이 몇 개냐는 거예요. 재현율은 TP / (TP + FN) = 0.800, 정확도는 (40 + 30) / 100 = 0.700. 보기에 다 깔아 놨으니 헷갈리면 낚입니다."},
+{"t":"s8","w":1,"q":"다음 중 이진 분류로 풀기 어려운 문제는?","o":["이메일 내용으로 스팸 메일 분류","기온과 습도로 날씨(맑음·흐림·비·눈) 예측","거래 데이터로 피싱 계정 분류","고객 정보로 구매 여부 예측"],"a":1,"e":"이진 분류는 답이 딱 두 개(예/아니오)일 때 써요. 날씨는 맑음·흐림·비·눈 넷 중 하나 고르는 거라 다중 분류. 나머지 셋은 전부 예/아니오로 끝나요."},
+{"t":"s9","q":"다중 분류 모델의 출력 <code>outputs</code>(shape (75, 3))에서 <code>torch.max(outputs, 1)[1]</code>이 돌려주는 것은?","o":["각 행의 최댓값","전체에서 가장 큰 값 하나","각 열의 최댓값","각 행에서 가장 큰 값의 위치 = 예측 클래스 번호"],"a":3,"e":"torch.max(x, 1)은 행마다 (최댓값, 그 위치) 두 개를 같이 돌려줘요. [1]은 위치, 즉 예측 클래스 번호. 그리고 정답 레이블은 long 타입이어야 한다는 것도 잊지 마세요."},
+{"t":"s9","w":1,"q":"소프트맥스(softmax) 함수에 대한 설명으로 옳지 않은 것은?","o":["입력값을 모두 같은 비율의 확률로 바꿔 반환한다","다중 분류에서 사용하는 함수이다","여러 개의 입력과 여러 개의 출력을 갖는다","출력의 합이 1이다"],"a":0,"e":"소프트맥스는 큰 점수엔 큰 확률, 작은 점수엔 작은 확률을 주고 합을 1로 맞춰요. 다 똑같이 나눠 주면 그건 소프트맥스가 아니라 그냥 N빵이죠. 가장 큰 값만 1로 만드는 hard max랑 달리 부드럽게 나눠 준다는 게 포인트예요."},
+{"t":"bo","q":"8bit 흑백 MNIST 이미지(28×28) 한 장의 용량은?","o":["98 byte","784 byte","2,352 byte","6,272 byte"],"a":1,"e":"용량 = H × W × C × 비트 ÷ 8 = 28 × 28 × 1 × 8 ÷ 8 = 784 byte. 2,352는 채널을 3으로 잘못 넣은 거고, 6,272는 ÷ 8 까먹은 거예요. 784, 어디서 많이 봤죠? MNIST를 (N, 784)로 펼칠 때 그 숫자예요."},
+{"t":"bo","q":"<code>cv2.imread()</code>로 읽은 사진을 변환 없이 matplotlib로 띄웠더니 파란 하늘이 주황색으로 보입니다. 이유는?","o":["OpenCV는 shape을 (C, H, W)로 읽기 때문에","OpenCV는 값을 0~1 실수로 읽기 때문에","OpenCV는 채널을 BGR 순서로 읽기 때문에","JPEG 압축이 풀리지 않았기 때문에"],"a":2,"e":"OpenCV는 (H, W, C) uint8로 읽긴 하는데 채널 순서가 BGR이에요. 빨강이랑 파랑이 자리를 바꿔서 하늘이 주황색이 됨. <code>cv2.cvtColor(img, cv2.COLOR_BGR2RGB)</code> 한 줄이면 제 색 돌아와요."},
+{"t":"ai","q":"다음 코드에서 출력되는 정확도는?","c":"y_true = np.array([1, 0, 1, 1])\ny_pred = np.array([1, 0, 0, 1])\nprint((y_true == y_pred).mean())","o":["0.25","0.5","0.75","1.0"],"a":2,"e":"같은 자리끼리 비교하면 [True, True, False, True]. True는 1, False는 0이니까 평균 내면 3/4 = 0.75. 이게 바로 정확도예요. 한 줄로 정확도 구하는 꿀팁이니 외워 두세요."},
+{"t":"ai","q":"다음 코드를 실행한 뒤 <code>shared</code>의 첫 번째 값은?","c":"np_arr = np.array([1.0, 2.0, 3.0])\nshared = torch.from_numpy(np_arr)\nnp_arr[0] = 100.0","o":["100.0","1.0","0.0","오류가 난다"],"a":0,"e":"torch.from_numpy()는 복사를 안 하고 NumPy 배열이랑 메모리를 같이 써요. 그래서 np_arr 바꾸면 shared도 100.0으로 바뀜. 따로 놀게 하고 싶으면 torch.tensor(np_arr)로 복사본 만드세요."},
+{"t":"ai","q":"훈련/검증 데이터를 나눈 뒤 StandardScaler로 표준화할 때 정보 누수를 막는 방법은?","o":["전체 데이터로 fit한 뒤 둘 다 transform","검증 데이터로 fit한 뒤 둘 다 transform","훈련과 검증 데이터를 각각 fit_transform","훈련 데이터로 fit_transform, 검증 데이터는 transform만"],"a":3,"e":"평균, 표준편차는 훈련 데이터로만 fit. 검증·새 데이터는 그 값으로 transform만. 검증 데이터로 fit하면 시험 문제 미리 보고 공부한 셈이라 반칙이에요. 이게 정보 누수(data leakage)입니다."},
+{"t":"ai","q":"iris 3품종 분류 모델 <code>nn.Linear(4, 3)</code>의 가중치 W shape과 전체 학습 파라미터 수는?","o":["W (3, 4), 15개","W (4, 3), 12개","W (3, 4), 12개","W (4, 3), 7개"],"a":0,"e":"nn.Linear(입력, 출력)의 weight는 (출력, 입력) = (3, 4)예요. 뒤집혀 있어서 은근 헷갈림. 원소 12개 + 편향 3개 = 15개. 편향 까먹으면 12 찍고 틀립니다."}
+];
+const S=[
+["얕은 복사(y = x)와 깊은 복사(x.copy())의 차이, 컨테이너가 메모리 주소를 저장한다는 점","1차시 일일 강의 요약 · 2. 컨테이너와 복사"],
+["__call__과 forward의 관계 (net(inputs)가 forward를 실행하는 이유)","1차시 일일 강의 요약 · 4. 클래스(OOP) / 7차시 강의 PDF · __call__과 forward"],
+["파이썬 기본 자료구조 4가지(list, tuple, dict, set)와 pandas DataFrame 구분","1주차 주말과제 · 1차시 문제 1 / 1차시_01_Python_basic.ipynb"],
+["브로드캐스팅 규칙: 뒤쪽 차원부터 비교, 같거나 1이면 통과","2차시 강의 PDF 08~09쪽 / 2차시 오답노트 1번"],
+["집계 후 shape: 지정한 축이 사라짐, keepdims=True일 때만 1로 남음","2차시 강의 PDF 11쪽 축(Axis) / 2차시 오답노트 2번"],
+["외워야 할 공식: 정규화(Min-Max), 표준화, MSE, MAE","2차시 오답노트 5번 / 강사님 채팅 메모(2차시) 외워야 하는 공식"],
+["view·reshape의 -1: 원소 개수가 나누어떨어질 때만 자동 계산","3차시 강의 PDF · 텐서 형태 변환 / 3차시 오답노트 1번"],
+["이미지 텐서 순서 (N, C, H, W)와 NumPy·이미지 파일의 (H, W, C) 차이","3차시 강의 PDF · 컬러 이미지와 4차원 텐서 / 3차시 오답노트 4번"],
+["활성화 함수의 역할: 선형 + 선형 = 선형, 비선형성 부여","4차시 강의 PDF 24~25쪽 / 5차시 강의 PDF · 세 가지 모델 비교 실험"],
+["과소적합(High Bias)과 과대적합(High Variance), 편향-분산 트레이드오프","4차시 강의 PDF 45~47쪽 / 4차시 과제 문제 5"],
+["기울기 소실 원인(Sigmoid·tanh)과 해결책(ReLU, He·Xavier 초기화, BatchNorm) ★시험","4차시 강사님 채팅 메모 / 5차시 강의 PDF · 기울기 소실 문제"],
+["nn.Linear 입출력 차원 연결과 배치 차원이 유지된다는 점","5차시 강의 PDF · 손글씨 숫자 분류 모델 구현 / 8차시 강사님 메모(입출력 차원)"],
+["가중치 초기화: ReLU → He(Kaiming), Tanh → Xavier","5차시 강의 PDF · Xavier vs He 초기화, 상황별 초기화 선택"],
+["경사하강법 종류: 배치, 확률적(SGD), 미니배치의 차이","2주차 주말과제 · 5차시 문제 1 / 개론 2주차 요약본 5.2"],
+["MSE·MAE 계산과 MSE가 이상치에 민감한 이유","6차시 강의 PDF · 회귀용 손실함수 / 6차시 과제 문제 1"],
+["라벨 스무딩 목적(과신 방지)과 식 y × (1 − α) + α / K","6차시 강의 PDF · 라벨 스무딩 / 6차시_01 노트북"],
+["손실 함수(샘플 하나) vs 비용 함수(전체·배치 평균)","2주차 주말과제 · 6차시 문제 1 / 6차시 강의 PDF · 손실함수란"],
+["R² Score 해석: 1, 0, 음수의 의미와 MSE와의 역할 차이","7차시 강의 PDF · R² Score 값의 의미와 해석"],
+["Ridge(L2, weight_decay)와 Lasso(L1, 계수 0으로 특성 선택), ElasticNet","7차시 강의 PDF · Ridge / Lasso / ElasticNet"],
+["BCELoss(기준 0.5) vs BCEWithLogitsLoss(로짓 기준 0.0)","8차시 강의 PDF · BCELoss vs BCEWithLogitsLoss / 8차시 일일 요약"],
+["혼동 행렬로 정확도·정밀도·재현율·F1 계산","2주차 주말과제 · 8차시 문제 2 / 4차시 강의 PDF 55~60쪽"],
+["이진 분류와 다중 분류 문제 구분","2주차 주말과제 · 8차시 문제 1 / 8차시 강의 PDF · 이진 분류"],
+["torch.max(x, 1)의 [0] 값과 [1] 인덱스, 예측 클래스 구하기","9차시 강의 PDF · torch.max로 예측값 해석하기 / 3차시 오답노트 3번"],
+["소프트맥스 성질: 합이 1, 큰 점수에 큰 확률 (hard max와 차이)","2주차 주말과제 · 9차시 문제 1 / 9차시 강의 PDF · 소프트맥스 함수"],
+["이미지 용량 = H × W × C × 비트 ÷ 8, float32면 4배","보충강의_01 17쪽 이미지 용량 계산"],
+["라이브러리별 이미지 배열: OpenCV BGR, PyTorch (C, H, W)","보충강의_01 19쪽 라이브러리마다 다른 이미지 배열"],
+["불리언 비교로 정확도 계산 (True = 1이라 평균 = 정확도)","AI 기초반 Day01_Numpy_Matplotlib · 9. 정확도 계산"],
+["torch.from_numpy(메모리 공유) vs torch.tensor(복사)","AI 기초반 Day02_Pytorch · 3-8 NumPy 변환과 device 이동"],
+["표준화 정보 누수 방지: 훈련 데이터로만 fit","AI 기초반 Day04_이진분류 · 5-7 표준화"],
+["nn.Linear(입력, 출력)의 weight shape (출력, 입력)과 파라미터 수","AI 기초반 Day05_다중분류 · 6-3 가중치 행렬 / 7차시 일일 요약"]
+];
+const L="①②③④";
+const $=i=>document.getElementById(i);
+const form=$("quiz"),cells=$("cells");
+const H=["y = x 하면 배열이 복사될까요? 아니면 같은 배열에 이름표만 하나 더 붙는 걸까요? 이것만 생각해 보세요.", "객체 뒤에 괄호 () 붙이면 몰래 불리는 던더 메서드가 하나 있어요. 뭐였죠?", "나머지 셋은 import 없이 바로 쓸 수 있어요. 하나만 pandas 깔아야 나오는 애예요.", "오른쪽 끝 차원부터 비교해 보세요. 같거나, 둘 중 하나가 1이면 통과. 아니면 탈락이에요.", "axis=0으로 평균 내면 그 축(학생 5명)이 사라져요. 뭐가 남을까요?", "(x − 최솟값) / (최댓값 − 최솟값). 최솟값 2, 최댓값 8 넣으면 끝나요. 메모장 쓰세요.", "view는 원소 개수가 그대로여야 해요. 3×2×2 = 12개를 그 모양으로 딱 나눌 수 있나요?", "PyTorch 이미지 텐서는 (배치, 채널, 높이, 너비) 순서예요. 채널이 어디 붙어 있는지 보세요.", "직선에 직선을 넣으면 뭐가 나올까요? 곡선이 갑자기 튀어나올까요?", "훈련 데이터는 잘 맞히는데 새 문제는 못 맞힌다? 답만 외운 학생이랑 똑같은 상태예요.", "시그모이드 미분은 최대 0.25라 층마다 곱하면 쪼그라들어요. 양수 구간 기울기가 1인 함수가 구원투수예요.", "배치 100은 건드리지 마세요. 마지막 Linear의 출력 크기만 보면 됩니다.", "He는 ReLU처럼 절반을 0으로 자르는 애용, Xavier는 0 중심으로 대칭인 애용이에요.", "'확률적(stochastic)' = '랜덤하게 뽑는다'예요. 이거 하나면 풀려요.", "오차는 −2, 1, −5. 제곱해서 더하고 3으로 나누면 끝이에요.", "정답을 100% 확신하라고 안 가르치고 일부러 여지를 남기는 이유가 뭘까요?", "하나는 데이터 한 개짜리 값, 하나는 그걸 다 모아 평균 낸 값이에요.", "R² = 1 − (모델 오차 / 평균만 찍었을 때 오차). 이게 음수가 되려면 모델이 얼마나 못해야 할까요?", "L1은 절댓값이라 딱 0까지 밀어 버릴 수 있고, L2는 제곱이라 0 근처까지만 가요.", "sigmoid(z) = 0.5가 되는 z가 얼마였죠? 그게 기준이에요.", "정밀도 = TP / (TP + FP). 내가 '양성!' 한 것 중에 진짜가 몇 개냐는 거예요.", "이진 분류는 답이 예/아니오 두 개일 때예요. 답이 셋 이상인 보기를 찾아보세요.", "torch.max(x, 1)은 (값, 위치) 두 개를 돌려줘요. [1]은 그중 두 번째예요.", "소프트맥스는 큰 점수에 큰 확률을 줘요. '다 같은 비율'이 말이 될까요?", "8bit = 1byte예요. 흑백이니까 채널 1개. 28 × 28 × 1만 하면 돼요.", "OpenCV는 채널 순서가 RGB가 아니에요. 빨강이랑 파랑이 자리를 바꾸면 하늘이 무슨 색이 될까요?", "== 하면 True/False 배열이 나오고 mean()은 True를 1로 세요. 4개 중 몇 개 같나요?", "torch.from_numpy는 복사를 안 해요. 같은 메모리를 같이 쓴다는 게 무슨 뜻일까요?", "검증 데이터는 '처음 보는 시험 문제'예요. 평균·표준편차를 시험 문제 보고 계산하면 될까요?", "nn.Linear(in, out)의 W는 (out, in) 모양이에요. 파라미터 수는 W 원소 수 + 편향(out개)! 편향 까먹지 마세요."];
+form.innerHTML=Q.map((x,i)=>`<fieldset class="q" id="q${i+1}"><h3><span class="num">${i+1}</span>${x.q}</h3><p class="tag">${T[x.t]}${x.w?" · 주말과제":""}</p>${x.c?`<pre><code>${x.c.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</code></pre>`:""}<div class="opts" role="radiogroup">${x.o.map((o,j)=>`<label id="l${i}_${j}"><input type="radio" name="a${i}" id="a${i}_${j}" value="${j}"><span>${L[j]} ${o}</span></label>`).join("")}</div><div class="hintbox"><button type="button" class="hbtn" id="hb${i}" aria-expanded="false" aria-controls="h${i}">힌트 보기</button><p class="htxt" id="h${i}" hidden>💡 ${H[i]}</p></div><div class="ex" id="e${i}"></div></fieldset>`).join("");
+cells.innerHTML=Q.map((x,i)=>`<a href="#q${i+1}" id="c${i}" aria-label="${i+1}번"></a>`).join("");
+let st={ans:Array(Q.length).fill(null),start:null,graded:false,used:0,memo:"",hint:[]};
+const pick=()=>Q.map((x,i)=>{const r=form.querySelector(`input[name=a${i}]:checked`);return r?+r.value:null});
+const paint=()=>{$("cnt").textContent=`${st.ans.filter(v=>v!==null).length} / ${Q.length}`;$("stat").textContent=st.graded?"채점 완료":"풀이 중";$("tabRes").setAttribute("aria-disabled",!st.graded);st.ans.forEach((v,i)=>{const c=$("c"+i);c.className=st.graded?(v===Q[i].a?"r":"w"):(v===null?"":"on")})};
+const fmt=s=>{const m=Math.floor(Math.abs(s)/60),n=Math.abs(s)%60;return (s<0?"+":"")+m+":"+String(n).padStart(2,"0")};
+const tick=()=>{const k=$("clock"),lt=$("leftT"),ll=$("leftL"),sb=$("startT");sb.disabled=!!st.start;sb.textContent=st.graded?"채점 완료":st.start?"⏱ 타이머 진행 중":"▶ 타이머 시작";if(!st.start){k.textContent="20:00";lt.textContent="20:00";ll.textContent="남은 시간";lt.classList.remove("over");return}{const u=st.graded?st.used:Math.floor((Date.now()-st.start)/1000),l=1200-u;ll.textContent=st.graded?"걸린 시간":l<0?"초과 시간":"남은 시간";lt.textContent=st.graded?fmt(u):fmt(l);lt.classList.toggle("over",l<0&&!st.graded)}const used=st.graded?st.used:Math.floor((Date.now()-st.start)/1000);const left=1200-used;k.textContent=st.graded?"걸린 시간 "+fmt(used):fmt(left);k.classList.toggle("over",left<0&&!st.graded)};
+setInterval(tick,1000);
+const save=()=>{try{localStorage.setItem("cvquiz6",JSON.stringify(st))}catch(e){}};
+form.addEventListener("change",()=>{if(st.graded||!st.start)return;st.ans=pick();paint();save();tick()});
+const showHints=()=>Q.forEach((x,i)=>{const b=$("hb"+i);if(!b)return;b.setAttribute("aria-expanded",false);b.textContent=(st.hint||[]).includes(i)?"힌트 다시 보기":"힌트 보기";$("h"+i).hidden=true});
+form.addEventListener("click",e=>{const b=e.target.closest(".hbtn");if(!b)return;const i=+b.id.slice(2);st.hint=st.hint||[];const on=b.getAttribute("aria-expanded")!=="true";if(on&&!st.hint.includes(i))st.hint.push(i);b.setAttribute("aria-expanded",on);b.textContent=on?"힌트 숨기기":"힌트 다시 보기";$("h"+i).hidden=!on;save()});
+const calcPts=(sc,used,hints)=>{const acc=sc/Q.length,speed=Math.max(0,1200-used)/1200;const bonus=Math.round(600*speed*acc**3);return {base:sc*100,bonus,pen:hints*20,total:Math.max(0,sc*100+bonus-hints*20)}};
+const tierOf=(t,sc)=>sc>=30&&t>=3300?"SS":sc>=29&&t>=3000?"S":t>=2700?"A":t>=2400?"B":t>=2100?"C":t>=1800?"D":"F";
+const TM={SS:"이건 그냥 강사 해도 됨. 할 말이 없네요.",S:"전설 등장. 한두 개 실수만 잡으면 SS.",A:"상위권 맞아요. 조금만 더 하면 S.",B:"나쁘지 않은데요? 틀린 것만 잡으면 A 갑니다.",C:"속도보다 정답이 먼저예요. 약한 단원 복습하고 다시 오세요.",D:"음… 구멍이 꽤 있어요. 해설 정독 필수.",F:"빨리 푸는 건 의미 없어요. 맞혀야 점수 나옵니다. 복습 ㄱㄱ"};
+const markGrade=t=>document.querySelectorAll("#gradeList li").forEach(li=>li.classList.toggle("me",li.id==="g"+t));
+const rankIt=sc=>{const hints=(st.hint||[]).length,p=calcPts(sc,st.used,hints),t=tierOf(p.total,sc);
+ st.rankInfo={...p,tier:t};
+ $("gradeBadge").innerHTML=`<span class="big" aria-label="등급 ${t}">${t}</span><span class="pts">${p.total.toLocaleString()}점<small>정답 ${p.base} + 시간 ${p.bonus}${p.pen?` − 힌트 ${p.pen}`:""}</small></span>`;
+ $("rankMsg").textContent=TM[t];markGrade(t)};
+const lockUI=()=>{document.body.classList.toggle("locked",!st.start&&!st.graded);$("grade").disabled=!st.start&&!st.graded};
+const matrix=done=>{const cv=$("matrix");if(matchMedia("(prefers-reduced-motion:reduce)").matches){done();return}
+ const cs=getComputedStyle(document.documentElement),V=k=>cs.getPropertyValue(k).trim(),BG=V("--bg"),INK=V("--ink"),AC=V("--ac"),PN=V("--panel"),ON=V("--onac");
+ const dpr=Math.min(devicePixelRatio||1,2),W=innerWidth,H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;const c=cv.getContext("2d");c.scale(dpr,dpr);
+ const fs=Math.max(13,Math.round(Math.min(W,1400)/72)),cw=fs*.62,lh=fs*1.15,cols=Math.ceil(W/cw)+2,rows=Math.ceil(H/lh)+1;
+ const g=Array.from({length:rows},()=>Array.from({length:cols},()=>Math.random()<.5?"0":"1"));
+ const ra=Array.from({length:rows},()=>.12+Math.random()*.35),blk=[];for(let i=0;i<14;i++)blk.push({x:Math.random()*W,y:Math.random()*H,w:120+Math.random()*320,h:lh*(2+Math.floor(Math.random()*6)),dx:(Math.random()-.5)*30});
+ cv.style.background="transparent";cv.style.opacity="0";cv.classList.remove("fade");cv.classList.add("on");
+ const T=1200,FIN=380,FOUT=420;let rev=false,last=-1;const t0=performance.now();const ease=x=>x<.5?2*x*x:1-(-2*x+2)**2/2;
+ const f=now=>{const el=now-t0;c.clearRect(0,0,W,H);
+  const wy=-1,tickN=Math.floor(el/110),step=tickN!==last;last=tickN;
+  cv.style.opacity=el<FIN?ease(el/FIN):el>T-FOUT?ease(Math.max(0,(T-el)/FOUT)):1;
+  if(el>T-FOUT&&!rev){rev=true;done()}
+  c.save();
+  c.fillStyle=BG;c.fillRect(0,0,W,H);
+  c.font=`600 ${fs}px ui-monospace,Consolas,monospace`;c.textBaseline="top";
+  for(let r=0;r<rows;r++){const y=r*lh;if(wy>=0&&y+lh<wy)continue;const shift=r%7===tickN%7?((tickN*37+r*13)%40-20)*.6:0;
+   c.globalAlpha=ra[r];c.fillStyle=INK;let line="";const row=g[r];for(let k=0;k<cols;k++){if(step&&Math.random()<.025)row[k]=row[k]==="0"?"1":"0";line+=row[k]}
+   c.fillText(line,shift-cw,y)}
+  c.globalAlpha=1;
+  blk.forEach(b=>{if(!b.s||step&&Math.random()<.12){b.dx=(Math.random()-.5)*36;b.y=b.s?b.y+(Math.random()-.5)*lh*4:b.y;b.s=Array.from({length:Math.ceil(b.h/lh)},()=>Array.from({length:Math.ceil(b.w/cw)},()=>Math.random()<.5?"0":"1").join(""))}c.globalAlpha=.55;c.fillStyle=BG;c.fillRect(b.x,b.y,b.w,b.h);c.globalAlpha=.9;c.fillStyle=AC;
+   b.s.forEach((s,i)=>c.fillText(s,b.x+b.dx,b.y+i*lh))
+   c.globalAlpha=.35;c.fillRect(b.x+b.dx,b.y,b.w,1);c.fillRect(b.x+b.dx,b.y+b.h,b.w,1)});
+  for(let i=0;i<2;i++){if(step&&Math.random()<.35){c.globalAlpha=.25+Math.random()*.3;c.fillStyle=AC;c.fillRect(0,Math.random()*H,W,1+Math.random()*2)}}
+  c.globalAlpha=1;
+  // center panel in site style
+  const pw=Math.min(420,W-40),ph=148,px=(W-pw)/2,py=(H-ph)/2;
+  c.fillStyle=PN;c.fillRect(px,py,pw,ph);c.strokeStyle=AC;c.lineWidth=1;c.strokeRect(px+.5,py+.5,pw-1,ph-1);
+  c.fillStyle=AC;c.fillRect(px,py,pw,40);c.fillStyle=ON;c.font=`700 18px Rajdhani,"Noto Sans KR",sans-serif`;c.textBaseline="middle";c.fillText("SYSTEM · 문제 불러오는 중",px+14,py+20);
+  const prog=Math.min(1,el/(T-FOUT)),n=12,gap=6,bw=(pw-28-gap*(n-1))/n;
+  for(let i=0;i<n;i++){const bx=px+14+i*(bw+gap),by=py+64;c.strokeStyle=INK;c.globalAlpha=.6;c.strokeRect(bx+.5,by+.5,bw-1,bw>22?22:bw-1);c.globalAlpha=1;if(i/n<prog){c.fillStyle=AC;c.fillRect(bx+3,by+3,bw-6,(bw>22?22:bw-1)-6)}}
+  c.fillStyle=INK;c.font=`600 14px ui-monospace,Consolas,monospace`;c.fillText(prog<1?`LOADING ${String(Math.floor(prog*100)).padStart(3,"0")}%  ${g[0].slice(0,8).join("")}`:"READY · 시작!",px+14,py+120);
+  c.restore();
+  if(wy>=0){c.fillStyle=AC;c.globalAlpha=.9;c.fillRect(0,wy,W,2);c.globalAlpha=.25;c.fillRect(0,wy-10,W,10);c.globalAlpha=1}
+  if(el<T)requestAnimationFrame(f);else{c.clearRect(0,0,W,H);cv.classList.remove("on");cv.style.opacity=""}};
+ requestAnimationFrame(f)};
+const startQuiz=()=>{if(st.start||st.graded)return;$("gateStart").disabled=true;$("startT").disabled=true;
+ matrix(()=>{st.start=Date.now();save();lockUI();tick();paint();$("gateStart").disabled=false;scrollTo({top:0});const q=$("q1");if(q)q.querySelector("input")?.focus({preventScroll:true})})};
+$("startT").addEventListener("click",startQuiz);$("gateStart").addEventListener("click",startQuiz);
+const grade=()=>{
+ let sc=0;const by={};
+ Q.forEach((x,i)=>{const v=st.ans[i],ok=v===x.a;if(ok)sc++;by[x.t]=by[x.t]||[0,0];by[x.t][1]++;if(ok)by[x.t][0]++;
+  x.o.forEach((_,j)=>{const l=$(`l${i}_${j}`);l.classList.toggle("right",j===x.a);l.classList.toggle("wrong",j===v&&!ok);$(`a${i}_${j}`).disabled=true});
+  $("e"+i).innerHTML=`<b class="${ok?"ok":"no"}">${ok?"정답":"오답"}</b> · 정답 ${L[x.a]}${v===null?" (응답 없음)":""}<br>${x.e}`;
+  $("q"+(i+1)).classList.add("done")});
+ $("score").textContent=`${sc} / ${Q.length}`;
+ $("verdict").textContent=sc>=25?"오, 꽤 하시는데요? 틀린 거 해설만 쓱 보고 다음 진도 나가도 됩니다.":sc>=20?"기본은 잡혀 있어요. 근데 구멍이 좀 보임. 아래 '복습 필요' 단원만 골라서 다시 보고 오세요.":"음… 솔직히 아직 흔들려요. 괜찮아요, 다들 처음엔 그래요. 1~9차시, 주말과제, 보충학습, AI 기초반 자료 한 번만 더 훑고 다시 도전해 봅시다.";
+ $("rows").innerHTML=Object.keys(T).map(k=>{const [c,n]=by[k];const low=c<n;return `<div class="row${low?" low":""}"><span>${T[k]}</span><div class="track"><div class="fill" style="width:${c/n*100}%"></div></div><span>${c}/${n}</span></div>`}).join("");
+ const weak=Object.keys(T).filter(k=>by[k][0]<by[k][1]);
+ $("review").innerHTML=weak.length?weak.map(k=>`<li><b>${T[k]}</b>: ${Q.map((x,i)=>x.t===k&&st.ans[i]!==x.a?`${i+1}번 ${S[i][0]}`:null).filter(Boolean).join(" / ")}</li>`).join(""):"<li>전 단원 다 맞힘. 이 정도면 남한테 설명해 줘도 돼요.</li>";
+ rankIt(sc);$("result").classList.add("show");$("hint").textContent="채점 끝! 결과 보고, 기록도 저장해 두세요. 나중에 '나 이거 틀렸었지' 하고 보면 좋아요.";paint();tick();
+};
+$("grade").addEventListener("click",()=>{
+ st.ans=pick();const miss=st.ans.filter(v=>v===null).length;
+ if(miss&&!$("grade").dataset.sure){$("warn").textContent=`아직 ${miss}문항 남았어요. 진짜 이대로 채점? 그럼 한 번 더 누르세요.`;$("grade").dataset.sure="1";return}
+ $("warn").textContent="";if(!st.start)st.start=Date.now();st.used=Math.floor((Date.now()-st.start)/1000);st.graded=true;save();grade();$("result").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+});
+$("reset").addEventListener("click",()=>{st={ans:Array(Q.length).fill(null),start:null,graded:false,used:0,memo:st.memo,hint:[]};showHints();$("rankMsg").textContent="";$("gradeBadge").innerHTML="";markGrade("");$("saveMsg").textContent="";save();form.reset();form.querySelectorAll("input").forEach(e=>e.disabled=false);form.querySelectorAll(".q").forEach(e=>e.classList.remove("done"));form.querySelectorAll("label").forEach(l=>l.classList.remove("right","wrong"));$("result").classList.remove("show");$("hint").textContent="보기 골라서 풀면 돼요. 계산 문제는 머리로 하지 말고 메모장 쓰세요. 막히면 힌트 눌러도 돼요. 근데 여러분 같은 상남자라면 힌트 따위 안 보실 거라 믿습니다.";$("warn").textContent="";delete $("grade").dataset.sure;lockUI();paint();tick();scrollTo(0,0)});
+
+const mb=$("memoBtn"),mp=$("memo"),mt=$("memoTxt");
+const memoOpen=o=>{mp.classList.toggle("open",o);mb.setAttribute("aria-expanded",o);if(o)mt.focus();else mb.focus()};
+mb.addEventListener("click",()=>memoOpen(!mp.classList.contains("open")));
+$("memoClose").addEventListener("click",()=>memoOpen(false));
+mp.addEventListener("keydown",e=>{if(e.key==="Escape")memoOpen(false)});
+mt.addEventListener("input",()=>{st.memo=mt.value;save()});
+const pad=n=>String(n).padStart(2,"0");
+const plain=h=>h.replace(/<[^>]+>/g,"").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&");
+const stamp=()=>{const d=new Date();return [d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()),pad(d.getHours())+":"+pad(d.getMinutes())]};
+const buildMd=()=>{
+ const [day,tm]=stamp();let sc=0;const by={};
+ Q.forEach((x,i)=>{by[x.t]=by[x.t]||[0,0];by[x.t][1]++;if(st.ans[i]===x.a){sc++;by[x.t][0]++}});
+ const m=["# 1·2주차 복습 퀴즈 기록","",`- 날짜: ${day} ${tm}`,`- 점수: ${sc} / ${Q.length}`,`- 걸린 시간: ${fmt(st.used)} (제한 20:00)`,`- 판정: ${$("verdict").textContent}`,...(st.rankInfo?[`- 등급: ${st.rankInfo.tier} (${st.rankInfo.total}점 = 정답 ${st.rankInfo.base} + 시간 보너스 ${st.rankInfo.bonus}${st.rankInfo.pen?` − 힌트 ${st.rankInfo.pen}`:""})`]:[]),"","## 단원별 결과","","| 단원 | 맞힌 수 | 상태 |","|---|---|---|"];
+ Object.keys(T).forEach(k=>{if(!by[k])return;const [c,n]=by[k];m.push(`| ${T[k]} | ${c}/${n} | ${c<n?"복습 필요":"통과"} |`)});
+ const wrong=Q.map((x,i)=>st.ans[i]!==x.a?i+1:null).filter(Boolean);
+ m.push("",`## 틀린 문항`,"",wrong.length?wrong.map(n=>n+"번").join(", "):"없음","","## 공부해야 할 것","");
+ if(!wrong.length)m.push("다 맞혔어요. 공부할 거 없음. 다음 진도 나갑시다.","");
+ else{
+  const order=Object.keys(T).filter(k=>by[k]&&by[k][0]<by[k][1]).sort((a,b)=>(by[a][0]/by[a][1])-(by[b][0]/by[b][1]));
+  m.push("제일 많이 틀린 단원부터 줄 세워 놨어요. 하나씩 체크하면서 부숴 봅시다.","");
+  order.forEach(k=>{m.push(`### ${T[k]} (${by[k][0]}/${by[k][1]})`,"");
+   Q.forEach((x,i)=>{if(x.t===k&&st.ans[i]!==x.a)m.push(`- [ ] ${S[i][0]} (${i+1}번)`,`  - 볼 자료: ${S[i][1]}`)});m.push("")});
+  m.push("### 복습 순서","","1. 위 체크리스트 자료 다시 읽고, 개념을 딱 한 줄로 정리해 보기 (한 줄로 안 되면 아직 모르는 거예요)","2. 틀린 문제는 해설 가리고 다시 풀어 보기","3. 계산 문제는 메모장에 풀이 과정 직접 써 보기. 눈으로만 보면 다 아는 것 같거든요","4. 하루 자고 퀴즈 다시 풀기. 같은 데서 또 틀리면 그게 진짜 약점이에요","");
+ }
+ m.push("## 힌트 사용","",(st.hint||[]).length?`${st.hint.length}문항: ${[...st.hint].sort((a,b)=>a-b).map(n=>n+1+"번").join(", ")}`:"사용 안 함","");
+ m.push("## 문항별 기록","");
+ Q.forEach((x,i)=>{const v=st.ans[i],ok=v===x.a;
+  m.push(`### ${i+1}. ${ok?"✅":"❌"} ${plain(x.q)}`,"",`*${T[x.t]}${x.w?" · 주말과제":""}*`,"");
+  if(x.c)m.push("```python",x.c,"```","");
+  x.o.forEach((o,j)=>m.push(`- ${L[j]} ${o}${j===x.a?" **(정답)**":""}${j===v&&!ok?" ← 내 답":""}`));
+  m.push("",`- 내 답: ${v===null?"응답 없음":L[v]} / 정답: ${L[x.a]}${(st.hint||[]).includes(i)?" (힌트 봄)":""}`,`- 힌트: ${H[i]}`,`- 해설: ${plain(x.e)}`,`- 핵심 개념: ${S[i][0]}`,`- 볼 자료: ${S[i][1]}`,"")});
+ m.push("## 메모","",st.memo.trim()?st.memo:"(메모 없음)","");
+ return m.join("\n");
+};
+const msg=t=>{$("saveMsg").textContent=t};
+let dl=null;
+(async()=>{try{dl=await window.claude?.use?.("downloads")}catch(e){dl=null}if(dl)$("saveMd").hidden=false})();
+$("saveMd").addEventListener("click",async()=>{if(!dl)return;const [day,tm]=stamp();
+ try{await dl.save({filename:`복습퀴즈_기록_${day}_${tm.replace(":","")}.md`,data:buildMd()});msg("저장 완료!")}
+ catch(e){const c=e&&e.code;msg(c==="declined"?"저장 취소했어요.":c==="rate_limited"?"잠깐 있다가 다시 눌러 보세요.":"여기선 파일 저장이 안 돼요. 대신 '기록 복사' 눌러서 붙여 넣으세요.");if(c==="unavailable"||c==="host_unavailable"||c==="not_granted")$("saveMd").hidden=true}});
+$("copyMd").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(buildMd());msg("복사 완료! 아무 데나 붙여 넣으세요.")}catch(e){msg("복사 실패… 다시 한 번 눌러 보세요.")}});
+const boot=d=>{if(d&&Array.isArray(d.ans))st=d;st.memo=st.memo||"";st.hint=st.hint||[];showHints();$("memoTxt").value=st.memo;st.ans.forEach((v,i)=>{if(v!==null){const r=$(`a${i}_${v}`);if(r)r.checked=true}});lockUI();paint();tick();if(st.graded)grade()};
+let init=null;try{init=JSON.parse(localStorage.getItem("cvquiz6"))}catch(e){}
+const h=window.claude?.hot;
+if(h){h.snapshot(()=>st);h.ready(d=>boot(d&&d.ans?d:init))}else boot(init);
+addEventListener("claude:export",e=>e.detail.setRows("#quiz",Q.map((x,i)=>({"번호":i+1,"단원":T[x.t],"문제":x.q.replace(/<[^>]+>/g,""),"보기":x.o.map((o,j)=>L[j]+" "+o).join(" / "),"정답":L[x.a],"해설":x.e.replace(/<[^>]+>/g,""),"내 답":st.ans[i]===null?"":L[st.ans[i]]}))));
+}
+(()=>{const b=document.getElementById("themeBtn"),r=document.documentElement;const set=d=>{r.classList.toggle("dark",d);b.textContent=d?"라이트":"다크";b.setAttribute("aria-label",d?"라이트 모드로 전환":"다크 모드로 전환");try{localStorage.setItem("cvtheme",d?"dark":"light")}catch(e){}};let d=false;try{d=localStorage.getItem("cvtheme")==="dark"}catch(e){}set(d);b.onclick=()=>set(!r.classList.contains("dark"))})();
+(()=>{const mp=document.getElementById("memo"),hd=mp.querySelector("header");let sx,sy,ox,oy,on=false;
+const clamp=(x,y)=>[Math.min(Math.max(0,x),Math.max(0,innerWidth-mp.offsetWidth)),Math.min(Math.max(0,y),Math.max(0,innerHeight-mp.offsetHeight))];
+const place=(x,y)=>{[x,y]=clamp(x,y);Object.assign(mp.style,{left:x+"px",top:y+"px",right:"auto",bottom:"auto"});return [x,y]};
+try{const p=JSON.parse(localStorage.getItem("cvmemopos")||"null");if(p){const fix=()=>{if(mp.classList.contains("open")){mp.style.width=Math.min(p.w,innerWidth-16)+"px";mp.style.height=Math.min(p.h,innerHeight-16)+"px";place(p.x,p.y);obs.disconnect()}};const obs=new MutationObserver(fix);obs.observe(mp,{attributes:true,attributeFilter:["class"]});fix()}}catch(e){}
+const keep=()=>{try{const r=mp.getBoundingClientRect();localStorage.setItem("cvmemopos",JSON.stringify({x:r.left,y:r.top,w:r.width,h:r.height}))}catch(e){}};
+hd.addEventListener("pointerdown",e=>{if(e.target.closest("button")||e.button!==0)return;const r=mp.getBoundingClientRect();mp.style.width=r.width+"px";mp.style.height=r.height+"px";sx=e.clientX;sy=e.clientY;ox=r.left;oy=r.top;on=true;mp.classList.add("drag");hd.setPointerCapture(e.pointerId);e.preventDefault()});
+hd.addEventListener("pointermove",e=>{if(on)place(ox+e.clientX-sx,oy+e.clientY-sy)});
+const end=()=>{if(!on)return;on=false;mp.classList.remove("drag");keep()};
+hd.addEventListener("pointerup",end);hd.addEventListener("pointercancel",end);
+window.ResizeObserver&&new ResizeObserver(()=>{if(mp.classList.contains("open")&&mp.style.left)keep()}).observe(mp);
+addEventListener("resize",()=>{if(mp.style.left){const r=mp.getBoundingClientRect();place(r.left,r.top)}});
+hd.addEventListener("dblclick",e=>{if(e.target.closest("button"))return;mp.removeAttribute("style");try{localStorage.removeItem("cvmemopos")}catch(_){}});
+})();
+(()=>{const mp=document.getElementById("memo");const MW=260,MH=200;
+mp.querySelectorAll(".rz").forEach(g=>{let s=null;
+g.addEventListener("pointerdown",e=>{if(e.button!==0)return;const r=mp.getBoundingClientRect();s={x:e.clientX,y:e.clientY,l:r.left,t:r.top,w:r.width,h:r.height,d:g.dataset.d};Object.assign(mp.style,{left:r.left+"px",top:r.top+"px",width:r.width+"px",height:r.height+"px",right:"auto",bottom:"auto"});mp.classList.add("drag");g.setPointerCapture(e.pointerId);e.preventDefault()});
+g.addEventListener("pointermove",e=>{if(!s)return;const dx=e.clientX-s.x,dy=e.clientY-s.y;let {l,t,w,h}=s;
+if(s.d.includes("e"))w=Math.min(Math.max(MW,s.w+dx),innerWidth-l);
+if(s.d.includes("s"))h=Math.min(Math.max(MH,s.h+dy),innerHeight-t);
+if(s.d.includes("w")){w=Math.max(MW,Math.min(s.w-dx,s.l+s.w));l=s.l+s.w-w}
+if(s.d.includes("n")){h=Math.max(MH,Math.min(s.h-dy,s.t+s.h));t=s.t+s.h-h}
+Object.assign(mp.style,{left:l+"px",top:t+"px",width:w+"px",height:h+"px"})});
+const end=()=>{if(!s)return;s=null;mp.classList.remove("drag");try{const r=mp.getBoundingClientRect();localStorage.setItem("cvmemopos",JSON.stringify({x:r.left,y:r.top,w:r.width,h:r.height}))}catch(_){}};
+g.addEventListener("pointerup",end);g.addEventListener("pointercancel",end)})})();
+</script>
+<canvas id="matrix" aria-hidden="true"></canvas>
+</body>
+</html>
