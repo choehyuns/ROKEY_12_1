@@ -51,7 +51,12 @@ def stream_log_lines(log_path: Path):
     4. if stripped and not stripped.startswith("#"): 일 때 yield stripped
     """
     # TODO: 위 힌트를 참고해 4~5줄로 구현해 보세요.
-    raise NotImplementedError("Step 1을 구현해 주세요.")
+    with log_path.open("r", encoding="utf-8") as f:
+        for line in f:
+            stripped = line.strip()
+            if stripped and not stripped.startswith("#"):
+                yield stripped
+    # raise NotImplementedError("Step 1을 구현해 주세요.")
 
 
 # ============================================================
@@ -76,6 +81,20 @@ def parse_logs(log_path: Path):
     skipped = 0
 
     # TODO: 위 힌트를 참고해 구현해 보세요.
+    for line in stream_log_lines(log_path):
+        match = LOG_PATTERN.search(line)
+        if not match:
+            logging.warning("형식 불일치 로그 무시: %s", line)
+            skipped += 1
+            continue
+
+        info = match.groupdict()
+        try:
+            dist = float(info["dist"])
+
+        except:
+
+
     raise NotImplementedError("Step 2를 구현해 주세요.")
 
 
