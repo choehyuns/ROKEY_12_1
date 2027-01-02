@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1·2주차 복습 퀴즈</title>
+<meta name="claude:search" content="딥러닝 입문 1·2주차 내용을 점검하는 4지선다 30문항 복습 퀴즈입니다. 문제를 풀고 채점하면 점수, 단원별 정답 수, 다시 볼 단원과 문항별 해설이 나오고, 풀이용 메모장과 공부 목록이 담긴 마크다운 기록 저장 기능이 있습니다. 베이지 바탕에 짙은 갈회색 포인트의 게임 메뉴 같은 탭과 상태 패널 화면입니다. 파이썬, NumPy, PyTorch, 신경망, 손실함수, 회귀와 분류를 다루는 모의고사, 자가진단 시험지입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#CDC8B0;--ink:#4E4B42;--ac:#57544A;--panel:#DAD5BF;--line:rgb(var(--rgb)/.35);--dim:rgb(var(--rgb)/.78);--bad:#A8453A;--code:#C5C0A6;--onac:#DAD4BB;--rgb:78 75 66;--optbg:var(--optbg);--memobg:#E2DEC9;--badbg:var(--badbg)}
+:root.dark{color-scheme:dark;--bg:#26251F;--ink:#D9D3BA;--ac:#CFC8AB;--panel:#302F29;--line:rgb(217 211 186/.28);--dim:rgb(217 211 186/.72);--bad:#E0927F;--code:#1F1E19;--onac:#26251F;--rgb:217 211 186;--optbg:rgb(48 47 41/.8);--memobg:#1F1E19;--badbg:rgb(224 146 127/.14)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:96px}
+body{margin:0;background:var(--bg) repeating-linear-gradient(-58deg,transparent 0 220px,rgb(var(--rgb)/.07) 220px 221px);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+.en{font-family:"Rajdhani","Noto Sans KR",sans-serif;letter-spacing:.08em}
+.dots{height:10px;background:radial-gradient(circle,var(--ac) 1.2px,transparent 1.6px) 0 50%/14px 10px repeat-x;opacity:.55;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+/* top tabs */
+.top{position:sticky;top:0;z-index:15;background:var(--bg)}
+.top .wrap{display:flex;align-items:center;gap:8px;padding-block:10px;overflow-x:auto}
+.tab{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;flex:none;border:1px solid var(--line);background:rgb(var(--rgb)/.06);color:var(--ink);font:600 17px "Rajdhani","Noto Sans KR",sans-serif;letter-spacing:.08em;text-decoration:none;cursor:pointer;border-radius:0}
+.tab::before{content:"";width:10px;height:10px;border:2px solid currentColor;transform:rotate(45deg);flex:none}
+.tab.on,.tab[aria-expanded=true]{background:var(--ac);color:var(--onac);border-color:var(--ac)}
+.tab[aria-disabled=true]{opacity:.4;pointer-events:none}
+.tab:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#clock{margin-left:auto;flex:none;font:600 22px "Rajdhani",sans-serif;letter-spacing:.1em;font-variant-numeric:tabular-nums;padding-left:12px}
+#clock.over,#leftT.over{color:var(--bad)}
+.tbtn button{width:100%;min-height:40px;font-size:15px}.tbtn button:disabled{background:transparent;color:var(--dim);border-color:var(--line);cursor:default}
+/* title */
+.title{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 18px;padding-block:28px 18px}
+h1{margin:0;font:700 clamp(34px,6vw,54px)/1.05 "Rajdhani","Noto Sans KR",sans-serif;letter-spacing:.12em}
+.title p{margin:0;font-size:17px;color:var(--dim)}
+.title p b{color:var(--ac);font-weight:500}
+/* layout */
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start;padding-top:24px}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}aside{order:-1}}
+/* question */
+.q{position:relative;background:rgb(var(--rgb)/.03);border:1px solid var(--line);border-left:4px solid var(--ac);margin:0 0 18px;padding:18px clamp(14px,3vw,24px) 20px}
+.stm{list-style:none;margin:0 0 14px;padding:10px 16px;border:1px dashed var(--line);background:rgb(var(--rgb)/.04)}.stm li{margin:5px 0;line-height:1.6}.stm b{margin-right:4px}
+.q h3{margin:0 0 4px;font:700 17px/1.55 "Noto Sans KR",sans-serif}
+.num{font:700 20px "Rajdhani",sans-serif;color:var(--ac);margin-right:10px;letter-spacing:.06em}
+.tag{font-size:13px;color:var(--dim);margin:0 0 12px;letter-spacing:.02em}
+pre{background:var(--code);border:1px solid var(--line);padding:12px 14px;margin:8px 0 14px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;color:var(--ink)}
+.opts{display:grid;gap:6px;margin:0;padding:0;border:0}
+.opts label{position:relative;display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:10px 14px 10px 30px;border:1px solid rgb(var(--rgb)/.14);background:var(--optbg);cursor:pointer}
+.opts label::before{content:"";position:absolute;left:11px;top:19px;width:7px;height:7px;border:1.5px solid var(--dim);transform:rotate(45deg)}
+.opts label:hover{border-color:var(--ac)}
+.opts label:has(input:checked){background:var(--ac);color:var(--onac);border-color:var(--ac);font-weight:500}
+.opts label:has(input:checked)::before{background:var(--onac);border-color:var(--onac)}
+.opts input{position:absolute;opacity:0;width:1px;height:1px}
+.opts label:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+.opts code,.q h3 code,.ex code{font:14px ui-monospace,Menlo,Consolas,monospace;background:rgb(var(--rgb)/.1);padding:1px 5px}
+.opts label:has(input:checked) code{background:rgb(218 212 187/.15)}
+.done .opts label{cursor:default}
+.opts label.right{border:2px solid var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}
+.opts label.right::after{content:"정답";margin-left:auto;font-size:13px;font-weight:700;color:var(--ac);flex:none}
+.opts label.right:has(input:checked)::after{color:var(--onac)}
+.opts label.wrong{background:var(--badbg);border:2px solid var(--bad);color:var(--ink)}
+.opts label.wrong::before{border-color:var(--bad);background:var(--bad)}
+.ex{display:none;margin-top:14px;padding:12px 14px;border-top:1px dashed var(--line);font-size:15px;color:var(--ink)}
+.done .ex{display:block}
+.ex b.ok{color:var(--ac)}.ex b.no{color:var(--bad)}
+/* status panel */
+aside{position:sticky;top:84px}
+@media(max-width:900px){aside{position:static}}
+.panel{border:1px solid var(--line);background:var(--panel)}
+#about{margin-bottom:20px}
+#about>summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:14px}#about>summary::-webkit-details-marker{display:none}
+#about>summary small{font:500 13px "Noto Sans KR",sans-serif;letter-spacing:.04em;opacity:.75}
+#about>summary::after{content:"펼치기 ▾";margin-left:auto;font:600 13px "Noto Sans KR",sans-serif;letter-spacing:.04em}#about[open]>summary::after{content:"접기 ▴"}
+#about .body{padding:clamp(18px,3vw,28px)}
+#about h3{font:700 18px "Noto Sans KR",sans-serif;letter-spacing:.14em;margin:34px 0 12px;padding-top:22px;border-top:1px dashed var(--line);display:flex;align-items:center;gap:10px}#about .who+h3{margin-top:22px;padding-top:0;border-top:0}
+#about .chat{margin:34px 0 14px;padding-top:22px;border-top:1px dashed var(--line)}
+#about .chat-h{display:flex;justify-content:space-between;font:700 13px "Rajdhani","Noto Sans KR",sans-serif;letter-spacing:.14em;color:var(--dim);margin-bottom:12px}
+#about .msg-row{display:flex;align-items:flex-end;gap:10px;margin:0 0 10px}
+#about .msg-row.me{justify-content:flex-end;text-align:right}
+#about .av{width:36px;height:36px;flex:none;display:grid;place-items:center;font:700 15px "Noto Sans KR",sans-serif;border:1px solid var(--ac);background:var(--panel);color:var(--ink)}
+#about .me .av{background:var(--ac);color:var(--onac)}
+#about .nm{display:block;font-size:12px;color:var(--dim);margin:0 4px 4px}
+#about p.bub{display:inline-block;margin:0;padding:10px 16px;font-size:16px;font-weight:700;color:var(--ink);letter-spacing:.03em;max-width:32em;text-align:left;line-height:1.5}
+#about .other .bub{background:rgb(var(--rgb)/.1);border:1px solid var(--line);border-radius:2px 16px 16px 16px}
+#about .me .bub{background:var(--ac);color:var(--onac);border-radius:16px 2px 16px 16px}
+#about h3.q{display:flex;width:fit-content;max-width:100%;padding:10px 18px 10px 10px;border:1px solid var(--ac);background:rgb(var(--rgb)/.06);border-radius:0 18px 18px 18px;letter-spacing:.06em;margin-top:34px}#about h3.q::before{display:none}#about .qmark{display:inline-grid;place-items:center;width:28px;height:28px;background:var(--ac);color:var(--onac);font:700 17px "Rajdhani",sans-serif;letter-spacing:0;flex:none}#about h3.q+p.say{margin-left:24px;display:flex;align-items:center;gap:10px;border-left:0;padding-left:0}#about h3.q+p.say::before{content:"A";display:inline-grid;place-items:center;width:28px;height:28px;border:1px solid var(--ac);color:var(--ink);font:700 17px "Rajdhani",sans-serif;letter-spacing:0;flex:none}
+#about h3::before{content:"";width:8px;height:8px;border:2px solid var(--ac);transform:rotate(45deg);flex:none}
+#about p{margin:0 0 8px;line-height:1.75;color:var(--dim)}#about p.say{color:var(--ink);font-weight:700;font-size:17.5px;letter-spacing:.06em;margin:10px 0 12px;padding:6px 0 6px 14px;border-left:3px solid var(--ac)}#about .who{color:var(--ink)}#about .who{padding:8px 12px;border-left:4px solid var(--ac);background:rgb(var(--rgb)/.08);margin-bottom:4px}
+body:not(.locked) #about{display:none}
+.setpick{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 22px;padding-bottom:20px;border-bottom:1px dashed var(--line)}
+.setb{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;padding:8px 20px;font:700 16px "Noto Sans KR",sans-serif;background:var(--memobg);color:var(--ink);border:1px solid var(--line)}
+.setb{flex:1 1 260px;max-width:360px;text-align:left;align-items:flex-start;gap:4px;padding:10px 16px}.setb .sn{font-size:16px}.setb .sr{font:500 12.5px/1.5 "Noto Sans KR",sans-serif;opacity:.85}.setb.on{background:var(--ac);color:var(--onac);border-color:var(--ac)}.setb:disabled{opacity:.5;cursor:default;border-style:dashed}
+#gate .body{padding:clamp(22px,4vw,40px);text-align:center}
+#gate .gbig{font:700 clamp(22px,3.4vw,30px)/1.3 "Noto Sans KR",sans-serif;margin:0 0 8px;letter-spacing:.02em}
+#gate p{margin:0 0 20px;color:var(--dim)}
+#gate button{min-height:56px;font-size:18px;padding:0 28px}
+body.locked #quiz{display:none}body:not(.locked) #gate{display:none}
+#matrix{position:fixed;inset:0;width:100vw;height:100vh;z-index:50;display:none;pointer-events:auto}
+.help button:disabled{opacity:.4;cursor:default}
+#matrix.on{display:block}#matrix.fade{opacity:0}
+
+aside{display:flex;flex-direction:column;gap:16px;max-height:calc(100vh - 190px);overflow:auto}
+#gradeList{list-style:none;margin:0;padding:6px 0}
+#gradeList li{display:flex;align-items:center;gap:12px;padding:7px 14px;border-bottom:1px dashed var(--line);font-size:14px}
+#gradeList li:last-child{border-bottom:0}
+#gradeList li small{display:block;color:var(--dim);font-size:12px}
+#gradeList li .tier{min-width:2.4em}
+#gradeList li.me{background:var(--ac);color:var(--onac)}#gradeList li.me small{color:inherit;opacity:.8}
+.rule{padding:8px 14px 12px;border-top:1px solid var(--line);font-size:13px;color:var(--dim)}.rule summary{cursor:pointer}.rule p{margin:6px 0 0}
+.tier{display:inline-block;min-width:1.6em;letter-spacing:.04em;text-align:center;font:700 15px "Rajdhani",sans-serif;border:1px solid currentColor;padding:0 4px;margin-right:4px}
+.rankmsg{font-size:15px;padding:10px 14px;border-left:4px solid var(--ac);background:rgb(var(--rgb)/.08)}.rankmsg:empty{display:none}
+@media(max-width:900px){aside{max-height:none;overflow:visible}}
+
+.ph{background:var(--ac);color:var(--onac);font:700 19px "Rajdhani","Noto Sans KR",sans-serif;letter-spacing:.14em;padding:8px 14px}
+.pr{display:flex;justify-content:space-between;gap:12px;padding:8px 14px;border-bottom:1px solid rgb(var(--rgb)/.08);font-size:15px}
+.pr span:first-child{color:var(--dim)}
+.pr b{font:600 18px "Rajdhani",sans-serif;letter-spacing:.06em}
+.cells{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;padding:14px}
+.cells a{aspect-ratio:1;border:1.5px solid rgb(var(--rgb)/.45);display:block}
+.cells a.on{background:var(--ac);border-color:var(--ac)}
+.cells a.r{background:var(--ac);border-color:var(--ac)}
+.cells a.w{background:var(--bad);border-color:var(--bad)}
+#stat{text-align:center;padding:12px;font:600 15px "Rajdhani","Noto Sans KR",sans-serif;letter-spacing:.2em;color:var(--dim);border-top:1px solid rgb(var(--rgb)/.08)}
+/* buttons */
+button{font:700 16px "Noto Sans KR",sans-serif;min-height:48px;padding:0 22px;border:1px solid var(--ac);background:var(--ac);color:var(--onac);cursor:pointer;border-radius:0}
+button.ghost{background:transparent;color:var(--ink);border-color:rgb(var(--rgb)/.4)}
+/* result */
+#result{display:none;margin:8px 0 24px}
+#result.show{display:block}
+#result .body{padding:18px clamp(14px,3vw,24px)}
+#score{font:700 clamp(40px,7vw,64px)/1 "Rajdhani",sans-serif;letter-spacing:.06em;margin:0;color:var(--ac)}
+.scorebox{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;margin:0 0 10px}
+#gradeBadge{display:flex;align-items:center;gap:12px}#gradeBadge .big{font:700 clamp(34px,6vw,52px)/1 "Rajdhani",sans-serif;background:var(--ac);color:var(--onac);padding:6px 14px;letter-spacing:.06em}#gradeBadge .pts{font:700 20px "Rajdhani","Noto Sans KR",sans-serif;line-height:1.2}#gradeBadge .pts small{display:block;font:500 13px "Noto Sans KR",sans-serif;color:var(--dim)}
+#verdict{font-size:17px;margin:0 0 20px;max-width:62ch}
+.rows{display:grid;gap:9px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3.5em;gap:12px;align-items:center;font-size:15px}
+.track{height:12px;background:rgb(var(--rgb)/.1)}
+.fill{height:100%;background:var(--ac)}
+.row.low .fill{background:var(--bad)}
+.row span:last-child{text-align:right;font:600 17px "Rajdhani",sans-serif}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr) 3.5em}.row .track{grid-column:1/-1;order:3}}
+#review{margin:20px 0 0;padding-left:1.2em}
+#review li{margin:6px 0}
+#review b{color:var(--ac);font-weight:500}
+#hintRev{margin-top:22px}#hintRev h4{margin:0 0 6px;font-size:15px;color:var(--ac)}#hintRev .hrnote{margin:0 0 10px;font-size:13px;opacity:.8}
+#hintRev .hrg{border-left:3px solid var(--ac);padding:8px 12px;margin:8px 0;background:var(--panel)}#hintRev .hrg.l3{border-left-width:6px}#hintRev .hrg.l1{border-left-style:dashed}
+#hintRev .hrt{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}#hintRev .hrt b{font-weight:700}#hintRev .hrt small{opacity:.8}
+#hintRev ul{margin:6px 0 0;padding-left:1.2em}#hintRev li{margin:4px 0;font-size:14px}#hintRev li span{opacity:.75;font-size:12.5px}#hintRev a{color:var(--ac);font-weight:700;text-decoration-thickness:1px;text-underline-offset:2px}
+.rbtns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px}
+#saveMsg{font-size:15px;color:var(--ac)}
+/* bottom help bar */
+.help{position:fixed;left:0;right:0;bottom:0;z-index:16;background:var(--bg);border-top:1px solid var(--line)}
+.help .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-block:10px}
+.help .msg{flex:1 1 220px;display:flex;align-items:center;gap:12px;border-left:4px solid var(--ac);padding-left:12px;min-height:44px;font-size:15px;letter-spacing:.04em}
+#warn{color:var(--bad)}
+.help button{min-height:44px;padding:0 18px}
+/* memo */
+#memo{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:84px;z-index:19;width:min(420px,calc(100vw - 32px));height:min(60vh,520px);display:none;flex-direction:column;background:var(--panel);border:1px solid var(--ac);box-shadow:0 12px 40px rgb(var(--rgb)/.3)}
+.hlist{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}.hlist:empty{display:none}
+.htxt{margin:0!important}.htxt .hlv{display:inline-block;font:700 12px "Rajdhani","Noto Sans KR",sans-serif;letter-spacing:.08em;background:var(--ac);color:var(--onac);padding:1px 7px;margin-right:8px}
+.htxt.lv3{border-left-style:double;border-left-width:6px}
+.htxt.new{animation:hin .5s ease}@keyframes hin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.hbtn .coin,.coinv{font-family:"Rajdhani",sans-serif;font-weight:700;letter-spacing:.04em}.coinv.low{color:var(--bad)}
+.refill{flex-direction:column;align-items:stretch;gap:4px}.refill:has(#refillBtn[hidden]):has(#refillN:empty){display:none}.rfrow{display:flex;align-items:center;justify-content:space-between;gap:8px}.rfrow[hidden]{display:none}.rfl{font-size:13px;color:var(--dim)}.stepper{display:flex;align-items:center;border:1px solid var(--line)}.stepper button{min-height:32px;min-width:36px;padding:0;font-size:18px;background:var(--memobg);color:var(--ink);border:0}.stepper button:disabled{opacity:.35;cursor:default}.stepper output{min-width:2.4em;text-align:center;font:700 17px "Rajdhani",sans-serif}
+#refillBtn{width:100%;min-height:38px;font-size:14px;background:transparent;color:var(--bad);border:1px dashed var(--bad)}#refillBtn[data-sure]{background:var(--bad);color:#fff;border-style:solid}#refillN{color:var(--bad);font-size:12.5px;text-align:right}#refillN:empty{display:none}
+.hbtn:disabled{opacity:.5;cursor:default}
+.diffpick{border:0;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:left}
+.diffpick legend{font-weight:700;margin-bottom:8px;letter-spacing:.06em}
+.diffpick label{display:block;cursor:pointer}.diffpick input{position:absolute;opacity:0}
+.diffpick label>span{display:flex;flex-direction:column;gap:2px;height:100%;padding:12px 14px;border:1px solid var(--line);background:var(--memobg)}
+.diffpick b{font-size:17px}.diffpick em{font:700 18px "Rajdhani",sans-serif;font-style:normal}.diffpick small{color:var(--dim);font-size:12.5px;line-height:1.5}
+.diffpick input:checked+span{background:var(--ac);color:var(--onac);border-color:var(--ac)}.diffpick input:checked+span small{color:inherit;opacity:.85}
+.diffpick input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+#gate .hrule{font-size:13.5px;margin:0 0 18px}
+#gradeBadge .dtag{font:700 14px "Noto Sans KR",sans-serif;border:1px solid var(--ac);padding:2px 8px;align-self:flex-start}
+@media(max-width:600px){.diffpick{grid-template-columns:1fr}}
+.hintbox{margin-top:10px}.hbtn{min-height:36px;padding:0 14px;font-size:14px;background:transparent;color:var(--ink);border:1px dashed var(--ac)}.hbtn[aria-expanded=true]{background:var(--ac);color:var(--onac);border-style:solid}.htxt{margin:8px 0 0;padding:10px 14px;border-left:4px solid var(--ac);background:rgb(var(--rgb)/.08);font-size:15px}
+#memo.open,#calc.open{display:flex}
+.rz{position:absolute;z-index:2;touch-action:none}.rz.n,.rz.s{left:10px;right:10px;height:10px;cursor:ns-resize}.rz.n{top:-5px}.rz.s{bottom:-5px}.rz.e,.rz.w{top:10px;bottom:10px;width:10px;cursor:ew-resize}.rz.e{right:-5px}.rz.w{left:-5px}.rz.ne,.rz.nw,.rz.se,.rz.sw{width:16px;height:16px}.rz.ne{top:-6px;right:-6px;cursor:nesw-resize}.rz.sw{bottom:-6px;left:-6px;cursor:nesw-resize}.rz.nw{top:-6px;left:-6px;cursor:nwse-resize}.rz.se{bottom:-2px;right:-2px;cursor:nwse-resize;background:linear-gradient(135deg,transparent 0 50%,var(--ac) 50% 58%,transparent 58% 70%,var(--ac) 70% 78%,transparent 78%)}
+
+#memo header,#calc header{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--ac);color:var(--onac);padding:4px 4px 4px 14px;cursor:move;touch-action:none;user-select:none}#memo.drag,#calc.drag{opacity:.92;box-shadow:0 18px 50px rgb(var(--rgb)/.4)}#memo,#calc{overflow:visible;min-width:260px;min-height:200px;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px)}
+#memo header b,#calc header b{font:700 18px "Rajdhani","Noto Sans KR",sans-serif;letter-spacing:.14em}
+#memo header button,#calc header button{min-height:40px;padding:0 14px;font-size:15px;background:var(--bg);color:var(--ink);border-color:var(--onac)}
+#calc{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:84px;z-index:19;width:min(340px,calc(100vw - 32px));height:min(70vh,600px);display:none;flex-direction:column;background:var(--panel);border:1px solid var(--ac);box-shadow:0 12px 40px rgb(var(--rgb)/.3)}
+#memo.front,#calc.front{z-index:20}
+.cbody{flex:1;display:flex;flex-direction:column;gap:8px;padding:10px;overflow:hidden}
+.cdisp{background:var(--memobg);border:1px solid var(--line);padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+#cExpr{border:0;background:transparent;color:var(--ink);font:500 17px ui-monospace,Consolas,monospace;width:100%;padding:2px 0}
+#cExpr:focus-visible{outline:none}.cdisp:focus-within{outline:2px solid var(--ac);outline-offset:-2px}
+#cRes{font:700 26px/1.2 "Rajdhani",ui-monospace,monospace;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}#cRes.err{color:var(--bad);font-size:15px;font-family:"Noto Sans KR",sans-serif}
+.ckeys{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;flex:none}
+.ckeys .k,.cextra .k{min-height:40px;padding:0;font:600 17px "Rajdhani","Noto Sans KR",sans-serif;background:var(--memobg);color:var(--ink);border:1px solid var(--line)}
+.ckeys .k.fn{background:rgb(var(--rgb)/.1);font-size:15px}.ckeys .k.op{background:rgb(var(--rgb)/.18)}.ckeys .k.eq{background:var(--ac);color:var(--onac);border-color:var(--ac)}
+.ckeys .k:active,.cextra .k:active{transform:translateY(1px)}
+.cextra{display:flex;gap:5px;flex-wrap:wrap}.cextra .sm{min-height:34px;font-size:14px;padding:0 10px;flex:1}.cextra #cToMemo{flex:2;min-height:34px;font-size:13px;padding:0 8px;background:transparent;color:var(--ink);border:1px dashed var(--ac)}
+#cHist{list-style:none;margin:0;padding:0;overflow:auto;flex:1;min-height:0;border-top:1px dashed var(--line)}
+#cHist li{display:flex;justify-content:space-between;gap:8px;padding:5px 4px;border-bottom:1px dashed var(--line);font:14px ui-monospace,Consolas,monospace;cursor:pointer}
+#cHist li:hover{background:rgb(var(--rgb)/.08)}#cHist li b{font-weight:700;white-space:nowrap}#cHist li span{color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#cHist li.empty{cursor:default;color:var(--dim);justify-content:center}
+@media(max-width:600px){#calc{left:16px;right:16px;width:auto;height:62vh;bottom:120px}}
+#memoTxt{flex:1;width:100%;border:0;resize:none;padding:12px 14px;font:16px/1.6 ui-monospace,Menlo,Consolas,"Noto Sans KR",monospace;background:var(--memobg);color:var(--ink)}
+#memoTxt:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
+#memo small,#calc small{padding:6px 14px;color:var(--dim);font-size:13px;border-top:1px solid var(--line)}
+@media(max-width:600px){#memo{left:16px;right:16px;width:auto;height:50vh;bottom:120px}.help .msg{flex-basis:100%;min-height:0;font-size:14px}.help .wrap{gap:8px;padding-block:8px}.help button{flex:1}#hint{display:none}#warn:empty{display:none}.help .msg:has(#warn:empty){display:none}.top .wrap{gap:4px}.tab{padding:0 7px;font-size:13.5px;gap:4px;letter-spacing:.02em}.tab::before{display:none}#clock{font-size:18px;padding-left:6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="퀴즈 메뉴"><div class="wrap">
+<a class="tab on" href="#qtop">문제</a>
+<a class="tab" href="#result" id="tabRes" aria-disabled="true">결과</a>
+<button type="button" class="tab" id="memoBtn" aria-expanded="false" aria-controls="memo">메모장</button>
+<button type="button" class="tab" id="calcBtn" aria-expanded="false" aria-controls="calc">계산기</button>
+<button type="button" class="tab" id="themeBtn" aria-label="다크 모드">다크</button>
+<span id="clock" aria-live="off">20:00</span>
+</div><div class="dots"></div></nav>
+
+<div class="wrap">
+<header class="title" id="qtop"><h1>복습 퀴즈</h1><p>— <b id="setName">12월 21일 모의 테스트</b> · <span id="setSub">1·2주차 · 1~9차시 · 주말과제 · 보충학습 · AI 기초반</span></p></header>
+<div class="dots"></div>
+<div class="main">
+<div>
+<section id="result" aria-live="polite" class="panel"><div class="ph">결과</div><div class="body">
+<div class="scorebox"><h2 id="score"></h2><div id="gradeBadge"></div></div>
+<p id="rankMsg" class="rankmsg"></p>
+<p id="verdict"></p>
+<div class="rows" id="rows"></div>
+<ol id="review"></ol>
+<div id="hintRev"></div>
+<div class="rbtns"><button type="button" id="saveMd" hidden>기록 저장 (.md)</button><button type="button" id="copyMd" class="ghost">기록 복사</button><span id="saveMsg" role="status"></span></div>
+</div></section>
+<details id="about" class="panel"><summary class="ph"><span>제작 의도</span><small>굳이 이거 안 봐도 됨</small></summary><div class="body">
+<p class="who"><b>제작자</b> 로보틱스 부트캠프 12기 수강생 배송한</p>
+<h3>제작 의도</h3>
+<p>6명이 모여서 1시간 스터디를 해야 하는 상황인데, 스터디 잡은 날짜는 평일이고, 다들 할 일 있고, 애초에 모르는 거 배우러 온 사람들이라 어디서부터 해야 할지 감부터 안 잡힌다는 문제가 있었어요.</p>
+<p>실제로 해 보니 스터디의 대부분은 입을 터는 게 주요 활동이었고요. 물론 이전 조장님이 잘 이끌고 갔다고 생각했지만요.</p>
+<p>강사님과 매니저님들 의도는 같은 기수끼리 친해져야 나중에 팀 작업할 때 안 불편하다는 거니까. 하지만 친목 자체를 그리 좋아하는 편이 아니어서 말이죠. 팀 작업도 해 봤기에 친목만 있는 활동은 결국에는 좋지 못한 결과로 이어지는 것도 경험했고요.</p>
+<h3>그래서 조장 함</h3>
+<p>조장 하고 싶은 사람을 물으면 아무도 손을 안 들 게 뻔해서 제가 스터디 팀원들에게 이렇게 질문을 했죠.</p>
+<p class="say">"조장 하실 분 계신가요? 없으면 다음 주부터 제가 하고요." …… (정적)</p>
+<p>그렇게 12월 21일부터 조장이 제가 되었고요. 예.</p>
+<h3>근데 문제는</h3>
+<p>저는 실무를 해 본 사람도 아니고요. 대단한 능력자도 아니고, 그렇다고 꿈이 엄청 뚜렷한 것도 아니고요. 할 수 있는 건 복습뿐인데, '저도 잘 모르는 걸 좀 배웠다고 설명한다고 해서 다들 들을까?'라는 생각이 들었고 아니라고 판단했어요.</p>
+<h3>그래서 만든 게 이거</h3>
+<p>설명 대신 문제를 주기로 했어요. 그리고 단순히 문제를 주면 안 할 것 같아서, 1시간 중에 20분 정도면 풀 수 있게 난이도를 낮췄어요. 어떻게든 풀게만 하면 되지 않을까 싶었거든요.</p>
+<p class="say">20분 안에 풀고, 바로 채점되고, 등급 나오고, 뭘 다시 공부해야 하는지 알려 주는 퀴즈.</p>
+<p>이렇게 좀 실용적인 걸 만들면 나중에 정기 평가 테스트 준비하는 데도 도움이 될 것 같고요…</p>
+<p>솔직히 강사님이 보충 강의 가져와서 강의하실 때 제대로 듣는 사람은 별로 없을 거라는 생각도 들거든요. (제가 그렇고요)</p>
+<p>그래서 보충 강의 때 딴짓하다가 놓친 부분도 여기서 잡을 수 있고요. 아무튼 그렇습니다.</p>
+<p class="say">그러니 다들 한 번은 풀어 주시면 감사하겠습니다.</p>
+</div></details>
+<section id="gate" class="panel"><div class="ph">대기 중</div><div class="body">
+<div class="setpick" role="group" aria-label="시험 고르기" id="setPick"></div>
+<p class="gbig">문제는 타이머를 켜야 열려요.</p>
+<p id="gateTxt">준비됐으면 누르세요. 누르는 순간 20분 시작임. 메모장이랑 펜은 미리 챙기세요.</p>
+<fieldset class="diffpick"><legend>난이도 고르기</legend>
+<label><input type="radio" name="diff" value="easy"><span><b>쉬움</b><em>◆ 30</em><small>코인 30개. 힌트 넉넉하게 쓰면서 개념 확인용.</small></span></label>
+<label><input type="radio" name="diff" value="normal" checked><span><b>보통</b><em>◆ 20</em><small>코인 20개. 막히는 문제에만 아껴 쓰기.</small></span></label>
+<label><input type="radio" name="diff" value="hard"><span><b>어려움</b><em>◆ 15</em><small>코인 15개. 상남자 전용. 거의 맨몸으로 풀기.</small></span></label>
+</fieldset>
+<p class="hrule">힌트는 문제마다 3단계예요. 1단계 ◆1, 2단계 ◆2, 3단계 ◆3. 단계가 올라갈수록 정답에 가까워져요. 쓴 코인 1개당 점수 −10점. 코인이 바닥나면 ◆5개를 충전할 수 있지만, 1번에 −100점이에요.</p>
+<button type="button" id="gateStart">▶ 타이머 시작하고 문제 열기</button>
+</div></section>
+<form id="quiz" novalidate></form>
+</div>
+<aside><div class="panel">
+<div class="ph">상태</div>
+<div class="pr"><span>응답</span><b id="cnt">0 / 30</b></div>
+<div class="pr"><span id="leftL">남은 시간</span><b id="leftT">20:00</b></div>
+<div class="pr"><span>난이도 · 반짝 코인</span><b><span id="diffLbl">보통</span> <span id="coinLeft" class="coinv">◆ 20 / 20</span></b></div>
+<div class="pr refill"><div class="rfrow" id="rfRow" hidden><span class="rfl">충전 횟수</span><div class="stepper"><button type="button" id="rfMinus" aria-label="횟수 줄이기">−</button><output id="rfQty">1</output><button type="button" id="rfPlus" aria-label="횟수 늘리기">+</button></div></div><button type="button" id="refillBtn" hidden>◆+5 충전 (−100점)</button><small id="refillN"></small></div>
+<div class="pr tbtn"><button type="button" id="startT">▶ 타이머 시작</button></div>
+<div class="pr"><span>통과 기준</span><b id="passT">25 / 30</b></div>
+<div class="cells" id="cells" aria-label="문항 진행 상황"></div>
+<div id="stat">풀이 중</div>
+</div>
+<div class="panel gradep"><div class="ph">등급 기준</div>
+<ol id="gradeList"><li id="gSS"><span class="tier">SS</span><span>3300점 이상<small>30개 전부 + 10분 안에</small></span></li><li id="gS"><span class="tier">S</span><span>3000점 이상<small>29개 이상</small></span></li><li id="gA"><span class="tier">A</span><span>2700점 이상</span></li><li id="gB"><span class="tier">B</span><span>2400점 이상<small>통과선(25개) 근처</small></span></li><li id="gC"><span class="tier">C</span><span>2100점 이상</span></li><li id="gD"><span class="tier">D</span><span>1800점 이상</span></li><li id="gF"><span class="tier">F</span><span>1800점 미만</span></li></ol>
+<div class="rule"><b>점수 계산법</b><p id="ruleP">정답 1개 = 100점. 빨리 풀면 최대 600점 보너스인데, 보너스는 정답률의 세제곱만큼만 줘요. 다 맞히면 100%, 25개면 58%, 20개면 30%, 10개면 4%. 대충 찍고 빨리 내면 보너스 거의 없음. 힌트에 쓴 코인 1개당 −10점. 코인 충전(◆+5)은 1번에 −100점. 20분 넘기면 보너스 0.</p></div>
+</div></aside>
+</div>
+</div>
+
+<div class="help"><div class="dots"></div><div class="wrap">
+<div class="msg"><span id="hint">보기 골라서 풀면 돼요. 계산 문제는 머리로 하지 말고 메모장 쓰세요. 막히면 힌트 눌러도 돼요. 근데 여러분 같은 상남자라면 힌트 따위 안 보실 거라 믿습니다.</span><span id="warn" role="status"></span></div>
+<button type="button" id="grade">채점하기</button>
+<button type="button" id="reset" class="ghost">처음부터</button>
+</div></div>
+
+<div id="calc" role="dialog" aria-label="계산기"><header title="잡고 끌어서 옮기기"><b>계산기 ✥</b><button type="button" id="calcClose">닫기</button></header>
+<div class="cbody"><div class="cdisp"><input id="cExpr" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="식 입력 (예: 28*28*1)" aria-label="계산식"><output id="cRes" aria-live="polite">0</output></div>
+<div class="ckeys"><button type="button" class="k fn" data-t="clr" data-v="C">C</button><button type="button" class="k fn" data-t="bs" data-v="⌫">⌫</button><button type="button" class="k" data-t="in" data-v="(">(</button><button type="button" class="k" data-t="in" data-v=")">)</button><button type="button" class="k op" data-t="in" data-v="÷">÷</button><button type="button" class="k fn" data-t="fn" data-v="sqrt(">√</button><button type="button" class="k" data-t="in" data-v="7">7</button><button type="button" class="k" data-t="in" data-v="8">8</button><button type="button" class="k" data-t="in" data-v="9">9</button><button type="button" class="k op" data-t="in" data-v="×">×</button><button type="button" class="k fn" data-t="in" data-v="^2">x²</button><button type="button" class="k" data-t="in" data-v="4">4</button><button type="button" class="k" data-t="in" data-v="5">5</button><button type="button" class="k" data-t="in" data-v="6">6</button><button type="button" class="k op" data-t="in" data-v="−">−</button><button type="button" class="k op" data-t="in" data-v="^">^</button><button type="button" class="k" data-t="in" data-v="1">1</button><button type="button" class="k" data-t="in" data-v="2">2</button><button type="button" class="k" data-t="in" data-v="3">3</button><button type="button" class="k op" data-t="in" data-v="+">+</button><button type="button" class="k fn" data-t="fn" data-v="ln(">ln</button><button type="button" class="k fn" data-t="fn" data-v="log(">log</button><button type="button" class="k" data-t="in" data-v="0">0</button><button type="button" class="k" data-t="in" data-v=".">.</button><button type="button" class="k eq" data-t="eq" data-v="=">=</button></div>
+<div class="cextra"><button type="button" class="k sm" data-t="in" data-v="π">π</button><button type="button" class="k sm" data-t="in" data-v="e">e</button><button type="button" class="k sm" data-t="fn" data-v="exp(">exp</button><button type="button" class="k sm" data-t="fn" data-v="abs(">abs</button><button type="button" class="ghost sm" id="cToMemo">메모장에 붙이기</button></div>
+<ol id="cHist" aria-label="계산 기록"></ol></div>
+<small>Enter = 계산 · 기록 누르면 다시 불러옴 · 가장자리 끌어서 크기 조절</small><i class="rz n" data-d="n" aria-hidden="true"></i><i class="rz s" data-d="s" aria-hidden="true"></i><i class="rz e" data-d="e" aria-hidden="true"></i><i class="rz w" data-d="w" aria-hidden="true"></i><i class="rz ne" data-d="ne" aria-hidden="true"></i><i class="rz nw" data-d="nw" aria-hidden="true"></i><i class="rz se" data-d="se" aria-hidden="true"></i><i class="rz sw" data-d="sw" aria-hidden="true"></i></div>
+<div id="memo" role="dialog" aria-label="메모장"><header title="잡고 끌어서 옮기기"><b>메모장 ✥</b><button type="button" id="memoClose">닫기</button></header><textarea id="memoTxt" placeholder="계산이나 풀이를 자유롭게 적어 보세요. 적은 내용은 자동으로 저장되고, 기록 저장 때 함께 들어가요."></textarea><small>자동 저장됨 · 가장자리를 끌면 크기 조절</small><i class="rz n" data-d="n" aria-hidden="true"></i><i class="rz s" data-d="s" aria-hidden="true"></i><i class="rz e" data-d="e" aria-hidden="true"></i><i class="rz w" data-d="w" aria-hidden="true"></i><i class="rz ne" data-d="ne" aria-hidden="true"></i><i class="rz nw" data-d="nw" aria-hidden="true"></i><i class="rz se" data-d="se" aria-hidden="true"></i><i class="rz sw" data-d="sw" aria-hidden="true"></i></div>
+
+<script>
+{
+const T_1221={
+ s1:"1차시 · 딥러닝 필수 파이썬",
+ s2:"2차시 · NumPy·Matplotlib",
+ s3:"3차시 · PyTorch 텐서와 자동 미분",
+ s4:"4차시 · 신경망·역전파·활성화 함수",
+ s5:"5차시 · 경사하강법 구현",
+ s6:"6차시 · 손실함수",
+ s7:"7차시 · 선형회귀",
+ s8:"8차시 · 이진분류",
+ s9:"9차시 · 다중분류",
+ bo:"보충학습 · 이미지 데이터",
+ ai:"AI 기초반 · Day 01~05"
+};
+const Q_1221=[
+{"t":"s1","q":"다음 코드를 실행했을 때 출력은?","c":"x = np.array([5, 7, 9])\ny = x\nx[0] = 100\nprint(y)","o":["[100 7 9]","[5 7 9]","[100 100 100]","오류가 난다"],"a":0,"e":"y = x는 복사가 아님. 같은 배열에 이름표만 하나 더 붙인 거예요. 그래서 x 바꾸면 y도 같이 바뀜. 원본 지키고 싶으면? y = x.copy()로 진짜 복사하면 됩니다."},
+{"t":"s1","q":"PyTorch 모델을 <code>model.forward(x)</code>가 아니라 <code>model(x)</code>처럼 함수처럼 호출할 수 있는 이유는?","o":["forward가 자동으로 전역 함수로 등록되기 때문에","__init__이 호출될 때마다 forward가 실행되기 때문에","nn.Module에 정의된 __call__ 메서드가 forward를 실행해 주기 때문에","model이 클래스가 아니라 함수이기 때문에"],"a":2,"e":"비밀은 __call__임. 인스턴스 뒤에 괄호 붙이면 __call__이 불리는데, nn.Module의 __call__이 안에서 forward를 대신 실행해 줘요. 그래서 net(inputs)만 써도 순전파 끝. 편하죠?"},
+{"t":"s1","w":1,"q":"다음 중 파이썬의 기본 자료구조가 아닌 것은?","o":["리스트 (list)","데이터프레임 (DataFrame)","딕셔너리 (dict)","튜플 (tuple)"],"a":1,"e":"리스트, 튜플, 딕셔너리, 집합(set)은 파이썬 깔면 그냥 딸려 오는 기본 자료구조예요. 데이터프레임은요? pandas 깔아야 쓸 수 있는 남의 집 물건입니다."},
+{"t":"s2","q":"shape이 (4, 3)인 배열에 더했을 때 브로드캐스팅 오류가 나는 배열은?","o":["shape (3,)","shape (4, 1)","shape (1, 3)","shape (4,)"],"a":3,"e":"브로드캐스팅은 뒤쪽 차원부터 비교해요. 같거나 1이면 통과, 아니면 탈락. (4,)는 마지막 축 3이랑 비교되는데 4 ≠ 3이고 1도 아님. 그래서 오류. (4, 1)은 1이 3으로 쭉 늘어나서 문제없어요."},
+{"t":"s2","q":"학생 5명 × 과목 3개 점수 배열(shape (5, 3))에서 <code>scores.mean(axis=0)</code>의 결과 shape은?","o":["(5, 1)","(1, 3)","(5,)","(3,)"],"a":3,"e":"집계 함수는 지정한 축을 날려 버려요. (5, 3)에서 axis=0(학생 축)을 날리면 과목별 평균 (3,)만 남음. (1, 3)처럼 축 모양 남기고 싶으면 keepdims=True 주면 됩니다."},
+{"t":"s2","q":"데이터 [2, 4, 6, 8]을 Min-Max 정규화할 때 6의 정규화 값은?","o":["0.5","약 0.67","1.34","0.75"],"a":1,"e":"공식 그대로 넣으면 끝. (6 − 2) / (8 − 2) = 4/6 ≈ 0.67이에요. 참고로 표준화는 z = (x − 평균) / 표준편차라서 다른 거예요. 둘이 헷갈리면 시험장에서 울게 됩니다."},
+{"t":"s3","q":"<code>r3 = torch.randn((3, 2, 2))</code>일 때 오류가 나는 코드는?","o":["r3.view(5, -1)","r3.view(3, -1)","r3.view(2, -1, 3)","r3.view(-1)"],"a":0,"e":"원소가 3 × 2 × 2 = 12개죠? -1은 나누어떨어질 때만 알아서 계산해 줘요. 12를 5로 나눠 보세요. 안 떨어지죠? 그래서 view(5, -1)은 RuntimeError. 나머지는 [12], [3, 4], [2, 2, 3]으로 잘 바뀝니다."},
+{"t":"s3","q":"224×224 컬러 이미지 32장을 PyTorch 학습용 텐서로 담을 때 shape은?","o":["(32, 224, 224, 3)","(3, 32, 224, 224)","(32, 3, 224, 224)","(224, 224, 3, 32)"],"a":2,"e":"PyTorch는 (개수, 채널, 세로, 가로) = (N, C, H, W) 순서를 좋아해요. (32, 224, 224, 3)은 채널을 맨 뒤에 두는 이미지 파일·NumPy 스타일이고요. 둘이 다르다는 거, 이거 진짜 자주 틀림."},
+{"t":"s4","q":"신경망에서 활성화 함수 없이 Linear 층만 여러 개 쌓으면 어떻게 될까요?","o":["층을 많이 쌓을수록 곡선도 잘 학습한다","기울기 폭발이 반드시 일어난다","여러 층이 결국 하나의 선형 층과 같아진다","출력이 항상 0과 1 사이가 된다"],"a":2,"e":"선형 + 선형 = 선형이에요. 그래서 Linear만 100층 쌓아도 결국 직선 하나랑 똑같음. 층 쌓은 보람이 없죠? 활성화 함수가 비선형성을 넣어 줘야 깊게 쌓는 의미가 생겨요. 5차시 y = x² 실험에서도 ReLU 넣은 모델만 곡선을 따라갔어요."},
+{"t":"s4","q":"훈련(Train) 오차는 낮은데 검증(Validation) 오차는 높고, 분산(Variance)이 큰 상태는?","o":["과대적합 (Overfitting)","과소적합 (Underfitting)","국소 최적해","기울기 소실"],"a":0,"e":"과대적합은 시험 문제를 이해 안 하고 답만 외운 상태예요. 훈련 데이터는 100점인데 새 문제 나오면 와르르. 편향은 낮고 분산은 큼. 반대로 과소적합은 모델이 너무 단순해서 Train, Val 둘 다 못 맞혀요."},
+{"t":"s4","q":"시그모이드나 tanh를 쓴 깊은 신경망에서 역전파 중 기울기가 0에 가까워져 앞쪽 층이 학습되지 않는 문제와, 은닉층에 주로 쓰는 해결책의 짝은?","o":["국소 최적해 / 은닉층 제거","기울기 폭발 / Sigmoid 사용","과적합 / 학습률 키우기","기울기 소실 / ReLU 사용"],"a":3,"e":"이게 기울기 소실(Vanishing Gradient)이에요. 시그모이드 미분은 최대 0.25라 층마다 곱하면 점점 0이 됨. 은닉층에 ReLU 쓰면 많이 나아져요. He·Xavier 초기화, BatchNorm도 도움 되고요. 강사님이 시험에 나온다고 찍어 준 거니까 꼭 챙기세요."},
+{"t":"s5","q":"다음 모델에 <code>torch.randn(100, 784)</code>를 넣으면 출력 shape은?","c":"net = nn.Sequential(\n    nn.Linear(784, 128),\n    nn.ReLU(inplace=True),\n    nn.Linear(128, 10)\n)","o":["(100, 128)","(100, 10)","(784, 10)","(10,)"],"a":1,"e":"배치 100은 건드리지 않고, 특성만 784 → 128 → 10으로 바뀌어요. 그래서 (100, 10). 그리고 앞 층 출력(128)이랑 다음 층 입력(128)이 같아야 한다는 거, 안 맞으면 바로 에러 뿜습니다."},
+{"t":"s5","q":"활성화 함수에 맞는 가중치 초기화 짝으로 맞는 것은?","o":["ReLU → Xavier, Tanh → He","ReLU → He(Kaiming), Tanh → Xavier","ReLU와 Tanh 모두 0으로 초기화","ReLU → 직교 초기화, Tanh → He"],"a":1,"e":"ReLU(특히 CNN + ReLU)면 nn.init.kaiming_normal_ (He), Linear + Tanh면 nn.init.xavier_normal_ (Xavier). 이렇게 짝으로 외우면 돼요. 0으로 다 초기화하면요? 뉴런들이 전부 똑같이 학습해서 망합니다."},
+{"t":"s5","w":1,"q":"\"훈련 데이터 전체가 아닌 일부만 랜덤하게 선택해 기울기를 계산하므로 속도가 빠르다.\" 이 설명에 해당하는 경사하강법은?","o":["배치 경사하강법","최소제곱법 (OLS)","뉴턴 방법","확률적 경사하강법 (SGD)"],"a":3,"e":"SGD는 랜덤하게 몇 개만 뽑아서 기울기를 구해요. 그래서 빠르고 메모리도 덜 먹음. 대신 방향이 왔다 갔다 좀 불안정해요. 작은 묶음 단위로 하는 건 미니배치 경사하강법이라고 부릅니다."},
+{"t":"s6","q":"실제값 [10, 20, 30], 예측값 [12, 19, 35]일 때 MSE는?","o":["30","약 2.67","10","8"],"a":2,"e":"오차 2, −1, 5를 제곱하면 4, 1, 25. 다 더하면 30, 3으로 나누면 10. 끝이에요. MAE로 하면 (2 + 1 + 5) / 3 ≈ 2.67인데, 제곱하는 MSE가 큰 오차(이상치)에 훨씬 민감하다는 것도 같이 기억하세요."},
+{"t":"s6","q":"라벨 스무딩(Label Smoothing)으로 정답 1을 0.9 정도로 낮춰 학습하는 목적은?","o":["모델이 지나치게 확신(과신)하지 않게 하려고","학습 속도를 높이려고","클래스 개수를 줄이려고","손실을 항상 0으로 만들려고"],"a":0,"e":"정답을 1이 아니라 0.9 정도로 살짝 낮춰서, 모델이 '100% 확실함!' 하고 깝치지 않게 하는 거예요. 식은 y_smooth = y × (1 − α) + α / K이고 α = 0.1을 제일 많이 써요."},
+{"t":"s6","w":1,"q":"손실 함수(Loss)와 비용 함수(Cost)의 차이로 알맞은 것은?","o":["손실은 샘플 하나의 오차, 비용은 전체(또는 배치) 데이터의 평균 오차이다","손실은 회귀에만, 비용은 분류에만 쓴다","손실은 클수록 좋고 비용은 작을수록 좋다","둘은 완전히 같은 뜻이라 구분하지 않는다"],"a":0,"e":"손실은 샘플 하나의 오차, 비용은 그걸 전체(또는 배치)로 모아 평균 낸 거예요. 실무에선 막 섞어 부르기도 하는데, 주말과제에선 이 구분이 핵심이었죠?"},
+{"t":"s7","q":"회귀 모델의 R² Score가 0보다 작게 나왔다면 의미는?","o":["모델이 데이터 변동을 거의 완벽하게 설명한다","과소적합이 전혀 없다는 뜻이다","손실이 0이라는 뜻이다","평균값만 출력하는 모델보다도 못하다"],"a":3,"e":"R² ≈ 1이면 잘 설명, R² ≈ 0이면 평균만 찍는 수준, R² < 0이면요? 평균만 찍는 것보다 못한 모델이에요. 그냥 평균 내는 게 낫다는 뜻이니까 꽤 굴욕적인 점수죠. 참고로 R²는 학습 끝나고 보는 평가 지표, MSE는 학습 중 쓰는 손실 함수예요."},
+{"t":"s7","q":"가중치를 정확히 0으로 만들 수 있어 특성(변수) 선택 효과가 있는 규제는?","o":["Ridge (L2)","Lasso (L1)","Batch Normalization","Dropout"],"a":1,"e":"Lasso(L1)는 가중치 절댓값 합을 벌점으로 줘서 쓸모없는 계수를 딱 0으로 만들어 버려요. 그래서 변수 선택 효과가 있음. Ridge(L2)는 제곱합이라 0 근처까지만 줄여요. PyTorch에선 optimizer의 weight_decay로 넣어요."},
+{"t":"s8","q":"Sigmoid 없이 로짓을 출력하고 <code>nn.BCEWithLogitsLoss</code>로 학습한 모델에서, 로짓으로 바로 1(양성)을 판정할 기준값은?","o":["로짓 > 0.5","로짓 > 1.0","로짓 > 0.0","로짓 > −1.0"],"a":2,"e":"sigmoid(0) = 0.5예요. 그러니까 '확률 > 0.5'랑 '로짓 > 0.0'은 같은 말. 수업 코드에서 predicted = (net(inputs) > 0.0).long()을 쓴 이유가 이거예요. 모델 끝에 Sigmoid 붙이고 BCELoss 쓰면 기준은 다시 0.5고요."},
+{"t":"s8","w":1,"q":"혼동 행렬이 TP = 40, FN = 10, FP = 20, TN = 30일 때 정밀도(Precision)는? (소수점 셋째 자리)","o":["0.700","0.800","0.667","0.571"],"a":2,"e":"정밀도 = TP / (TP + FP) = 40 / 60 ≈ 0.667. 내가 '양성!' 하고 외친 것 중에 진짜 양성이 몇 개냐는 거예요. 재현율은 TP / (TP + FN) = 0.800, 정확도는 (40 + 30) / 100 = 0.700. 보기에 다 깔아 놨으니 헷갈리면 낚입니다."},
+{"t":"s8","w":1,"q":"다음 중 이진 분류로 풀기 어려운 문제는?","o":["이메일 내용으로 스팸 메일 분류","기온과 습도로 날씨(맑음·흐림·비·눈) 예측","거래 데이터로 피싱 계정 분류","고객 정보로 구매 여부 예측"],"a":1,"e":"이진 분류는 답이 딱 두 개(예/아니오)일 때 써요. 날씨는 맑음·흐림·비·눈 넷 중 하나 고르는 거라 다중 분류. 나머지 셋은 전부 예/아니오로 끝나요."},
+{"t":"s9","q":"다중 분류 모델의 출력 <code>outputs</code>(shape (75, 3))에서 <code>torch.max(outputs, 1)[1]</code>이 돌려주는 것은?","o":["각 행의 최댓값","전체에서 가장 큰 값 하나","각 열의 최댓값","각 행에서 가장 큰 값의 위치 = 예측 클래스 번호"],"a":3,"e":"torch.max(x, 1)은 행마다 (최댓값, 그 위치) 두 개를 같이 돌려줘요. [1]은 위치, 즉 예측 클래스 번호. 그리고 정답 레이블은 long 타입이어야 한다는 것도 잊지 마세요."},
+{"t":"s9","w":1,"q":"소프트맥스(softmax) 함수에 대한 설명으로 옳지 않은 것은?","o":["입력값을 모두 같은 비율의 확률로 바꿔 반환한다","다중 분류에서 사용하는 함수이다","여러 개의 입력과 여러 개의 출력을 갖는다","출력의 합이 1이다"],"a":0,"e":"소프트맥스는 큰 점수엔 큰 확률, 작은 점수엔 작은 확률을 주고 합을 1로 맞춰요. 다 똑같이 나눠 주면 그건 소프트맥스가 아니라 그냥 N빵이죠. 가장 큰 값만 1로 만드는 hard max랑 달리 부드럽게 나눠 준다는 게 포인트예요."},
+{"t":"bo","q":"8bit 흑백 MNIST 이미지(28×28) 한 장의 용량은?","o":["98 byte","784 byte","2,352 byte","6,272 byte"],"a":1,"e":"용량 = H × W × C × 비트 ÷ 8 = 28 × 28 × 1 × 8 ÷ 8 = 784 byte. 2,352는 채널을 3으로 잘못 넣은 거고, 6,272는 ÷ 8 까먹은 거예요. 784, 어디서 많이 봤죠? MNIST를 (N, 784)로 펼칠 때 그 숫자예요."},
+{"t":"bo","q":"<code>cv2.imread()</code>로 읽은 사진을 변환 없이 matplotlib로 띄웠더니 파란 하늘이 주황색으로 보입니다. 이유는?","o":["OpenCV는 shape을 (C, H, W)로 읽기 때문에","OpenCV는 값을 0~1 실수로 읽기 때문에","OpenCV는 채널을 BGR 순서로 읽기 때문에","JPEG 압축이 풀리지 않았기 때문에"],"a":2,"e":"OpenCV는 (H, W, C) uint8로 읽긴 하는데 채널 순서가 BGR이에요. 빨강이랑 파랑이 자리를 바꿔서 하늘이 주황색이 됨. <code>cv2.cvtColor(img, cv2.COLOR_BGR2RGB)</code> 한 줄이면 제 색 돌아와요."},
+{"t":"ai","q":"다음 코드에서 출력되는 정확도는?","c":"y_true = np.array([1, 0, 1, 1])\ny_pred = np.array([1, 0, 0, 1])\nprint((y_true == y_pred).mean())","o":["0.25","0.5","0.75","1.0"],"a":2,"e":"같은 자리끼리 비교하면 [True, True, False, True]. True는 1, False는 0이니까 평균 내면 3/4 = 0.75. 이게 바로 정확도예요. 한 줄로 정확도 구하는 꿀팁이니 외워 두세요."},
+{"t":"ai","q":"다음 코드를 실행한 뒤 <code>shared</code>의 첫 번째 값은?","c":"np_arr = np.array([1.0, 2.0, 3.0])\nshared = torch.from_numpy(np_arr)\nnp_arr[0] = 100.0","o":["100.0","1.0","0.0","오류가 난다"],"a":0,"e":"torch.from_numpy()는 복사를 안 하고 NumPy 배열이랑 메모리를 같이 써요. 그래서 np_arr 바꾸면 shared도 100.0으로 바뀜. 따로 놀게 하고 싶으면 torch.tensor(np_arr)로 복사본 만드세요."},
+{"t":"ai","q":"훈련/검증 데이터를 나눈 뒤 StandardScaler로 표준화할 때 정보 누수를 막는 방법은?","o":["전체 데이터로 fit한 뒤 둘 다 transform","검증 데이터로 fit한 뒤 둘 다 transform","훈련과 검증 데이터를 각각 fit_transform","훈련 데이터로 fit_transform, 검증 데이터는 transform만"],"a":3,"e":"평균, 표준편차는 훈련 데이터로만 fit. 검증·새 데이터는 그 값으로 transform만. 검증 데이터로 fit하면 시험 문제 미리 보고 공부한 셈이라 반칙이에요. 이게 정보 누수(data leakage)입니다."},
+{"t":"ai","q":"iris 3품종 분류 모델 <code>nn.Linear(4, 3)</code>의 가중치 W shape과 전체 학습 파라미터 수는?","o":["W (3, 4), 15개","W (4, 3), 12개","W (3, 4), 12개","W (4, 3), 7개"],"a":0,"e":"nn.Linear(입력, 출력)의 weight는 (출력, 입력) = (3, 4)예요. 뒤집혀 있어서 은근 헷갈림. 원소 12개 + 편향 3개 = 15개. 편향 까먹으면 12 찍고 틀립니다."}
+];
+const S_1221=[
+["얕은 복사(y = x)와 깊은 복사(x.copy())의 차이, 컨테이너가 메모리 주소를 저장한다는 점","1차시 일일 강의 요약 · 2. 컨테이너와 복사"],
+["__call__과 forward의 관계 (net(inputs)가 forward를 실행하는 이유)","1차시 일일 강의 요약 · 4. 클래스(OOP) / 7차시 강의 PDF · __call__과 forward"],
+["파이썬 기본 자료구조 4가지(list, tuple, dict, set)와 pandas DataFrame 구분","1주차 주말과제 · 1차시 문제 1 / 1차시_01_Python_basic.ipynb"],
+["브로드캐스팅 규칙: 뒤쪽 차원부터 비교, 같거나 1이면 통과","2차시 강의 PDF 08~09쪽 / 2차시 오답노트 1번"],
+["집계 후 shape: 지정한 축이 사라짐, keepdims=True일 때만 1로 남음","2차시 강의 PDF 11쪽 축(Axis) / 2차시 오답노트 2번"],
+["외워야 할 공식: 정규화(Min-Max), 표준화, MSE, MAE","2차시 오답노트 5번 / 강사님 채팅 메모(2차시) 외워야 하는 공식"],
+["view·reshape의 -1: 원소 개수가 나누어떨어질 때만 자동 계산","3차시 강의 PDF · 텐서 형태 변환 / 3차시 오답노트 1번"],
+["이미지 텐서 순서 (N, C, H, W)와 NumPy·이미지 파일의 (H, W, C) 차이","3차시 강의 PDF · 컬러 이미지와 4차원 텐서 / 3차시 오답노트 4번"],
+["활성화 함수의 역할: 선형 + 선형 = 선형, 비선형성 부여","4차시 강의 PDF 24~25쪽 / 5차시 강의 PDF · 세 가지 모델 비교 실험"],
+["과소적합(High Bias)과 과대적합(High Variance), 편향-분산 트레이드오프","4차시 강의 PDF 45~47쪽 / 4차시 과제 문제 5"],
+["기울기 소실 원인(Sigmoid·tanh)과 해결책(ReLU, He·Xavier 초기화, BatchNorm) ★시험","4차시 강사님 채팅 메모 / 5차시 강의 PDF · 기울기 소실 문제"],
+["nn.Linear 입출력 차원 연결과 배치 차원이 유지된다는 점","5차시 강의 PDF · 손글씨 숫자 분류 모델 구현 / 8차시 강사님 메모(입출력 차원)"],
+["가중치 초기화: ReLU → He(Kaiming), Tanh → Xavier","5차시 강의 PDF · Xavier vs He 초기화, 상황별 초기화 선택"],
+["경사하강법 종류: 배치, 확률적(SGD), 미니배치의 차이","2주차 주말과제 · 5차시 문제 1 / 개론 2주차 요약본 5.2"],
+["MSE·MAE 계산과 MSE가 이상치에 민감한 이유","6차시 강의 PDF · 회귀용 손실함수 / 6차시 과제 문제 1"],
+["라벨 스무딩 목적(과신 방지)과 식 y × (1 − α) + α / K","6차시 강의 PDF · 라벨 스무딩 / 6차시_01 노트북"],
+["손실 함수(샘플 하나) vs 비용 함수(전체·배치 평균)","2주차 주말과제 · 6차시 문제 1 / 6차시 강의 PDF · 손실함수란"],
+["R² Score 해석: 1, 0, 음수의 의미와 MSE와의 역할 차이","7차시 강의 PDF · R² Score 값의 의미와 해석"],
+["Ridge(L2, weight_decay)와 Lasso(L1, 계수 0으로 특성 선택), ElasticNet","7차시 강의 PDF · Ridge / Lasso / ElasticNet"],
+["BCELoss(기준 0.5) vs BCEWithLogitsLoss(로짓 기준 0.0)","8차시 강의 PDF · BCELoss vs BCEWithLogitsLoss / 8차시 일일 요약"],
+["혼동 행렬로 정확도·정밀도·재현율·F1 계산","2주차 주말과제 · 8차시 문제 2 / 4차시 강의 PDF 55~60쪽"],
+["이진 분류와 다중 분류 문제 구분","2주차 주말과제 · 8차시 문제 1 / 8차시 강의 PDF · 이진 분류"],
+["torch.max(x, 1)의 [0] 값과 [1] 인덱스, 예측 클래스 구하기","9차시 강의 PDF · torch.max로 예측값 해석하기 / 3차시 오답노트 3번"],
+["소프트맥스 성질: 합이 1, 큰 점수에 큰 확률 (hard max와 차이)","2주차 주말과제 · 9차시 문제 1 / 9차시 강의 PDF · 소프트맥스 함수"],
+["이미지 용량 = H × W × C × 비트 ÷ 8, float32면 4배","보충강의_01 17쪽 이미지 용량 계산"],
+["라이브러리별 이미지 배열: OpenCV BGR, PyTorch (C, H, W)","보충강의_01 19쪽 라이브러리마다 다른 이미지 배열"],
+["불리언 비교로 정확도 계산 (True = 1이라 평균 = 정확도)","AI 기초반 Day01_Numpy_Matplotlib · 9. 정확도 계산"],
+["torch.from_numpy(메모리 공유) vs torch.tensor(복사)","AI 기초반 Day02_Pytorch · 3-8 NumPy 변환과 device 이동"],
+["표준화 정보 누수 방지: 훈련 데이터로만 fit","AI 기초반 Day04_이진분류 · 5-7 표준화"],
+["nn.Linear(입력, 출력)의 weight shape (출력, 입력)과 파라미터 수","AI 기초반 Day05_다중분류 · 6-3 가중치 행렬 / 7차시 일일 요약"]
+];
+const L="①②③④";
+const $=i=>document.getElementById(i);
+const form=$("quiz"),cells=$("cells");
+const H_1221=["y = x 하면 배열이 복사될까요? 아니면 같은 배열에 이름표만 하나 더 붙는 걸까요? 이것만 생각해 보세요.", "객체 뒤에 괄호 () 붙이면 몰래 불리는 던더 메서드가 하나 있어요. 뭐였죠?", "나머지 셋은 import 없이 바로 쓸 수 있어요. 하나만 pandas 깔아야 나오는 애예요.", "오른쪽 끝 차원부터 비교해 보세요. 같거나, 둘 중 하나가 1이면 통과. 아니면 탈락이에요.", "axis=0으로 평균 내면 그 축(학생 5명)이 사라져요. 뭐가 남을까요?", "(x − 최솟값) / (최댓값 − 최솟값). 최솟값 2, 최댓값 8 넣으면 끝나요. 메모장 쓰세요.", "view는 원소 개수가 그대로여야 해요. 3×2×2 = 12개를 그 모양으로 딱 나눌 수 있나요?", "PyTorch 이미지 텐서는 (배치, 채널, 높이, 너비) 순서예요. 채널이 어디 붙어 있는지 보세요.", "직선에 직선을 넣으면 뭐가 나올까요? 곡선이 갑자기 튀어나올까요?", "훈련 데이터는 잘 맞히는데 새 문제는 못 맞힌다? 답만 외운 학생이랑 똑같은 상태예요.", "시그모이드 미분은 최대 0.25라 층마다 곱하면 쪼그라들어요. 양수 구간 기울기가 1인 함수가 구원투수예요.", "배치 100은 건드리지 마세요. 마지막 Linear의 출력 크기만 보면 됩니다.", "He는 ReLU처럼 절반을 0으로 자르는 애용, Xavier는 0 중심으로 대칭인 애용이에요.", "'확률적(stochastic)' = '랜덤하게 뽑는다'예요. 이거 하나면 풀려요.", "오차는 −2, 1, −5. 제곱해서 더하고 3으로 나누면 끝이에요.", "정답을 100% 확신하라고 안 가르치고 일부러 여지를 남기는 이유가 뭘까요?", "하나는 데이터 한 개짜리 값, 하나는 그걸 다 모아 평균 낸 값이에요.", "R² = 1 − (모델 오차 / 평균만 찍었을 때 오차). 이게 음수가 되려면 모델이 얼마나 못해야 할까요?", "L1은 절댓값이라 딱 0까지 밀어 버릴 수 있고, L2는 제곱이라 0 근처까지만 가요.", "sigmoid(z) = 0.5가 되는 z가 얼마였죠? 그게 기준이에요.", "정밀도 = TP / (TP + FP). 내가 '양성!' 한 것 중에 진짜가 몇 개냐는 거예요.", "이진 분류는 답이 예/아니오 두 개일 때예요. 답이 셋 이상인 보기를 찾아보세요.", "torch.max(x, 1)은 (값, 위치) 두 개를 돌려줘요. [1]은 그중 두 번째예요.", "소프트맥스는 큰 점수에 큰 확률을 줘요. '다 같은 비율'이 말이 될까요?", "8bit = 1byte예요. 흑백이니까 채널 1개. 28 × 28 × 1만 하면 돼요.", "OpenCV는 채널 순서가 RGB가 아니에요. 빨강이랑 파랑이 자리를 바꾸면 하늘이 무슨 색이 될까요?", "== 하면 True/False 배열이 나오고 mean()은 True를 1로 세요. 4개 중 몇 개 같나요?", "torch.from_numpy는 복사를 안 해요. 같은 메모리를 같이 쓴다는 게 무슨 뜻일까요?", "검증 데이터는 '처음 보는 시험 문제'예요. 평균·표준편차를 시험 문제 보고 계산하면 될까요?", "nn.Linear(in, out)의 W는 (out, in) 모양이에요. 파라미터 수는 W 원소 수 + 편향(out개)! 편향 까먹지 마세요."];
+const H1_1221=["파이썬에서 = 는 값을 복사할까요, 참조를 넘길까요?", "PyTorch 얘기가 아니라 파이썬 클래스 문법 문제예요.", "'기본 자료구조' = 아무것도 import 안 해도 쓸 수 있는 것.", "브로드캐스팅 규칙을 떠올려 보세요. 비교 방향이 포인트예요.", "axis=0은 '행 방향으로 쭉 내려가면서' 계산한다는 뜻이에요.", "Min-Max 정규화는 값을 0~1 사이로 줄이는 방법이에요.", "view()는 모양만 바꾸고 원소 개수는 못 바꿔요.", "PyTorch는 채널을 어디에 두는 걸 좋아할까요?", "활성화 함수가 왜 필요한지 생각해 보세요.", "훈련 성적과 검증 성적의 차이가 큰 상황이에요.", "역전파는 미분값을 층마다 '곱해서' 앞으로 보내요.", "Sequential은 층을 순서대로 통과시켜요. 마지막 층만 보면 돼요.", "초기화 이름은 만든 사람 이름에서 왔어요. 각자 어떤 활성화 함수를 염두에 뒀을까요?", "'전체가 아닌 일부만 랜덤하게'라는 말에 주목하세요.", "MSE = 오차 제곱의 평균이에요.", "정답을 1이 아니라 0.9로 낮추면 모델이 덜 뭘 하게 될까요?", "두 단어 중 하나는 '하나', 하나는 '전체'에 대한 말이에요.", "R²는 '평균만 찍는 모델'과 비교한 점수예요.", "규제(Regularization) 두 가지, L1과 L2 중 하나예요.", "로짓은 Sigmoid에 들어가기 전 값이에요.", "정밀도는 '양성이라고 예측한 것' 기준이에요.", "이진 = 답이 딱 2개.", "torch.max(x, dim)은 값 두 개를 묶어서 돌려줘요.", "'옳지 않은 것'을 고르는 문제예요. 소프트맥스 출력이 어떻게 생겼는지 떠올려 보세요.", "용량 = 픽셀 수 × 픽셀 하나의 크기.", "OpenCV는 색 채널 순서가 남들과 달라요.", "정확도 = 맞힌 개수 / 전체 개수.", "from_numpy가 '복사'인지 '공유'인지가 핵심이에요.", "정보 누수 = 검증 데이터 정보가 학습에 몰래 섞이는 것.", "Linear 층의 파라미터는 가중치 W와 편향 b 두 종류예요."];
+const H3_1221=["x와 y는 같은 배열이에요. 그러니 x[0]을 바꾸면 y도 [100 7 9]가 돼요.", "답은 '__call__ 메서드'가 들어간 보기예요.", "pandas에서 오는 건 데이터프레임이에요.", "(3,), (4,1), (1,3)은 전부 통과해요. 남은 하나가 답이에요.", "5명 축이 없어지고 과목 3개만 남아요. 괄호 안에 숫자 하나뿐인 보기를 찾으세요.", "(6−2)/(8−2) = 4/6. 계산기 돌려 보세요.", "5로 나누어떨어지지 않는 건 하나뿐이에요. 12 ÷ 5 = 2.4.", "순서는 (32, 3, 224, 224)예요.", "Linear만 쌓으면 결국 Linear 하나랑 똑같아져요.", "편향 낮고 분산 큼 = 과대적합(Overfitting).", "문제 이름은 '기울기 소실', 해결책은 'ReLU'.", "784 → 128 → 10. 배치 100은 그대로라 (100, 10).", "ReLU엔 He(Kaiming), Tanh엔 Xavier.", "답은 SGD(확률적 경사하강법)예요.", "4 + 1 + 25 = 30, 30 ÷ 3 = 10.", "정답은 '과신하지 않게'가 들어간 보기예요.", "손실 = 샘플 하나, 비용 = 전체(또는 배치) 평균.", "0보다 작으면 평균만 찍는 모델보다도 못한 거예요.", "가중치를 딱 0으로 만드는 건 Lasso(L1)예요.", "sigmoid(0) = 0.5라서 기준은 로짓 > 0.0이에요.", "40 / (40 + 20) = 40/60 ≈ 0.667.", "맑음·흐림·비·눈은 4개 중 하나 고르는 거라 다중 분류예요.", "[1]은 각 행에서 가장 큰 값의 위치 = 예측 클래스 번호예요.", "'모두 같은 비율로 바꾼다'가 틀린 설명이에요.", "28 × 28 × 1 × 1byte = 784 byte.", "BGR 순서라서 빨강·파랑이 뒤바뀐 거예요.", "4개 중 3개 맞음 → 3/4 = 0.75.", "메모리를 공유해서 shared[0]도 100.0이 돼요.", "훈련 데이터로 fit_transform, 검증 데이터는 transform만.", "W는 (3, 4) → 12개, 편향 3개 → 합계 15개."];
+const T_1228={"rv": "1·2주차 복습 · 1~9차시", "s10": "10차시 · 다중분류 2 (MNIST)", "s11": "11차시 · CNN", "s12": "12차시 · 튜닝 기법", "s13": "13차시 · 사전학습 모델 활용", "bo": "보충학습 · LeNet·AlexNet·VGG", "ai": "AI 기초반 · Day 06~08", "ex": "논문·자료 · CNN Explainer·옵티마이저 논문"};
+const Q_1228=[
+{"t": "rv", "q": "다음 코드 실행 후 <code>x.grad</code>의 값은?", "c": "x = torch.tensor(2.0, requires_grad=True)\ny = x ** 2\ny.backward()\nprint(x.grad)", "o": ["tensor(4.)", "tensor(2.)", "tensor(8.)", "None"], "a": 0, "e": "y = x² 이니까 미분하면 2x죠? x = 2 넣으면 4. backward() 부르면 그 값이 x.grad에 쌓여요. requires_grad=True 안 줬으면 None 떴을 거임."},
+{"t": "rv", "q": "경사하강법에서 학습률(learning rate)을 너무 크게 잡으면 생기기 쉬운 일은?", "o": ["학습이 너무 느려져 거의 움직이지 않는다", "기울기가 항상 0이 된다", "최솟값을 지나쳐 왔다 갔다 하다가 손실이 발산할 수 있다", "모델 파라미터 개수가 늘어난다"], "a": 2, "e": "학습률은 보폭이에요. 보폭이 너무 크면 골짜기 바닥을 훌쩍 넘어가서 반대편으로 튕기고, 심하면 손실이 점점 커져요(발산). 너무 작으면? 그건 거북이처럼 느려지는 쪽이고요."},
+{"t": "rv", "q": "이진분류 모델의 출력층에서 출력값을 0~1 사이 확률로 바꿀 때 주로 쓰는 함수는?", "o": ["ReLU", "시그모이드 (Sigmoid)", "항등 함수 (Identity)", "tanh"], "a": 1, "e": "이진분류는 '1일 확률' 하나만 있으면 되니까 0~1로 눌러 주는 시그모이드를 써요. ReLU는 상한이 없고, tanh는 −1~1이라 확률로 못 씀. 다중분류면 소프트맥스로 넘어가죠?"},
+{"t": "rv", "q": "회귀에서 이상치(outlier)가 섞여 있을 때 MSE보다 MAE가 덜 흔들리는 이유는?", "o": ["MAE는 이상치를 자동으로 삭제하기 때문에", "MAE는 항상 MSE보다 값이 크기 때문에", "MAE는 분류 문제에서만 쓰기 때문에", "오차를 제곱하지 않고 절댓값으로 쓰기 때문에 큰 오차가 과하게 커지지 않아서"], "a": 3, "e": "MSE는 오차를 제곱해요. 오차 10이면 100, 오차 100이면 10000. 이상치 하나가 손실을 독차지해 버림. MAE는 절댓값이라 그냥 10, 100으로 선형으로만 커져요. 그래서 덜 휘둘려요."},
+{"t": "rv", "q": "PyTorch에서 다중분류 모델 끝에 Softmax 층을 넣지 않고 <code>nn.CrossEntropyLoss</code>를 쓰는 이유는?", "o": ["CrossEntropyLoss는 회귀 전용이라서", "CrossEntropyLoss 안에 소프트맥스(log-softmax)가 이미 들어 있어서", "Softmax는 GPU에서 실행이 안 돼서", "Softmax를 쓰면 클래스 수가 바뀌어서"], "a": 1, "e": "nn.CrossEntropyLoss는 로짓(점수)을 받아서 안에서 log-softmax까지 해 줘요. 모델 끝에 Softmax 또 넣으면 두 번 적용돼서 학습이 느리고 불안정해짐. 그래서 모델은 로짓만 내보내면 됩니다."},
+{"t": "s10", "q": "MNIST 이미지에 <code>ToTensor()</code>를 적용한 뒤 <code>Lambda(lambda x: x.view(-1))</code>를 적용하면 텐서 크기는?", "o": ["[784]", "[28, 28]", "[1, 28, 28]", "[10]"], "a": 0, "e": "ToTensor 하면 [1, 28, 28]이 되고, view(-1)로 쭉 펴면 1 × 28 × 28 = 784. 이걸 Linear(784, 128)에 바로 넣는 거예요."},
+{"t": "s10", "q": "<code>transforms.Normalize(0.5, 0.5)</code>는 ToTensor로 [0, 1]이 된 픽셀 값을 어떤 범위로 바꿀까?", "o": ["[0, 255]", "[0, 0.5]", "[−0.5, 0.5]", "[−1, 1]"], "a": 3, "e": "Normalize는 (x − 평균) / 표준편차예요. 0이면 (0 − 0.5)/0.5 = −1, 1이면 (1 − 0.5)/0.5 = 1. 그래서 [−1, 1]. 직접 넣어 보면 바로 나오죠?"},
+{"t": "s10", "q": "학습 데이터 60,000장을 <code>batch_size=500</code>인 DataLoader로 나누면 1 에폭에 미니배치는 몇 개?", "o": ["60개", "500개", "120개", "1,200개"], "a": 2, "e": "60,000 ÷ 500 = 120. 1 에폭 돌면 가중치 업데이트가 120번 일어나는 거예요. 학습용은 shuffle=True 주는 것도 같이 기억해 두세요."},
+{"t": "s10", "q": "모델은 <code>cuda:0</code>에 올렸는데 입력 텐서는 CPU에 둔 채로 <code>model(x)</code>를 실행하면?", "o": ["서로 다른 디바이스라서 RuntimeError가 난다", "PyTorch가 자동으로 GPU로 옮겨 정상 실행된다", "CPU에서 더 느리게 정상 실행된다", "결과가 전부 0으로 나온다"], "a": 0, "e": "PyTorch는 디바이스가 다른 텐서끼리 계산을 안 해 줘요. 바로 RuntimeError. 그래서 x = x.to(device)처럼 입력도 모델이랑 같은 곳으로 꼭 옮겨야 해요."},
+{"t": "s10", "q": "혼동 행렬에서 거짓 양성(FP, False Positive)에 해당하는 것은?", "o": ["실제는 양성인데 음성으로 예측한 경우 (2종 오류)", "실제는 음성인데 양성으로 예측한 경우 (1종 오류)", "실제 양성을 양성으로 맞게 예측한 경우", "실제 음성을 음성으로 맞게 예측한 경우"], "a": 1, "e": "이름 그대로 읽으면 돼요. Positive라고 했는데(예측 양성) 그게 False(틀림)였다. 즉 실제는 음성. 이게 1종 오류예요. 반대로 FN(놓친 것)이 2종 오류."},
+{"t": "s10", "q": "배치 크기를 아주 작게 잡았을 때의 특징으로 알맞은 것은?", "w": 1, "o": ["한 번에 많은 데이터를 봐서 기울기가 가장 정확하다", "GPU 메모리를 가장 많이 쓴다", "업데이트가 잦고 노이즈가 커서 불안정하지만, 그 덕에 지역 최솟값을 빠져나올 수도 있다", "1 에폭당 업데이트 횟수가 가장 적다"], "a": 2, "e": "배치가 작으면 몇 개만 보고 방향을 정하니까 들쭉날쭉해요(노이즈). 대신 그 흔들림 덕에 얕은 웅덩이(지역 최솟값)에서 튕겨 나올 수도 있음. 메모리는 적게 쓰고 업데이트는 자주 해요. 크게 잡으면 그 반대고요."},
+{"t": "s11", "q": "<code>nn.Conv2d(3, 32, 3)</code>의 가중치(weight) shape은?", "o": ["(3, 32, 3, 3)", "(32, 3, 3)", "(3, 3, 3, 32)", "(32, 3, 3, 3)"], "a": 3, "e": "Conv2d 가중치는 [출력 채널, 입력 채널, 커널 높이, 커널 너비] 순서예요. 출력 32, 입력 3, 커널 3×3이니까 (32, 3, 3, 3). 3×3×3 필터가 32개 있다고 보면 됩니다."},
+{"t": "s11", "q": "입력 <code>[100, 3, 32, 32]</code>가 <code>nn.Conv2d(3, 32, 3)</code>(패딩 0, 스트라이드 1)을 통과하면 출력 shape은?", "o": ["[100, 32, 32, 32]", "[100, 32, 30, 30]", "[100, 3, 30, 30]", "[100, 32, 15, 15]"], "a": 1, "e": "패딩 없이 3×3 커널이면 가로세로가 2씩 줄어요(32 − 3 + 1 = 30). 채널은 출력 채널 수 32로 바뀌고, 배치 100은 그대로. 그래서 [100, 32, 30, 30]."},
+{"t": "s11", "q": "<code>[100, 32, 28, 28]</code>에 <code>MaxPool2d(2)</code>를 적용한 뒤 <code>Flatten()</code>하면 한 샘플의 길이는?", "o": ["6,272", "25,088", "784", "3,072"], "a": 0, "e": "MaxPool2d(2)는 가로세로를 반으로: 28 → 14. 그럼 [100, 32, 14, 14]. Flatten하면 32 × 14 × 14 = 6,272. 이게 다음 Linear의 in_features가 돼요."},
+{"t": "s11", "q": "CNN에서 합성곱층(Convolution Layer)의 역할은?", "w": 1, "o": ["최종 클래스 예측을 수행한다", "손실을 계산한다", "이미지에서 특징(feature)을 추출한다", "데이터를 배치로 나눈다"], "a": 2, "e": "합성곱층은 필터로 이미지를 훑으면서 선, 모서리, 질감 같은 특징을 뽑아요. 최종 예측은 뒤쪽 FC층(분류기) 담당이고요. CNN = 특징 추출부 + 분류기, 이 그림 기억하죠?"},
+{"t": "s11", "q": "다음 중 학습되는 파라미터가 하나도 없는 층은?", "o": ["nn.Conv2d(3, 32, 3)", "nn.Linear(6272, 10)", "nn.BatchNorm2d(32)", "nn.MaxPool2d(2)"], "a": 3, "e": "MaxPool은 영역에서 제일 큰 값을 고르기만 해요. 고르는 데 가중치가 필요 없죠? 그래서 파라미터 0개. Conv랑 Linear는 가중치·편향, BatchNorm도 γ, β를 학습해요."},
+{"t": "s12", "q": "과학습(과적합)이 일어나고 있다는 가장 분명한 신호는?", "w": 1, "o": ["훈련 손실은 계속 줄어드는데 검증 손실은 늘어나기 시작한다", "훈련 손실과 검증 손실이 모두 계속 줄어든다", "훈련 손실과 검증 손실이 모두 그대로다", "검증 손실만 줄고 훈련 손실은 늘어난다"], "a": 0, "e": "훈련 데이터는 점점 잘 외우는데(훈련 손실 ↓) 처음 보는 데이터는 점점 못 맞히는(검증 손실 ↑) 상태. 이게 과적합이에요. 이 갈림길이 보이면 드롭아웃, 증강, 조기 종료 같은 걸 꺼내야죠."},
+{"t": "s12", "q": "CNN을 설계할 때 풀링으로 가로세로가 절반이 되면 채널 수를 보통 2배로 늘리는 이유는?", "w": 1, "o": ["채널을 늘리면 이미지 크기가 다시 커지기 때문에", "공간 정보가 줄어든 만큼 특징의 종류를 늘려 층마다 정보량·연산량을 비슷하게 유지하려고", "풀링 층에 파라미터가 생기도록 하기 위해", "채널 수가 2의 거듭제곱이 아니면 오류가 나서"], "a": 1, "e": "가로세로가 반이면 면적은 1/4로 줄어요. 그만큼 채널(특징 종류)을 늘려서 정보가 너무 빨리 쪼그라들지 않게 하는 거예요. 12차시 CNN_v2가 32 → 64 → 128, VGG가 64 → 128 → 256 → 512인 이유가 이거."},
+{"t": "s12", "q": "<code>model.eval()</code>을 호출하면 달라지는 것으로 알맞은 것은?", "o": ["모든 파라미터의 requires_grad가 False가 된다", "학습률이 자동으로 0이 된다", "모델이 CPU로 옮겨진다", "드롭아웃이 꺼지고, 배치 정규화가 저장해 둔 running_mean·running_var를 쓴다"], "a": 3, "e": "eval()은 '시험 모드' 스위치예요. 드롭아웃은 꺼서 전체 뉴런으로 예측하고, BatchNorm은 미니배치 통계 대신 학습 중에 모아 둔 이동 평균을 써요. 기울기 끄는 건 torch.no_grad()가 따로 하는 일이고요."},
+{"t": "s12", "q": "Adam 옵티마이저를 가장 잘 설명한 것은?", "o": ["기울기를 쓰지 않고 무작위로 가중치를 바꾸는 방법", "항상 학습률을 고정한 순수 SGD", "모멘텀(관성)과 파라미터별 적응형 학습률을 합친 방법", "2차 미분(헤시안)을 직접 계산하는 방법"], "a": 2, "e": "Adam은 '모멘텀 + RMSProp' 느낌이에요. 가던 방향으로 관성 주고(모멘텀), 파라미터마다 보폭도 따로 조절(적응형 학습률). 12차시에서 SGD 70%였는데 모멘텀/Adam 쓰니까 76.56%까지 올라갔죠?"},
+{"t": "s12", "q": "<code>RandomHorizontalFlip</code>, <code>RandomErasing</code> 같은 데이터 증강은 보통 어디에 적용할까?", "o": ["테스트 데이터에만 적용한다", "학습용 데이터에만 적용한다", "학습·테스트 모두에 똑같이 무작위로 적용한다", "모델 가중치에 적용한다"], "a": 1, "e": "증강은 학습할 때 '다양한 문제'를 만들어 주는 용도예요. 시험(테스트)까지 매번 랜덤으로 바꾸면 평가가 들쭉날쭉해지겠죠? 그래서 테스트용 transform에는 ToTensor, Normalize만 둡니다."},
+{"t": "s13", "q": "사전학습된 <code>resnet18</code>을 CIFAR-10(10클래스)에 쓰려고 마지막 층을 바꾸는 코드로 알맞은 것은?", "o": ["net.fc = nn.Linear(net.fc.in_features, 10)", "net.fc = nn.Linear(10, 512)", "net.conv1 = nn.Linear(512, 10)", "net.classifier[6] = nn.Linear(4096, 10)"], "a": 0, "e": "ResNet의 마지막 층 이름은 fc예요. in_features(512)는 그대로 두고 출력만 10으로. classifier[6]은 VGG 쪽 이름이라 함정이에요. 모델마다 머리 이름이 다른 거, 꼭 print(net)으로 확인하세요."},
+{"t": "s13", "q": "<code>nn.AdaptiveAvgPool2d((1, 1))</code>에 <code>(N, 512, 7, 7)</code> 텐서를 넣으면 출력 shape은?", "o": ["(N, 1, 7, 7)", "(N, 512, 7, 7)", "(N, 512, 1, 1)", "(N, 1, 1, 1)"], "a": 2, "e": "Adaptive 풀링은 커널 크기가 아니라 '출력 크기'를 정해요. (1, 1)이면 입력이 7×7이든 14×14든 채널마다 평균 하나만 남겨서 (N, C, 1, 1). 채널 512는 그대로예요."},
+{"t": "s13", "q": "파인 튜닝(Fine-Tuning)과 전이 학습(Transfer Learning)의 차이를 가장 올바르게 설명한 것은?", "w": 1, "o": ["파인 튜닝은 일부만 학습하고, 전이 학습은 전체를 학습한다", "파인 튜닝은 데이터가 적을 때, 전이 학습은 데이터가 많을 때 쓴다", "둘은 완전히 같은 개념이다", "파인 튜닝은 모든 파라미터를 다시 학습하고, 전이 학습은 대부분의 층을 고정하고 출력 쪽만 학습한다"], "a": 3, "e": "강의 기준으로 파인 튜닝은 사전학습 가중치에서 출발해 전체 파라미터를 다시 학습(데이터 많을 때), 전이 학습은 앞쪽을 얼리고(requires_grad=False) 출력 근처만 학습(데이터 적을 때). '파인 튜닝은 일부만' 보기는 딱 거꾸로 써 놓은 함정이에요."},
+{"t": "s13", "q": "CIFAR-10(32×32)을 사전학습 모델에 넣을 때 112×112로 크게 resize하는 이유는?", "w": 1, "o": ["사전학습 모델이 224×224 같은 큰 ImageNet 이미지로 학습되어, 너무 작은 입력은 풀링을 거치며 특징이 거의 사라지기 때문에", "32×32는 컬러를 표현할 수 없기 때문에", "resize하면 클래스 수가 10개로 맞춰지기 때문에", "GPU는 32의 배수가 아닌 크기를 처리 못 하기 때문에"], "a": 0, "e": "ResNet, VGG는 224×224 ImageNet 사진으로 배운 애들이에요. 32×32를 그대로 넣으면 풀링 몇 번에 1×1까지 쪼그라들어서 볼 게 없어짐. 그래서 원래 학습 크기에 가깝게 키워 주는 거예요."},
+{"t": "bo", "q": "입력 227×227, 필터 11×11, 패딩 0, 스트라이드 4인 AlexNet Conv1의 출력 가로세로 크기는?", "o": ["54", "56", "217", "55"], "a": 3, "e": "공식 (W − F + 2P)/S + 1에 넣으면 (227 − 11 + 0)/4 + 1 = 216/4 + 1 = 55. 논문에 224라고 적혀 있는데 224로 하면 정수가 안 나와서 강의는 227로 통일했죠? 공식으로 검산하는 습관, 이거 중요해요."},
+{"t": "bo", "q": "VGG가 7×7 합성곱 한 번 대신 3×3 합성곱을 세 번 쌓은 이유로 알맞은 것은?", "o": ["3×3을 쌓으면 수용 영역이 3×3으로 줄어 위치를 더 정확히 봐서", "수용 영역은 7×7로 같으면서 파라미터는 적고 ReLU를 세 번 통과해 비선형성이 늘어나서", "파라미터가 많아질수록 과적합이 줄어서", "3×3은 풀링이 필요 없어서"], "a": 1, "e": "3×3을 3번 쌓으면 3 → 5 → 7로 7×7 영역을 봐요. 가중치는 49C² 대신 27C²로 약 45% 감소. 게다가 사이사이 ReLU를 3번 거치니까 표현력도 올라감. 일석삼조예요."},
+{"t": "bo", "q": "AlexNet이 드롭아웃을 합성곱층이 아니라 FC6·FC7에만 적용한 이유는?", "o": ["합성곱층에는 드롭아웃 함수가 존재하지 않아서", "FC층은 테스트 때 사용하지 않아서", "전체 파라미터의 약 96%가 FC층에 몰려 있어 과적합의 주범이었기 때문에", "FC층에는 ReLU가 없어서"], "a": 2, "e": "AlexNet 파라미터 6,100만 개 중 FC층이 약 96%예요. 합성곱층은 가중치 공유 덕에 파라미터가 적고요. 파라미터 많은 곳이 외우기 쉬운 곳 = 과적합 나기 쉬운 곳. 그래서 거기에 드롭아웃 0.5를 걸었어요."},
+{"t": "ai", "q": "Day 06 모델 <code>Linear(784, 128) → ReLU → Linear(128, 10)</code>의 전체 학습 파라미터 수는?", "o": ["100,480개", "1,290개", "101,770개", "101,632개"], "a": 2, "e": "층마다 (입력 × 출력) + 편향이에요. 은닉층 784 × 128 + 128 = 100,480, 출력층 128 × 10 + 10 = 1,290. 더하면 101,770. ReLU는 파라미터 0개라 안 셉니다."},
+{"t": "ai", "q": "MNIST 훈련 데이터 60,000장을 <code>batch_size=100</code>으로 10 에폭 학습하면 가중치 업데이트는 총 몇 번 일어날까?", "o": ["6,000번", "600번", "10번", "60,000번"], "a": 0, "e": "1 에폭에 미니배치 60,000 ÷ 100 = 600개, 미니배치 하나마다 optimizer.step() 한 번. 그걸 10 에폭 하니까 600 × 10 = 6,000번이에요."},
+{"t": "ai", "q": "DataLoader의 <code>shuffle</code> 설정으로 Day 06에서 쓴 방식은?", "o": ["훈련용은 False, 테스트용은 True", "둘 다 True", "둘 다 False", "훈련용은 True, 테스트용은 False"], "a": 3, "e": "훈련할 때는 에폭마다 순서를 섞어야 모델이 순서를 외우지 않아요. 테스트는 가중치를 안 바꾸고 점수만 재니까 섞을 이유가 없음. 그래서 훈련 True, 테스트 False."},
+{"t": "ai", "q": "다음 코드의 출력은?", "c": "x = torch.tensor([-2.0, -1.0, 0.0, 1.0, 2.0, 3.0])\nprint(torch.relu(x).tolist())", "o": ["[-2.0, -1.0, 0.0, 1.0, 2.0, 3.0]", "[0.0, 0.0, 0.0, 1.0, 2.0, 3.0]", "[2.0, 1.0, 0.0, 1.0, 2.0, 3.0]", "[0.0, 0.0, 1.0, 1.0, 1.0, 1.0]"], "a": 1, "e": "ReLU는 max(0, x)예요. 음수는 0, 0은 0, 양수는 그대로. 절댓값이나 0/1 계단이랑 헷갈리지 마세요."},
+{"t": "ai", "q": "<code>nn.Conv2d(3, 32, 3)</code>의 학습 파라미터 수(가중치 + 편향)는?", "o": ["896개", "864개", "288개", "9,248개"], "a": 0, "e": "가중치는 32 × 3 × 3 × 3 = 864개, 편향은 필터마다 1개씩 32개. 합쳐서 896. 편향 빼먹고 864 고르는 게 제일 흔한 실수예요."},
+{"t": "ai", "q": "<code>(100, 32, 30, 30)</code> 텐서에 <code>nn.MaxPool2d(2)</code>(stride 생략)를 적용하면 출력 shape은?", "o": ["(100, 16, 30, 30)", "(100, 32, 29, 29)", "(100, 32, 15, 15)", "(100, 16, 15, 15)"], "a": 2, "e": "stride를 생략하면 kernel_size랑 같은 2가 돼요. 그래서 2칸씩 겹치지 않게 이동하면서 가로세로가 반: 30 → 15. 채널 32는 풀링이 안 건드려요."},
+{"t": "ai", "q": "Day 07에서 완전 연결 모델과 CNN을 만들기 직전에 <code>torch_seed()</code>로 난수를 고정한 목적은?", "o": ["학습 속도를 GPU 수준으로 빠르게 하기 위해", "과적합을 완전히 없애기 위해", "테스트 정확도를 무조건 높이기 위해", "같은 결과를 다시 얻는 재현성과, 두 모델을 같은 조건에서 공정하게 비교하기 위해"], "a": 3, "e": "가중치 초깃값, shuffle 순서 같은 게 다 난수라 매번 결과가 조금씩 달라요. 시드를 고정하면 다시 돌려도 같은 결과(재현성)고, FC vs CNN 비교할 때 '운' 차이를 빼고 구조 차이만 볼 수 있어요(공정한 비교)."},
+{"t": "ai", "q": "<code>print(model)</code> 대신 <code>torchinfo.summary</code>를 쓰면 추가로 알 수 있는 것은?", "o": ["층별 출력 모양과 파라미터 수", "모델의 테스트 정확도", "학습에 걸릴 시간", "최적의 학습률"], "a": 0, "e": "print(model)은 층 이름·종류·설정값만 보여 줘요. summary는 입력 크기를 넣으면 실제로 흘려 보면서 층마다 출력 모양, 파라미터 수, 메모리까지 보여 줌. 층 연결 실수를 학습 전에 잡기 좋아요."},
+{"t": "ai", "q": "<code>nn.BatchNorm2d(32, momentum=0.1)</code>에서 momentum=0.1의 의미는?", "o": ["SGD처럼 이전 기울기를 얼마나 남길지 정하는 값", "새 미니배치 통계를 running_mean·running_var에 반영하는 비율", "드롭아웃으로 끄는 뉴런의 비율", "학습률을 0.1배로 줄인다는 뜻"], "a": 1, "e": "이름만 같고 뜻이 달라요. BatchNorm의 momentum은 누적 통계(running_mean/var)를 업데이트할 때 새 배치 통계를 10% 섞는다는 뜻. SGD Momentum은 가중치 갱신에서 이전 기울기를 얼마나 남길지고요. Day 08에서 일부러 짚은 함정이에요."},
+{"t": "ai", "q": "Day 08 실험에서 드롭아웃을 켰더니 훈련·검증 정확도 차이는 줄었지만 검증 정확도도 떨어졌습니다. 가장 알맞은 해석은?", "o": ["차이가 줄었으니 무조건 더 좋은 모델이다", "드롭아웃은 검증 정확도를 항상 높이므로 실험 오류다", "차이가 줄었다는 것만으로 개선됐다고 판단할 수 없고, 검증 정확도·손실도 함께 봐야 한다", "훈련 정확도가 떨어졌으니 과적합이 더 심해졌다"], "a": 2, "e": "과적합 대책의 목표는 '처음 보는 데이터를 잘 맞히기'예요. 차이가 줄어도 검증 점수 자체가 떨어지면 좋아진 게 아닐 수 있음. Day 08 표에서 드롭아웃·증강이 딱 그랬죠? 차이랑 검증 점수를 같이 읽어야 해요."},
+{"t": "ex", "q": "CNN Explainer의 Tiny VGG처럼 2×2 창, 스트라이드 2인 최대 풀링을 하면 활성화 값의 몇 %를 버리게 될까?", "o": ["25%", "75%", "50%", "0% (값은 그대로 두고 위치만 바꾼다)"], "a": 1, "e": "2×2 창에 값이 4개 있는데 최댓값 1개만 남기죠? 4개 중 3개 버림 = 75%. 그래서 크기가 확 줄고 계산도 가벼워져요."},
+{"t": "ex", "q": "옵티마이저 논문에서 다룬 AdaGrad는 학습이 진행될수록 파라미터 갱신 폭이 점점 작아집니다. 그 이유로 옳은 것은?", "o": ["기울기 자체가 매 단계 자동으로 절반이 되기 때문에", "누적값 h가 점점 작아져서 학습률을 곱하는 값이 줄어들기 때문에", "모멘텀이 반대 방향으로 작용하기 때문에", "지금까지의 기울기 제곱을 계속 더한 누적값 h가 커지고, 학습률을 그 값(의 제곱근)으로 나누기 때문에"], "a": 3, "e": "AdaGrad는 기울기 제곱을 h에 계속 더해요. 더하기만 하니까 h는 커지기만 함. 그리고 학습률을 √h로 나누니까 보폭이 점점 작아지는 거예요. 너무 작아져서 학습이 멈추는 문제를 고친 게 RMSProp(최근 기울기 위주로 지수 이동 평균)이고요. 참고로 논문 769쪽에는 'h가 줄어든다'처럼 거꾸로 읽히게 적혀 있는데, 리뷰에서 바로잡은 부분이에요."}
+];
+const S_1228=[["requires_grad와 backward()로 자동 미분, 결과가 .grad에 저장되는 흐름", "3차시 일일 강의 요약 · 자동 미분 / AI개론_03차시 정리"], ["학습률 크기에 따른 경사하강법 동작 (너무 크면 발산, 너무 작으면 느림)", "5차시 일일 강의 요약 · 경사하강법 구현"], ["이진분류 출력층의 시그모이드와 BCE 손실 조합", "8차시 일일 강의 요약 · 이진분류"], ["MSE(제곱)와 MAE(절댓값)의 이상치 민감도 차이", "6차시 일일 강의 요약 · 손실함수 / AI개론_06차시 정리"], ["CrossEntropyLoss = LogSoftmax + NLLLoss, 모델은 logits만 출력", "9차시 일일 강의 요약 · 다중분류 / 보충강의 04 정리 · 소프트맥스 주의"], ["MNIST 전처리: ToTensor → [1,28,28], view(-1) → 784", "10차시 일일 강의 요약 · MNIST 데이터 전처리"], ["Normalize(mean, std) = (x − mean) / std, [0,1] → [−1,1]", "10차시 일일 강의 요약 · 정규화"], ["DataLoader 미니배치 개수 = 데이터 수 ÷ 배치 크기", "10차시 일일 강의 요약 · DataLoader"], ["모델과 데이터를 같은 device로 (.to(device)), 다르면 RuntimeError", "10차시 일일 강의 요약 · 디바이스 설정"], ["혼동 행렬 TP·FP·FN·TN, FP = 1종 오류, FN = 2종 오류", "10차시 일일 강의 요약 · 평가 지표"], ["배치 크기 작을 때/클 때 장단점 (노이즈, 메모리, 업데이트 횟수)", "3주차 주말과제 · 10차시 문제 1 / 10차시 일일 강의 요약"], ["Conv2d weight shape = [out, in, kH, kW]", "11차시 일일 강의 요약 · Conv2d 가중치"], ["출력 크기 = (W − F + 2P)/S + 1, 채널은 out_channels", "11차시 일일 강의 요약 · CNN 텐서 크기 변화"], ["MaxPool2d(2)로 크기 절반, Flatten 길이 = C × H × W", "11차시 일일 강의 요약 · CNN 텐서 크기 변화"], ["CNN 구조: 합성곱층(특징 추출) + FC층(분류기)", "3주차 주말과제 · 11차시 문제 1 / 11차시 일일 강의 요약"], ["풀링층은 파라미터 0개 (MaxPool은 최댓값 선택만)", "11차시 일일 강의 요약 · MaxPool / 보충강의 04 정리 · 풀링"], ["과적합 신호: 훈련 손실 ↓ + 검증 손실 ↑", "3주차 주말과제 · 12차시 문제 1 / 12차시 일일 강의 요약"], ["풀링 후 채널 2배: 공간 축소를 특징 수 증가로 보완 (CNN_v2, VGG)", "3주차 주말과제 · 12차시 문제 2 / 12차시 일일 강의 요약 / 보충강의 06 정리"], ["train()/eval() 차이: Dropout on/off, BN 배치 통계 vs running 통계", "12차시 일일 강의 요약 · train()과 eval()"], ["SGD → Momentum → Adam (모멘텀 + 적응형 학습률)", "12차시 일일 강의 요약 · 최적화 함수"], ["데이터 증강은 train transform에만 (test는 ToTensor·Normalize만)", "12차시 일일 강의 요약 · 데이터 증강"], ["출력층 교체: resnet18은 net.fc(512→10), vgg19_bn은 net.classifier[6](4096→10)", "13차시 일일 강의 요약 · 사전학습 모델 출력층 교체"], ["AdaptiveAvgPool2d는 출력 크기를 지정, (1,1)이면 항상 (N, C, 1, 1)", "13차시 일일 강의 요약 · AdaptiveAvgPool2d"], ["파인 튜닝(전체 재학습) vs 전이 학습(대부분 고정, 출력 쪽만 학습)", "3주차 주말과제 · 13차시 문제 1 / 13차시 일일 강의 요약"], ["사전학습 모델 입력 크기(ImageNet 224)에 맞춰 resize하는 이유", "3주차 주말과제 · 13차시 문제 2 / 13차시 일일 강의 요약"], ["출력 크기 공식 (W − F + 2P)/S + 1, AlexNet 입력 227 vs 224", "보충강의 04 정리 · 출력 크기 공식 / 보충강의 05 정리 · 224인가 227인가"], ["3×3 × 3번 = 7×7 수용 영역, 27C² vs 49C², ReLU 3번", "보충강의 06 정리 · 3×3 합성곱의 비밀"], ["AlexNet 파라미터 분포(FC 약 96%)와 FC6·FC7 드롭아웃", "보충강의 05 정리 · 층별 상세 표 / 드롭아웃"], ["Linear 파라미터 수 = 입력 × 출력 + 편향(출력 수)", "AI 기초반 Day06 · 6-1 모델 구조"], ["미니배치 학습: 업데이트 횟수 = (데이터 수 ÷ 배치 크기) × 에폭 수", "AI 기초반 Day06 · 7-5 학습 실행"], ["DataLoader shuffle: 훈련 True, 테스트 False", "AI 기초반 Day06 · 5-6 DataLoader"], ["ReLU(x) = max(0, x): 음수 → 0, 양수 그대로", "AI 기초반 Day06 · 2-4 ReLU 함수"], ["Conv2d 파라미터 수 = out × in × K × K + out(편향)", "AI 기초반 Day07 · 2-2 nn.Conv2d"], ["MaxPool2d: stride 기본값 = kernel_size, 채널 유지·가로세로만 축소", "AI 기초반 Day07 · 2-3 nn.MaxPool2d"], ["난수 고정(seed)의 목적: 재현성, 공정한 비교", "AI 기초반 Day07 · 3. torch_seed"], ["print(model) vs torchinfo.summary (출력 모양·파라미터 수)", "AI 기초반 Day07 · 모델 구조 확인"], ["BatchNorm momentum(누적 통계 반영 비율) vs SGD Momentum(관성)", "AI 기초반 Day08 · 7. 배치 정규화 사용 시 주의점"], ["과적합 대책 평가: 훈련·검증 차이와 검증 성능을 함께 판단", "AI 기초반 Day08 · 기본 설정 실행 예시 표"], ["2×2 최대 풀링 = 4개 중 1개만 남김 (75% 버림)", "CNN이란 무엇인가: CNN Explainer 글 정리 · 풀링 층"], ["AdaGrad: 기울기 제곱 누적 h 증가 → 보폭 감소, RMSProp이 이를 보완", "기계학습 옵티마이저 성능 평가 논문 · 2장 옵티마이저 설명 / 논문리뷰 · 읽을 때 주의할 표기"]];
+const H_1228=["x²을 x로 미분하면 뭐죠? 거기에 x = 2를 넣어 보세요.", "보폭이 엄청 크면 골짜기 바닥에 멈출 수 있을까요?", "보기 중에 출력 범위가 딱 (0, 1)인 함수는 하나예요.", "오차가 10배 커지면 제곱은 몇 배? 절댓값은 몇 배?", "CrossEntropyLoss 안에 무슨 함수가 숨어 있을까요?", "[1, 28, 28]을 한 줄로 펴면 원소가 몇 개?", "0과 1을 각각 공식에 넣어 보세요.", "60,000 ÷ 500을 계산기에 넣어 보세요.", "GPU에 있는 가중치와 CPU에 있는 입력은 같이 계산될 수 있을까요?", "양성이라고 예측했는데 틀렸다면, 실제는 뭐였을까요?", "적은 데이터로 방향을 정하면 방향이 정확할까요, 흔들릴까요?", "가중치 shape은 출력 채널이 맨 앞에 와요.", "크기는 32 − 3 + 1. 채널은 Conv2d의 두 번째 인자.", "28을 반으로 줄이면 14. 그다음 채널 × 가로 × 세로.", "필터가 이미지를 훑으면서 뭘 찾을까요?", "최댓값 하나 고르는 데 가중치가 필요할까요?", "기출(훈련)은 점점 잘 푸는데, 새 문제(검증)는요?", "가로세로가 줄면 공간 정보가 줄어요. 대신 뭘 늘리면 균형이 맞을까요?", "학습 때와 평가 때 다르게 움직이는 층이 두 개 있었죠?", "하나는 '관성', 하나는 '파라미터마다 보폭 따로'.", "시험 문제까지 매번 무작위로 바꾸면 점수를 믿을 수 있을까요?", "입력 크기는 원래 것 그대로, 출력만 10으로 바꿔야 해요. classifier는 VGG 쪽이에요.", "채널은 풀링이 건드리지 않아요. 가로세로만 (1, 1)로.", "데이터가 적으면 많이 고칠 수 있을까요? 조금만 고칠까요?", "32×32를 풀링으로 계속 반씩 줄이면 마지막엔 몇 칸이 남을까요?", "(W − F + 2P) / S + 1. W=227, F=11, P=0, S=4.", "3×3을 3번: 3 → 5 → 7. 그럼 7×7 한 번이랑 뭐가 달라질까요?", "AlexNet 파라미터는 합성곱 쪽과 FC 쪽 중 어디에 몰려 있었죠?", "Linear 하나 = 입력 × 출력 + 출력(편향). 두 층 각각 계산해 보세요.", "1 에폭에 미니배치가 몇 개인지 먼저 구하고, 에폭 수를 곱하세요.", "가중치를 바꾸는 쪽은 훈련이에요. 테스트에서 순서를 섞는다고 점수가 바뀔까요?", "음수를 넣으면 뭐가 나오고, 양수를 넣으면 뭐가 나올까요?", "가중치 shape은 (32, 3, 3, 3). 편향은 필터 개수만큼.", "stride를 안 쓰면 kernel_size랑 같은 값이에요. 그럼 30이 얼마로?", "시드를 고정하면 다시 실행했을 때 결과가 어떻게 될까요?", "데이터를 흘려 보면 층마다 뭘 알 수 있을까요?", "BatchNorm이 평가 때 쓰려고 학습 중에 모아 두는 값이 있었죠?", "우리가 진짜 원하는 건 차이가 작은 모델일까요, 검증 점수가 높은 모델일까요?", "4개 중에 몇 개를 남기죠?", "기울기 제곱을 계속 더하면 그 누적값은 커질까요, 작아질까요? 그걸로 나누면 보폭은?"];
+const H1_1228=["PyTorch가 대신 미분해 주는 문제예요. 손으로 미분만 하면 끝.", "학습률 = 한 번에 내딛는 보폭이에요.", "출력이 0~1 사이에 갇혀야 해요.", "두 손실 함수의 계산 방식 차이에 답이 있어요.", "손실 함수가 이미 뭔가를 대신 해 주고 있어요.", "view(-1)은 텐서를 한 줄로 쫙 펴요.", "Normalize 공식은 (x − 평균) / 표준편차예요.", "나눗셈 하나면 끝나는 문제예요.", "PyTorch가 알아서 옮겨 줄까요, 안 옮겨 줄까요?", "뒤 글자(Positive)는 '예측', 앞 글자(False)는 '맞았나 틀렸나'예요.", "배치가 작다 = 한 번에 보는 데이터가 적다.", "Conv2d(입력 채널, 출력 채널, 커널) 순서로 인자를 받아요.", "배치, 채널, 크기 세 개를 따로따로 생각하세요.", "풀링 먼저, 그다음 곱셈이에요.", "CNN은 두 부분으로 나뉘어요. 앞쪽과 뒤쪽.", "계산만 하고 아무것도 '배우지' 않는 층을 찾으세요.", "과적합 = 기출만 외운 학생이에요.", "풀링을 하면 뭔가를 잃어요. 그걸 어디서 채울까요?", "eval()은 기울기 스위치가 아니라 '층의 동작 모드' 스위치예요.", "Adam은 앞에 배운 두 아이디어를 섞은 거예요.", "증강의 목적은 '연습 문제를 다양하게'예요.", "ResNet의 마지막 층은 이름이 뭐였죠?", "Adaptive 풀링의 괄호 안 숫자는 '출력 크기'예요.", "둘 중 하나는 '얼리기(freeze)'를 해요.", "사전학습 모델이 어떤 크기 사진으로 공부했는지 떠올려 보세요.", "출력 크기 공식 쓰는 문제예요.", "작은 필터를 여러 번 쌓으면 보는 영역은 어떻게 될까요?", "과적합은 파라미터가 많은 곳에서 잘 일어나요.", "층마다 따로 세서 더하면 돼요. ReLU는 파라미터가 없어요.", "업데이트는 미니배치 하나 끝날 때마다 한 번이에요.", "섞는 이유가 뭔지 생각해 보세요.", "ReLU 식은 max(0, x)예요.", "가중치 개수 + 편향 개수예요.", "풀링은 채널을 건드릴까요?", "난수는 가중치 초깃값이랑 데이터 섞기에 쓰여요.", "summary는 입력 크기를 받아서 데이터를 한 번 흘려 봐요.", "이름은 같지만 옵티마이저 얘기가 아니에요.", "과적합 대책을 쓰는 최종 목적이 뭔지 떠올려 보세요.", "2×2 창 하나에 값이 몇 개 들어 있을까요?", "AdaGrad는 과거 기울기를 '모아 두는' 옵티마이저예요."];
+const H3_1228=["2x에 2 넣으면 4. 답은 tensor(4.)예요.", "바닥을 지나쳐 튕겨 나가요. '발산'이 들어간 보기예요.", "S자 곡선, 시그모이드가 답이에요.", "제곱 안 하고 절댓값을 써서 덜 커진다는 보기가 답이에요.", "소프트맥스가 이미 들어 있어서. 그 보기가 답이에요.", "1 × 28 × 28 = 784예요.", "(0−0.5)/0.5 = −1, (1−0.5)/0.5 = 1이에요.", "답은 120개예요.", "안 돼요. 에러가 나요. 'RuntimeError' 보기가 답이에요.", "실제 음성인데 양성으로 예측. 1종 오류예요.", "흔들려요. 근데 그 흔들림이 장점도 돼요. '노이즈'랑 '지역 최솟값'이 들어간 보기예요.", "(출력 32, 입력 3, 3, 3)이에요.", "30×30, 채널 32. [100, 32, 30, 30]이에요.", "32 × 14 × 14를 계산기에 넣어 보세요.", "선·모서리 같은 특징을 뽑아요. '특징 추출' 보기예요.", "MaxPool2d예요.", "훈련 ↓ 검증 ↑. 그 보기가 답이에요.", "특징 종류(채널)를 늘려 정보량을 유지. 그 보기가 답이에요.", "드롭아웃과 배치 정규화가 들어간 보기예요.", "모멘텀 + 적응형 학습률. 그 보기예요.", "학습용에만 적용해요.", "net.fc를 바꾸는 보기 중 in_features가 들어간 거예요.", "(N, 512, 1, 1)이에요.", "파인 튜닝 = 전체, 전이 학습 = 일부. 그 순서로 쓴 보기예요.", "ImageNet 224 크기로 배운 모델이라서. 그 보기예요.", "216 ÷ 4 + 1을 계산하세요.", "영역은 같고 파라미터는 적고 ReLU는 많아요. 그 보기예요.", "FC층에 약 96%. 그 보기예요.", "100,480 + 1,290을 계산기에 넣으세요.", "600 × 10이에요.", "훈련만 섞어요. 'True, False' 순서 보기예요.", "음수만 0으로 바뀌고 나머지는 그대로예요.", "864 + 32예요.", "채널 32 그대로, 30 → 15예요.", "재현성 + 공정한 비교. 그 보기예요.", "출력 모양과 파라미터 수예요.", "running 통계에 새 배치를 반영하는 비율이에요.", "차이만 보면 안 되고 검증 점수도 같이 본다는 보기예요.", "4개 중 1개 남기니까 3/4을 버려요.", "누적값이 커지고, 그걸로 나누니까 보폭이 줄어요. 'h가 커지고' 보기예요."];
+const T_0104={"w1": "1주차 · 파이썬·NumPy·텐서 (코드 적용)", "w2": "2주차 · 경사하강법·손실·분류 (코드 적용)", "w3": "3주차 · MNIST·CNN·튜닝·사전학습 (코드 적용)", "w4": "4주차 · 전이학습 전략·커스텀 데이터·NLP", "ai": "AI 기초반 · Day 01~08 (코드 적용)", "ai4": "AI 기초반 · Day 09~10", "bo": "보충학습 · 01~06 (코드 적용)", "bo4": "보충학습 · HOG·GoogLeNet·ResNet"};
+const Q_0104=[
+{"t": "w1", "q": "아래 코드를 실행한 뒤에 대한 설명으로 옳은 것만 고른 것은?", "c": "a = np.array([1, 2, 3])\nt = torch.from_numpy(a)\nv = t.view(3, 1)\nc = t.clone()\nt[0] = 100", "l": ["v[0, 0]도 100이 된다", "c[0]도 100이 된다", "t + v는 브로드캐스팅으로 (3, 3) 모양이 된다", "a[0]도 100이 된다"], "o": ["ㄱ, ㄹ", "ㄱ, ㄷ, ㄹ", "ㄴ, ㄷ, ㄹ", "ㄱ, ㄴ, ㄹ"], "a": 1, "e": "ㄱ(O) view()도 복사가 아니라 같은 메모리를 다른 모양으로 보는 것뿐이에요. ㄴ(X) clone()은 진짜 복사본이라 t를 바꿔도 c는 그대로예요. ㄷ(O) (3,)과 (3, 1)을 더하면 양쪽이 늘어나서 (3, 3)이 돼요. 에러 아님. ㄹ(O) torch.from_numpy()는 NumPy 배열과 메모리를 공유해요. 그래서 t를 바꾸면 a도 바뀜."},
+{"t": "w1", "q": "아래 코드에 대한 설명으로 옳은 것만 고른 것은?", "c": "x = torch.randn(4, 3, device=\"cuda\", requires_grad=True)\ny = (x * 2).sum()\ny.backward()", "l": ["x.numpy()로 바로 NumPy 배열을 얻을 수 있다", "with torch.no_grad(): 안에서 z = x * 2를 만들면 z.requires_grad는 False다", "x.detach()는 x와 메모리를 공유하지 않는 새 복사본이다", "x.grad는 x와 같은 (4, 3) 모양이다"], "o": ["ㄱ, ㄹ", "ㄴ, ㄷ, ㄹ", "ㄷ, ㄹ", "ㄴ, ㄹ"], "a": 3, "e": "ㄱ(X) GPU에 있고 그래프에도 붙어 있어서 에러예요. x.detach().cpu().numpy()가 정답. ㄴ(O) no_grad 블록 안의 계산은 그래프에 기록되지 않아요. ㄷ(X) detach()는 그래프에서만 떼어 낼 뿐 메모리는 공유해요. 복사본이 필요하면 clone(). ㄹ(O) 기울기는 항상 그 텐서와 같은 모양으로 쌓여요."},
+{"t": "w2", "q": "아래 다중분류 학습 코드에서 고쳐야 할 점만 고른 것은?", "c": "① model = Net().to(device)\n② criterion = nn.CrossEntropyLoss()\n③ optimizer = optim.Adam(model.parameters(), lr=1e-3)\n④ for x, y in train_loader:\n⑤     x, y = x.to(device), y.to(device)\n⑥     out = torch.softmax(model(x), dim=1)\n⑦     loss = criterion(out, y.float())\n⑧     loss.backward()\n⑨     optimizer.step()", "l": ["반복문 안에 optimizer.zero_grad()를 넣는다", "⑥에서 softmax를 빼고 모델 출력(로짓)을 그대로 손실에 넣는다", "⑦의 y.float()를 빼고 정수 라벨 y를 그대로 넣는다", "③의 Adam은 CrossEntropyLoss와 함께 쓸 수 없으니 SGD로 바꾼다"], "o": ["ㄱ, ㄴ, ㄷ", "ㄱ, ㄷ, ㄹ", "ㄱ, ㄷ", "ㄱ, ㄴ"], "a": 0, "e": "ㄱ(O) 안 비우면 기울기가 반복마다 누적돼요. ㄴ(O) CrossEntropyLoss 안에 LogSoftmax가 이미 들어 있어요. 밖에서 또 하면 두 번 적용돼서 학습이 느려지고 이상해져요. ㄷ(O) CrossEntropyLoss 정답은 (N,) 모양의 정수 클래스 번호예요. float로 바꾸면 자료형이 달라서 에러가 나요. ㄹ(X) 옵티마이저와 손실 함수는 아무 조합이나 써도 돼요."},
+{"t": "w2", "q": "이진분류 모델의 마지막 층이 <code>nn.Linear(16, 1)</code>이고 손실은 아래처럼 계산합니다. 옳은 것만 고른 것은? (<code>y</code>는 0/1 정수, 모양 <code>(N,)</code>)", "c": "criterion = nn.BCEWithLogitsLoss()\nout = model(x)            # (N, 1)\nloss = criterion(out, y)\npred = (out > 0.5).long()", "l": ["모델 끝에 nn.Sigmoid()를 추가해야 손실이 제대로 계산된다", "CrossEntropyLoss로 바꾸려면 마지막 층을 Linear(16, 2)로 바꾸고 라벨은 정수 (N,) 그대로 쓰면 된다", "y는 y.float().view(-1, 1)처럼 자료형과 모양을 out에 맞춰야 한다", "예측은 (torch.sigmoid(out) > 0.5) 또는 (out > 0)으로 판정해야 한다"], "o": ["ㄷ, ㄹ", "ㄴ, ㄹ", "ㄴ, ㄷ, ㄹ", "ㄱ, ㄴ, ㄷ"], "a": 2, "e": "ㄱ(X) BCEWithLogitsLoss 안에 시그모이드가 들어 있어요. 추가하면 두 번 씌운 꼴. ㄴ(O) 클래스 2개짜리 다중분류로 보는 방법이에요. 이땐 라벨을 정수 그대로 쓰면 맞아요. ㄷ(O) BCE 계열은 실수형 정답이 필요하고, 모양도 out (N, 1)과 같아야 해요. ㄹ(O) out은 로짓이라 0.5와 바로 비교하면 기준이 어긋나요. 시그모이드를 씌우거나 로짓 0을 기준으로."},
+{"t": "w2", "q": "아래 옵티마이저 설정과 학습 상황에 대한 설명으로 옳은 것만 고른 것은?", "c": "optimizer = optim.SGD(model.parameters(), lr=0.01,\n                      momentum=0.9, weight_decay=1e-4)", "l": ["optim.Adam으로 바꾸면 weight_decay 인자는 쓸 수 없다", "momentum=0.9는 이전 이동 방향을 이어받아 진동을 줄이고 더 빨리 내려가게 한다", "weight_decay=1e-4는 L2 규제를 거는 설정이다", "훈련 손실은 내려가는데 검증 손실이 계속 오르면 에포크를 늘리는 게 해결책이다"], "o": ["ㄴ, ㄷ", "ㄷ, ㄹ", "ㄴ, ㄹ", "ㄱ, ㄴ"], "a": 0, "e": "ㄱ(X) Adam도 weight_decay 인자를 받아요. ㄴ(O) 관성처럼 지난 방향을 기억해요. ㄷ(O) 가중치가 커지지 않게 매번 조금씩 줄여요. ㄹ(X) 그건 과적합 신호예요. 조기 종료, 규제, 증강 쪽으로 가야 해요."},
+{"t": "w3", "q": "아래 CNN에 대한 설명으로 옳은 것만 고른 것은?", "c": "class CNN(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.conv = nn.Sequential(\n            nn.Conv2d(1, 32, 3, padding=1), nn.BatchNorm2d(32), nn.ReLU(), nn.MaxPool2d(2),\n            nn.Conv2d(32, 64, 3, padding=1), nn.BatchNorm2d(64), nn.ReLU(), nn.MaxPool2d(2))\n        self.fc = nn.Sequential(nn.Flatten(), nn.Dropout(0.5), nn.Linear(64 * 7 * 7, 10))\n    def forward(self, x):\n        return self.fc(self.conv(x))", "l": ["model.train() 상태에서는 같은 입력이어도 출력이 매번 달라질 수 있다", "컬러 이미지 (N, 3, 28, 28)를 넣으면 첫 합성곱에서 채널 에러가 난다", "BatchNorm2d의 인자는 32, 64가 아니라 입력 쪽 채널인 1, 32여야 한다", "forward에서 softmax를 하지 않았으니 CrossEntropyLoss에 넣으면 안 된다"], "o": ["ㄴ, ㄹ", "ㄱ, ㄷ", "ㄱ, ㄴ", "ㄴ, ㄷ"], "a": 2, "e": "ㄱ(O) Dropout이 무작위로 끄니까요. eval()로 바꾸면 고정돼요. ㄴ(O) 첫 Conv2d의 입력 채널이 1이라 3채널은 못 받아요. ㄷ(X) BN 인자는 바로 앞 합성곱이 '내보내는' 채널 수예요. 32, 64가 맞아요. ㄹ(X) 오히려 로짓 그대로 넣는 게 정석이에요."},
+{"t": "w3", "q": "아래 평가 함수에서 고쳐야 할 점만 고른 것은?", "c": "def evaluate(model, loader):\n    model.train()\n    correct = 0\n    for x, y in loader:\n        x, y = x.to(device), y.to(device)\n        out = model(x)\n        correct += (out.argmax(dim=1) == y).sum().item()\n    return correct / len(loader)", "l": ["return의 len(loader)를 len(loader.dataset)으로 바꾼다", "반복문을 with torch.no_grad(): 안에 넣는다", ".sum().item()의 .item()을 지운다", "model.train()을 model.eval()로 바꾼다"], "o": ["ㄱ, ㄷ, ㄹ", "ㄱ, ㄴ, ㄹ", "ㄴ, ㄹ", "ㄱ, ㄴ"], "a": 1, "e": "ㄱ(O) len(loader)는 미니배치 개수예요. 정확도는 전체 샘플 수로 나눠야 해요. ㄴ(O) 평가엔 기울기가 필요 없어요. 안 끄면 메모리와 시간을 낭비해요. ㄷ(X) .item()은 숫자 하나를 파이썬 값으로 꺼내는 거라 그대로 둬도 돼요. ㄹ(O) 평가할 땐 Dropout을 끄고 BN은 저장된 통계를 써야 해요."},
+{"t": "w3", "q": "아래 전이학습 코드에 대한 설명으로 옳은 것만 고른 것은?", "c": "model = models.resnet18(weights=models.ResNet18_Weights.IMAGENET1K_V1)\nfor p in model.parameters():\n    p.requires_grad = False\nmodel.fc = nn.Linear(model.fc.in_features, 5)\noptimizer = optim.Adam(model.fc.parameters(), lr=1e-3)", "l": ["model.fc.in_features를 쓰면 512 같은 입력 크기를 직접 외워 쓸 필요가 없다", "얼리기 반복문과 fc 교체 순서를 바꾸면 새 fc까지 얼어서 학습이 안 된다", "입력 이미지는 MNIST 평균·표준편차로 정규화해야 한다", "학습되는 파라미터는 새로 만든 fc뿐이다"], "o": ["ㄱ, ㄷ, ㄹ", "ㄱ, ㄹ", "ㄴ, ㄹ", "ㄱ, ㄴ, ㄹ"], "a": 3, "e": "ㄱ(O) 기존 fc의 입력 크기를 그대로 가져와요. ㄴ(O) 새 fc도 model.parameters()에 포함되니까요. ㄷ(X) ImageNet 사전학습 모델이니 ImageNet mean/std에 맞춰야 해요. ㄹ(O) 전부 얼린 '다음에' fc를 새로 만들어서 fc만 requires_grad=True예요."},
+{"t": "w3", "q": "MNIST 학습에 아래 전처리를 썼습니다. 옳은 것만 고른 것은?", "c": "train_tf = transforms.Compose([\n    transforms.RandomHorizontalFlip(),\n    transforms.ToTensor(),\n    transforms.Normalize((0.5,), (0.5,))])\ntest_tf = train_tf", "l": ["test_tf에도 RandomHorizontalFlip이 들어가서 평가 결과가 실행마다 달라질 수 있다", "손글씨 숫자에 좌우 반전은 항상 안전한 증강이다", "증강은 훈련 데이터를 다양하게 만들어 과적합을 줄인다", "Normalize는 ToTensor보다 앞에 와야 한다"], "o": ["ㄱ, ㄷ", "ㄷ, ㄹ", "ㄱ, ㄹ", "ㄱ, ㄷ, ㄹ"], "a": 0, "e": "ㄱ(O) test_tf = train_tf라 무작위 증강이 그대로 따라가요. 평가용은 따로 만들어야 해요. ㄴ(X) 2, 3, 7 같은 숫자는 뒤집으면 다른 모양이 돼요. 데이터에 맞는 증강을 골라야 해요. ㄷ(O) 같은 그림도 조금씩 달라 보이니 외우기 어려워져요. ㄹ(X) Normalize는 텐서를 받아요. ToTensor 다음이 맞아요."},
+{"t": "w4", "q": "전이학습 동결 전략에 대한 설명으로 옳은 것만 고른 것은?", "w": 1, "l": ["Full Fine-tuning은 사전학습된 백본을 초기화하고 처음부터 학습한다", "데이터가 많고 도메인이 비슷하면 Full Fine-tuning을 고려할 수 있다", "데이터가 중간이고 도메인이 비슷하면 Partial Fine-tuning + 차등 학습률을 쓴다", "데이터가 아주 적으면 Full Freeze로 Head만 학습하는 게 과적합 위험이 적다"], "o": ["ㄱ, ㄷ, ㄹ", "ㄷ, ㄹ", "ㄴ, ㄷ, ㄹ", "ㄴ, ㄷ"], "a": 2, "e": "ㄱ(X) 사전학습 가중치에서 '출발'해서 전체를 다시 학습하는 거예요. 초기화하면 사전학습 의미가 없어요. ㄴ(O) 데이터가 충분하면 전체를 풀어도 과적합 걱정이 덜해요. ㄷ(O) 요약본 상황별 가이드 그대로예요. ㄹ(O) 학습할 파라미터가 적을수록 적은 데이터로도 버텨요."},
+{"t": "w4", "q": "차등 학습률과 점진적 해제에 대한 설명으로 옳은 것만 고른 것은?", "l": ["얼린 층은 기울기를 계산하지 않아서 학습 속도와 메모리에 이득이 있다", "PyTorch에선 옵티마이저에 파라미터 그룹별로 lr을 따로 넣어 구현한다", "Gradual Unfreezing은 입력 쪽(앞쪽) 층부터 먼저 푼다", "차등 학습률은 백본은 낮게, 새 Head는 높게 준다"], "o": ["ㄱ, ㄴ, ㄷ", "ㄴ, ㄷ, ㄹ", "ㄴ, ㄹ", "ㄱ, ㄴ, ㄹ"], "a": 3, "e": "ㄱ(O) requires_grad=False면 그 층 파라미터의 기울기를 안 구해요. ㄴ(O) [{'params': 백본, 'lr': 1e-4}, {'params': head, 'lr': 1e-3}] 식이에요. ㄷ(X) 출력 쪽(뒤쪽) 층부터 하나씩 풀어요. 앞쪽은 일반적인 특징이라 가장 늦게. ㄹ(O) 배운 특징은 보존하고 새 층은 빨리 적응시키려고요."},
+{"t": "w4", "q": "<code>ImageFolder</code>와 전처리에 대한 설명으로 옳은 것만 고른 것은?", "w": 1, "l": ["dataset.class_to_idx로 클래스 이름과 번호를 확인할 수 있다", "폴더 이름이 클래스가 되고, 이름순으로 번호가 붙는다", "훈련용 RandomResizedCrop은 검증에도 그대로 쓰는 게 좋다", "검증 전처리는 Resize(256) → CenterCrop(224) → ToTensor → Normalize 순서가 일반적이다"], "o": ["ㄱ, ㄴ, ㄹ", "ㄴ, ㄷ, ㄹ", "ㄱ, ㄴ", "ㄱ, ㄷ, ㄹ"], "a": 0, "e": "ㄱ(O) {'ants': 0, 'bees': 1}처럼 나와요. ㄴ(O) ants/, bees/면 ants = 0, bees = 1. ㄷ(X) 검증은 매번 같은 조건이어야 해서 Random 없이 Resize(256) → CenterCrop(224). ㄹ(O) 크기 맞추고 가운데 자르고 텐서로 바꾸고 정규화."},
+{"t": "w4", "q": "자연어 처리(17차시)에 대한 설명으로 옳은 것만 고른 것은?", "l": ["Transformer는 단어를 순서대로 하나씩 처리해서 병렬 계산이 어렵다", "GRU는 LSTM보다 게이트가 많아 구조가 더 복잡하다", "전처리 순서는 토큰화 → 정수 인코딩 → 패딩 → 임베딩이다", "LSTM의 망각 게이트는 이전 셀 상태를 얼마나 유지하고 버릴지 정한다"], "o": ["ㄴ, ㄷ, ㄹ", "ㄷ, ㄹ", "ㄴ, ㄹ", "ㄴ, ㄷ"], "a": 1, "e": "ㄱ(X) 그건 RNN 얘기예요. Transformer는 어텐션으로 한꺼번에 봐서 병렬화가 쉬워요. ㄴ(X) GRU는 게이트 2개(리셋·업데이트)로 LSTM(3개)보다 단순해요. ㄷ(O) 쪼개고, 번호 붙이고, 길이 맞추고, 벡터로. ㄹ(O) 게이트 이름 그대로 '망각' 담당."},
+{"t": "ai", "q": "아래 MNIST 분류 코드에 대한 설명으로 옳은 것만 고른 것은?", "c": "train_loader = DataLoader(train_ds, batch_size=64, shuffle=True)\nmodel = nn.Sequential(\n    nn.Flatten(),\n    nn.Linear(784, 128), nn.ReLU(),\n    nn.Linear(128, 10))", "l": ["마지막 Linear의 출력 10은 클래스 수다", "nn.Flatten()이 (64, 1, 28, 28) 입력을 (64, 784)로 펴 준다", "ReLU를 빼면 Linear가 두 개여도 선형 변환 하나와 같아진다", "테스트 로더도 shuffle=True여야 정확도가 정확하게 나온다"], "o": ["ㄴ, ㄷ", "ㄱ, ㄴ", "ㄱ, ㄴ, ㄹ", "ㄱ, ㄴ, ㄷ"], "a": 3, "e": "ㄱ(O) 숫자 0~9, 10개 클래스. ㄴ(O) 배치 차원은 두고 나머지를 한 줄로 펴요. ㄷ(O) 선형 × 선형은 선형이에요. 비선형 활성화가 있어야 층을 쌓는 의미가 있어요. ㄹ(X) 섞든 안 섞든 정확도는 같아요. 평가는 보통 shuffle=False."},
+{"t": "ai", "q": "<code>model.train()</code> / <code>model.eval()</code>에 대한 설명으로 옳은 것만 고른 것은?", "l": ["train 모드의 BatchNorm에 (1, C, 1, 1) 입력을 넣으면 에러가 난다", "torch.no_grad()만 써도 Dropout은 꺼진다", "평가 후 다시 학습할 땐 model.train()을 다시 불러야 한다", "model.eval()은 Dropout을 끄고, BatchNorm은 저장된 running 통계를 쓰게 한다"], "o": ["ㄱ, ㄹ", "ㄷ, ㄹ", "ㄱ, ㄷ, ㄹ", "ㄴ, ㄷ, ㄹ"], "a": 2, "e": "ㄱ(O) 채널마다 값이 1개라 분산을 못 구해요. ㄴ(X) no_grad는 기울기 계산만 꺼요. 층 동작 모드는 eval()이 바꿔요. ㄷ(O) eval 상태로 학습하면 Dropout이 꺼진 채로 학습돼요. ㄹ(O) 평가 모드의 핵심 두 가지예요."},
+{"t": "ai4", "q": "AI 기초반 Day 09~10 내용으로 옳은 것만 고른 것은?", "l": ["requires_grad=False로 얼려도 train 모드면 BatchNorm의 running 통계는 바뀐다", "CSV 라벨 파일을 쓰는 커스텀 Dataset도 ImageFolder처럼 폴더 이름으로 라벨을 정한다", "AdaptiveAvgPool2d((1, 1))은 입력 크기와 상관없이 출력 크기를 고정해서 fc에 연결할 수 있게 한다", "커스텀 Dataset은 __len__과 __getitem__을 구현해야 한다"], "o": ["ㄷ, ㄹ", "ㄱ, ㄷ, ㄹ", "ㄱ, ㄷ", "ㄱ, ㄹ"], "a": 1, "e": "ㄱ(O) running 통계는 기울기가 아니라 train 모드에서 누적되는 값이에요. ㄴ(X) 커스텀 Dataset은 __getitem__에서 CSV를 읽어 라벨을 직접 정해요. ㄷ(O) 괄호 안 숫자는 출력 크기예요. ㄹ(O) DataLoader가 '몇 개야?', 'i번째 줘' 두 가지만 물어봐요."},
+{"t": "bo", "q": "보충 06의 VGG 전이학습 코드입니다. 옳은 것만 고른 것은?", "c": "model = models.vgg16(weights=models.VGG16_Weights.IMAGENET1K_V1)\nfor p in model.features.parameters():\n    p.requires_grad = False\nmodel.classifier[6] = nn.Linear(4096, 2)", "l": ["classifier의 FC6, FC7도 함께 학습된다", "VGG의 특징은 첫 층에 11×11 같은 큰 필터를 써서 넓게 보는 것이다", "합성곱 부분(features)은 학습되지 않는다", "마지막 층만 학습하려면 model.parameters() 전체를 먼저 얼리고 교체한다"], "o": ["ㄱ, ㄷ, ㄹ", "ㄱ, ㄴ, ㄹ", "ㄴ, ㄷ, ㄹ", "ㄷ, ㄹ"], "a": 0, "e": "ㄱ(O) 얼린 건 features뿐이라 classifier는 전부 학습돼요. ㄴ(X) 그건 AlexNet이에요. VGG는 3×3 작은 필터를 깊게 쌓아요. ㄷ(O) features 파라미터를 전부 얼렸어요. ㄹ(O) 그러면 새 층만 requires_grad=True로 남아요."},
+{"t": "bo", "q": "보충학습 01~05 내용으로 옳은 것만 고른 것은?", "l": ["ToTensor()는 (H, W, 3) 이미지를 (3, H, W) 텐서로 바꾸고 값을 0~1로 맞춘다", "소프트맥스 출력은 클래스 방향으로 더해도 1이 되지 않는다", "LeNet이 ReLU와 Dropout을 처음 도입했다", "AlexNet은 ReLU와 Dropout으로 깊은 망 학습과 과적합 문제를 줄였다"], "o": ["ㄴ, ㄹ", "ㄷ, ㄹ", "ㄱ, ㄷ, ㄹ", "ㄱ, ㄹ"], "a": 3, "e": "ㄱ(O) PyTorch는 채널이 앞에 오는 (C, H, W) 형식을 써요. ㄴ(X) 확률로 만드는 함수라 합이 1이에요. ㄷ(X) 그건 AlexNet의 특징이에요. LeNet은 시그모이드/tanh 시절. ㄹ(O) ReLU는 기울기 소실 완화, Dropout은 과적합 방지."},
+{"t": "bo4", "q": "ResNet과 GoogLeNet에 대한 설명으로 옳은 것만 고른 것은?", "l": ["Inception은 여러 크기 필터 결과를 원소별로 더해서 합친다", "잔차 블록에서 크기나 채널이 바뀌면 지름길에 1×1 합성곱을 둬서 모양을 맞춘다", "Inception의 1×1 합성곱은 채널을 줄여 연산량을 줄인다", "잔차 연결 F(x) + x 덕분에 층이 깊어져도 기울기가 잘 흐른다"], "o": ["ㄷ, ㄹ", "ㄴ, ㄷ, ㄹ", "ㄱ, ㄴ, ㄹ", "ㄴ, ㄹ"], "a": 1, "e": "ㄱ(X) 더하는 게 아니라 채널 방향으로 이어 붙여요(concat). 더하는 건 ResNet. ㄴ(O) 원소별 덧셈이라 모양이 같아야 해요. ㄷ(O) 큰 커널 앞 병목 역할. ㄹ(O) 지름길로 기울기가 바로 전달돼요."},
+{"t": "bo4", "q": "HOG와 CNN에 대한 설명으로 옳은 것만 고른 것은?", "l": ["HOG의 필터 값도 CNN처럼 역전파로 학습된다", "CNN은 특징 추출부터 분류까지 데이터로 한 번에 학습한다(End-to-end)", "HOG는 블록 단위 정규화로 조명 변화에 강해진다", "HOG는 셀마다 기울기 방향 히스토그램을 만든다"], "o": ["ㄱ, ㄴ, ㄷ", "ㄴ, ㄹ", "ㄴ, ㄷ, ㄹ", "ㄱ, ㄴ, ㄹ"], "a": 2, "e": "ㄱ(X) [−1, 0, 1] 같은 필터는 사람이 정해 둔 거예요(hand-crafted). ㄴ(O) 필터까지 학습하는 게 CNN의 핵심. ㄷ(O) 밝기 차이를 정규화로 눌러 줘요. ㄹ(O) 이름 그대로 Histogram of Oriented Gradients."}
+];
+const S_0104=[["메모리 공유(from_numpy·view) vs 복사(clone), 브로드캐스팅", "3차시 일일 강의 요약 · 텐서와 NumPy 변환·view / 2차시 · 브로드캐스팅"], ["autograd 기본: grad 모양, detach·cpu·numpy, no_grad", "3차시 일일 강의 요약 · 자동 미분 / AI 기초반 Day06 · 3-4"], ["다중분류 학습 루프 점검: CE에 로짓·정수 라벨, zero_grad", "5차시 · 학습 루프 / 9차시 일일 강의 요약 · 다중분류"], ["BCEWithLogitsLoss 입력 형식, 로짓 판정, CE로 바꾸는 법", "8차시 일일 강의 요약 · 이진분류 손실 / AI 기초반 Day04"], ["옵티마이저 인자(weight_decay·momentum), 과적합 신호", "7차시 일일 강의 요약 · 옵티마이저·규제 / 12차시 · 학습 곡선"], ["CNN 클래스 읽기: 입력 채널, Dropout 모드, BN 인자, 로짓 출력", "11·12차시 일일 강의 요약 / AI 기초반 Day07·08"], ["평가 코드 3종 세트: eval(), no_grad(), 샘플 수로 나누기", "12차시 일일 강의 요약 · train()과 eval() / AI 기초반 Day06 · 5-6"], ["전이학습 코드: 얼리기 → 교체 순서, in_features, ImageNet 정규화", "13차시 일일 강의 요약 · 전이학습 / AI 기초반 Day09"], ["Train/Test transform 분리, 변환 순서, 데이터에 맞는 증강", "12차시 일일 강의 요약 · 데이터 증강 / 4주차 요약본 15.2"], ["Full Freeze / Partial FT / Full FT 선택 기준", "4주차 주말과제 · 14차시 / 4주차 요약본 14.1·14.5"], ["차등 학습률(파라미터 그룹), Gradual Unfreezing 방향, 동결 이점", "4주차 요약본 14.2·14.3"], ["ImageFolder 라벨 규칙, Train/Val transform 차이", "4주차 주말과제 · 15차시 / 4주차 요약본 15.1·15.2"], ["NLP 전처리 순서, LSTM·GRU 게이트, RNN vs Transformer", "4주차 요약본 17.2·17.3 / 17차시 일일 강의 요약"], ["MLP 코드 읽기: Flatten, 출력 크기, 활성화 함수 역할, shuffle", "AI 기초반 Day06 · 5-6·6-1"], ["train()/eval() 모드 전환, no_grad와의 차이, BN 배치 통계", "AI 기초반 Day08 · 6·7 / 12차시"], ["커스텀 Dataset, AdaptiveAvgPool, 동결과 BN 통계", "AI 기초반 Day09 · 3-5·7-4 / Day10 · MyDataset"], ["VGG 부분 동결 범위, 마지막 층만 학습하는 법, VGG 구조 특징", "보충강의 06 정리 · PyTorch 구현 / 보충강의 05·06"], ["이미지 텐서 형식, LeNet vs AlexNet, 소프트맥스", "보충강의 01·02 정리 / 보충강의 04·05 정리"], ["ResNet 잔차·투영 지름길, Inception 1×1 병목과 concat", "보충강의 07·08 정리"], ["HOG 구성(셀·블록 정규화), hand-crafted vs learned", "보충강의 03 정리"]];
+const H_0104=["from_numpy와 view는 메모리를 공유해요. clone은?", "NumPy는 GPU도 그래프도 몰라요. detach는 '그래프에서 떼기'지 '복사'가 아니에요.", "CrossEntropyLoss는 '로짓'과 '정수 라벨'을 받아요. 학습 루프 다섯 단계 중 빠진 것도 있어요.", "BCEWithLogitsLoss는 로짓을 받고, 정답은 실수형에 같은 모양이어야 해요.", "검증 손실만 오르는 건 과적합이에요. 더 오래 학습하면 나아질까요?", "Conv2d 첫 인자는 입력 채널, BatchNorm2d 인자는 앞 층 출력 채널이에요.", "len(loader)는 '배치 개수'예요. 맞은 개수는 '샘플 개수'로 세고 있고요.", "사전학습은 ImageNet으로 했어요. 전처리도 그 기준에 맞춰야겠죠?", "Normalize가 받는 건 PIL 이미지일까요, 텐서일까요? 숫자 '3'을 뒤집으면?", "Fine-tuning은 사전학습 가중치에서 출발하는 거예요. 초기화가 맞을까요?", "앞쪽은 선·모서리 같은 일반 특징이라 잘 안 바꿔요. 그럼 어디부터 풀까요?", "검증은 '일관된 평가'가 목적이에요. Random이 들어가도 될까요?", "하나씩 순서대로 처리하는 건 RNN 계열이에요.", "ReLU가 없으면 층 두 개가 사실상 하나가 돼요. shuffle은 학습용 장치예요.", "no_grad = 기울기 끄기, eval = 층 모드 바꾸기.", "폴더 구조가 아니라 CSV로 라벨을 주니까 직접 만든 거예요.", "VGG 하면 떠오르는 필터 크기는?", "ReLU·Dropout은 2012년 AlexNet의 대표 기술이에요.", "ResNet은 '더하기', Inception은?", "CNN은 필터를 배우고, HOG는 필터를 정해 둬요."];
+const H1_0104=["진술마다 '같은 메모리냐, 복사본이냐'만 따지면 돼요.", "GPU 텐서, 그래프, 메모리 세 가지를 나눠서 보세요.", "손실 함수가 뭘 받는지, 루프 필수 단계가 다 있는지 확인하세요.", "out이 확률인지 로짓인지부터 정하세요.", "인자 이름 그대로 해석해 보세요. decay, momentum.", "층 하나하나의 인자가 무슨 뜻인지 짚어 보세요.", "평가 함수에 꼭 있어야 하는 것 두 가지와, 나눗셈 분모를 보세요.", "코드 순서와 사전학습 데이터를 같이 생각하세요.", "훈련용과 평가용 전처리가 같은 객체인 게 문제의 핵심이에요.", "데이터 양이 많을수록 더 많이 풀 수 있어요.", "앞쪽 층은 어떤 특징, 뒤쪽 층은 어떤 특징을 배웠죠?", "ImageFolder는 라벨을 어디서 가져올까요?", "GRU와 LSTM 중 어느 쪽이 '간소화 버전'이었죠?", "층마다 '왜 있는지'를 떠올리세요.", "eval()이 바꾸는 것과 no_grad()가 바꾸는 건 달라요.", "커스텀 Dataset을 왜 따로 만들었는지 떠올려 보세요.", "코드가 얼린 범위가 어디까지인지 보세요.", "LeNet과 AlexNet 중 더 최신 모델은?", "ResNet과 GoogLeNet이 결과를 합치는 방식이 달라요.", "HOG 필터 [−1, 0, 1]은 누가 정했을까요?"];
+const H3_0104=["clone만 복사본이에요. 브로드캐스팅 진술은 맞아요.", "맞는 건 grad 모양, no_grad 진술 두 개예요.", "옵티마이저 얘기만 틀렸어요. 나머지 셋 다 고쳐야 해요.", "시그모이드를 '모델에 추가'하는 진술만 틀렸어요.", "인자 설명 두 개만 맞아요.", "채널 에러, 드롭아웃 진술이 맞아요.", ".item() 얘기만 안 고쳐도 돼요.", "정규화 진술만 틀렸어요.", "test_tf 문제와 증강 목적 진술이 맞아요.", "'초기화' 진술만 틀렸어요.", "푸는 방향 진술만 틀렸어요.", "Random을 검증에 쓰자는 진술만 틀렸어요.", "전처리 순서와 망각 게이트만 맞아요.", "shuffle 진술만 틀렸어요.", "no_grad 진술만 틀렸어요.", "CSV-폴더 진술만 틀렸어요.", "AlexNet이랑 섞인 진술만 틀렸어요.", "ToTensor와 AlexNet 진술만 맞아요.", "Inception '더한다' 진술만 틀렸어요.", "'HOG 필터 학습' 진술만 틀렸어요."];
+const SETS={
+ "1221":{name:"12월 21일 모의 테스트",range:"1주차 1~4차시 · 2주차 5~9차시 · 1·2주차 주말과제 · 보충학습(이미지 데이터) · AI 기초반 Day 01~05",sub:"1·2주차 · 1~9차시 · 주말과제 · 보충학습 · AI 기초반",key:"cvquiz6",T:T_1221,Q:Q_1221,S:S_1221,H:H_1221,H1:H1_1221,H3:H3_1221},
+ "1228":{name:"12월 28일 모의 테스트",range:"1·2주차 1~9차시 복습 · 3주차 10~13차시 · 3주차 주말과제 · 보충학습(LeNet·AlexNet·VGG) · AI 기초반 Day 06~08 · CNN Explainer · 옵티마이저 논문",sub:"1~3주차 · 1~13차시 · 주말과제 · 보충학습 · AI 기초반 · 논문·자료",key:"cvquiz_1228",time:1500,T:T_1228,Q:Q_1228,S:S_1228,H:H_1228,H1:H1_1228,H3:H3_1228},
+ "0104":{name:"1월 4일 모의 테스트",range:"개론 1~4주차 전체(1~17차시) · 1~4주차 주말과제 · AI 기초반 Day 01~10 · 보충학습 01~08 전체 · 20문제, 한 문제에 ㄱ~ㄹ 진술 4개",sub:"1~4주차 · 1~17차시 · AI 기초반 · 보충학습 · 코드 적용",key:"cvquiz_0104b",time:1500,T:T_0104,Q:Q_0104,S:S_0104,H:H_0104,H1:H1_0104,H3:H3_0104}
+};
+let CUR="1221";try{const c=localStorage.getItem("cvset");if(c&&SETS[c]&&SETS[c].ready!==false)CUR=c}catch(e){}
+const SET=SETS[CUR],T=SET.T,Q=SET.Q,S=SET.S,H=SET.H,H1=SET.H1,H3=SET.H3;
+const NQ=Q.length,TL=SET.time||1200,PASS=Math.round(NQ*25/30),MID=Math.round(NQ*20/30),K=NQ/30;
+const mmss=t=>String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0");
+const kmin=t=>{const m=Math.floor(t/60),x=t%60;return m+"분"+(x?" "+x+"초":"")};
+const GT={SS:NQ*100+300,S:NQ*100,A:Math.round(2700*K/100)*100,B:Math.round(2400*K/100)*100,C:Math.round(2100*K/100)*100,D:Math.round(1800*K/100)*100};
+{const g=document.getElementById("gradeList"),pct=n=>Math.round((n/NQ)**3*100)+"%";
+ if(g)g.innerHTML=`<li id="gSS"><span class="tier">SS</span><span>${GT.SS.toLocaleString()}점 이상<small>${NQ}개 전부 + ${kmin(TL/2)} 안에</small></span></li><li id="gS"><span class="tier">S</span><span>${GT.S.toLocaleString()}점 이상<small>${NQ-1}개 이상</small></span></li><li id="gA"><span class="tier">A</span><span>${GT.A.toLocaleString()}점 이상</span></li><li id="gB"><span class="tier">B</span><span>${GT.B.toLocaleString()}점 이상<small>통과선(${PASS}개) 근처</small></span></li><li id="gC"><span class="tier">C</span><span>${GT.C.toLocaleString()}점 이상</span></li><li id="gD"><span class="tier">D</span><span>${GT.D.toLocaleString()}점 이상</span></li><li id="gF"><span class="tier">F</span><span>${GT.D.toLocaleString()}점 미만</span></li>`;
+ const r=document.getElementById("ruleP");if(r)r.textContent=`정답 1개 = 100점. 빨리 풀면 최대 600점 보너스인데, 보너스는 정답률의 세제곱만큼만 줘요. 다 맞히면 100%, ${PASS}개면 ${pct(PASS)}, ${MID}개면 ${pct(MID)}, ${Math.round(NQ/3)}개면 ${pct(Math.round(NQ/3))}. 대충 찍고 빨리 내면 보너스 거의 없음. 힌트에 쓴 코인 1개당 −10점. 코인 충전(◆+5)은 1번에 −100점. ${kmin(TL)} 넘기면 보너스 0.`;
+ const p=document.getElementById("passT");if(p)p.textContent=`${PASS} / ${NQ}`;
+ const gt=document.getElementById("gateTxt");if(gt)gt.textContent=gt.textContent.replace("20분",kmin(TL));
+ ["clock","leftT"].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=mmss(TL)});
+ const c=document.getElementById("cnt");if(c)c.textContent=`0 / ${NQ}`;}
+const HL=i=>[H1[i],H[i],H3[i]];
+const COST=[1,2,3];
+const DIFF={easy:{n:"쉬움",c:30,d:"코인 30개. 힌트 넉넉하게 쓰면서 개념 확인용."},normal:{n:"보통",c:20,d:"코인 20개. 막히는 문제에만 아껴 쓰기."},hard:{n:"어려움",c:15,d:"코인 15개. 상남자 전용. 거의 맨몸으로 풀기."}};
+form.innerHTML=Q.map((x,i)=>`<fieldset class="q" id="q${i+1}"><h3><span class="num">${i+1}</span>${x.q}</h3><p class="tag">${T[x.t]}${x.w?" · 주말과제":""}</p>${x.c?`<pre><code>${x.c.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</code></pre>`:""}${x.l?`<ol class="stm">${x.l.map((t,k)=>`<li><b>${"ㄱㄴㄷㄹ"[k]}.</b> ${t}</li>`).join("")}</ol>`:""}<div class="opts" role="radiogroup">${x.o.map((o,j)=>`<label id="l${i}_${j}"><input type="radio" name="a${i}" id="a${i}_${j}" value="${j}"><span>${L[j]} ${o}</span></label>`).join("")}</div><div class="hintbox" id="hx${i}"><div class="hlist" id="hl${i}"></div><button type="button" class="hbtn" id="hb${i}"></button></div><div class="ex" id="e${i}"></div></fieldset>`).join("");
+cells.innerHTML=Q.map((x,i)=>`<a href="#q${i+1}" id="c${i}" aria-label="${i+1}번"></a>`).join("");
+let st={ans:Array(Q.length).fill(null),start:null,graded:false,used:0,memo:"",hint:[]};
+const pick=()=>Q.map((x,i)=>{const r=form.querySelector(`input[name=a${i}]:checked`);return r?+r.value:null});
+const paint=()=>{$("cnt").textContent=`${st.ans.filter(v=>v!==null).length} / ${Q.length}`;$("stat").textContent=st.graded?"채점 완료":"풀이 중";$("tabRes").setAttribute("aria-disabled",!st.graded);st.ans.forEach((v,i)=>{const c=$("c"+i);c.className=st.graded?(v===Q[i].a?"r":"w"):(v===null?"":"on")})};
+const fmt=s=>{const m=Math.floor(Math.abs(s)/60),n=Math.abs(s)%60;return (s<0?"+":"")+m+":"+String(n).padStart(2,"0")};
+const tick=()=>{const k=$("clock"),lt=$("leftT"),ll=$("leftL"),sb=$("startT");sb.disabled=!!st.start;sb.textContent=st.graded?"채점 완료":st.start?"⏱ 타이머 진행 중":"▶ 타이머 시작";if(!st.start){k.textContent=mmss(TL);lt.textContent=mmss(TL);ll.textContent="남은 시간";lt.classList.remove("over");return}{const u=st.graded?st.used:Math.floor((Date.now()-st.start)/1000),l=TL-u;ll.textContent=st.graded?"걸린 시간":l<0?"초과 시간":"남은 시간";lt.textContent=st.graded?fmt(u):fmt(l);lt.classList.toggle("over",l<0&&!st.graded)}const used=st.graded?st.used:Math.floor((Date.now()-st.start)/1000);const left=TL-used;k.textContent=st.graded?"걸린 시간 "+fmt(used):fmt(left);k.classList.toggle("over",left<0&&!st.graded)};
+setInterval(tick,1000);
+const save=()=>{try{localStorage.setItem(SET.key,JSON.stringify(st))}catch(e){}};
+form.addEventListener("change",()=>{if(st.graded||!st.start)return;st.ans=pick();paint();save();tick()});
+const spent=()=>(st.hl||[]).reduce((a,l)=>a+COST.slice(0,l).reduce((x,y)=>x+y,0),0);
+const REFILL=5,REFPEN=100,RFMAX=10;let rfQ=1;const rfLabel=()=>{const b=$("refillBtn");if(!b)return;delete b.dataset.sure;$("rfQty").textContent=rfQ;$("rfMinus").disabled=rfQ<=1;$("rfPlus").disabled=rfQ>=RFMAX;b.textContent=`◆+${REFILL*rfQ} 충전 (−${REFPEN*rfQ}점)`};const coinsMax=()=>DIFF[st.diff||"normal"].c+REFILL*(st.refill||0);
+const coinsLeft=()=>coinsMax()-spent();
+const showHints=()=>{st.hl=st.hl||Array(Q.length).fill(0);const left=coinsLeft();
+ Q.forEach((x,i)=>{const lv=st.hl[i]||0,b=$("hb"+i),box=$("hl"+i);if(!b)return;
+  box.innerHTML=HL(i).slice(0,lv).map((t,k)=>`<p class="htxt lv${k+1}"><span class="hlv">힌트 ${k+1}</span>${t}</p>`).join("");
+  if(lv>=3||st.graded){b.hidden=true;b.disabled=true}
+  else{const c=COST[lv];b.hidden=false;b.disabled=left<c;b.innerHTML=left<c?`힌트 ${lv+1} · 코인 부족 (◆${c} 필요)`:`힌트 ${lv+1} 열기 · <span class="coin">◆${c}</span>`}});
+ const cl=$("coinLeft");if(cl){cl.textContent=`◆ ${left} / ${coinsMax()}`;cl.classList.toggle("low",left<=2)}
+ const rb=$("refillBtn");if(rb){const can=!!st.start&&!st.graded&&left<3;rb.hidden=!can;$("rfRow").hidden=!can;if(!can){rfQ=1}rfLabel()}
+ const rn=$("refillN");if(rn)rn.textContent=st.refill?`충전 ${st.refill}회 · −${st.refill*REFPEN}점`:"";
+ const dl=$("diffLbl");if(dl)dl.textContent=DIFF[st.diff||"normal"].n;
+ st.hint=st.hl.map((l,i)=>l?i:null).filter(v=>v!==null)};
+form.addEventListener("click",e=>{const b=e.target.closest(".hbtn");if(!b||b.disabled||st.graded)return;const i=+b.id.slice(2);st.hl=st.hl||Array(Q.length).fill(0);const lv=st.hl[i]||0;if(lv>=3)return;const c=COST[lv];if(coinsLeft()<c)return;st.hl[i]=lv+1;showHints();save();const ps=$("hl"+i).querySelectorAll(".htxt");ps[ps.length-1]?.classList.add("new")});
+const calcPts=(sc,used,cs,rf=0)=>{const acc=sc/Q.length,speed=Math.max(0,TL-used)/TL;const bonus=Math.round(600*speed*acc**3);return {base:sc*100,bonus,pen:cs*10,rpen:rf*100,total:Math.max(0,sc*100+bonus-cs*10-rf*100)}};
+const tierOf=(t,sc)=>sc>=NQ&&t>=GT.SS?"SS":sc>=NQ-1&&t>=GT.S?"S":t>=GT.A?"A":t>=GT.B?"B":t>=GT.C?"C":t>=GT.D?"D":"F";
+const TM={SS:"이건 그냥 강사 해도 됨. 할 말이 없네요.",S:"전설 등장. 한두 개 실수만 잡으면 SS.",A:"상위권 맞아요. 조금만 더 하면 S.",B:"나쁘지 않은데요? 틀린 것만 잡으면 A 갑니다.",C:"속도보다 정답이 먼저예요. 약한 단원 복습하고 다시 오세요.",D:"음… 구멍이 꽤 있어요. 해설 정독 필수.",F:"빨리 푸는 건 의미 없어요. 맞혀야 점수 나옵니다. 복습 ㄱㄱ"};
+const markGrade=t=>document.querySelectorAll("#gradeList li").forEach(li=>li.classList.toggle("me",li.id==="g"+t));
+const rankIt=sc=>{const p=calcPts(sc,st.used,spent(),st.refill||0),t=tierOf(p.total,sc);
+ st.rankInfo={...p,tier:t};
+ $("gradeBadge").innerHTML=`<span class="big" aria-label="등급 ${t}">${t}</span><span class="dtag">${DIFF[st.diff||"normal"].n}</span><span class="pts">${p.total.toLocaleString()}점<small>정답 ${p.base} + 시간 ${p.bonus}${p.pen?` − 코인 ${p.pen}`:""}${p.rpen?` − 충전 ${p.rpen}`:""}</small></span>`;
+ $("rankMsg").textContent=TM[t];markGrade(t)};
+const lockUI=()=>{document.body.classList.toggle("locked",!st.start&&!st.graded);$("grade").disabled=!st.start&&!st.graded};
+const matrix=done=>{const cv=$("matrix");if(matchMedia("(prefers-reduced-motion:reduce)").matches){done();return}
+ const cs=getComputedStyle(document.documentElement),V=k=>cs.getPropertyValue(k).trim(),BG=V("--bg"),INK=V("--ink"),AC=V("--ac"),PN=V("--panel"),ON=V("--onac");
+ const dpr=Math.min(devicePixelRatio||1,2),W=innerWidth,H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;const c=cv.getContext("2d");c.scale(dpr,dpr);
+ const fs=Math.max(13,Math.round(Math.min(W,1400)/72)),cw=fs*.62,lh=fs*1.15,cols=Math.ceil(W/cw)+2,rows=Math.ceil(H/lh)+1;
+ const g=Array.from({length:rows},()=>Array.from({length:cols},()=>Math.random()<.5?"0":"1"));
+ const ra=Array.from({length:rows},()=>.12+Math.random()*.35),blk=[];for(let i=0;i<14;i++)blk.push({x:Math.random()*W,y:Math.random()*H,w:120+Math.random()*320,h:lh*(2+Math.floor(Math.random()*6)),dx:(Math.random()-.5)*30});
+ cv.style.background="transparent";cv.style.opacity="0";cv.classList.remove("fade");cv.classList.add("on");
+ const T=1200,FIN=380,FOUT=420;let rev=false,last=-1;const t0=performance.now();const ease=x=>x<.5?2*x*x:1-(-2*x+2)**2/2;
+ const f=now=>{const el=now-t0;c.clearRect(0,0,W,H);
+  const wy=-1,tickN=Math.floor(el/110),step=tickN!==last;last=tickN;
+  cv.style.opacity=el<FIN?ease(el/FIN):el>T-FOUT?ease(Math.max(0,(T-el)/FOUT)):1;
+  if(el>T-FOUT&&!rev){rev=true;done()}
+  c.save();
+  c.fillStyle=BG;c.fillRect(0,0,W,H);
+  c.font=`600 ${fs}px ui-monospace,Consolas,monospace`;c.textBaseline="top";
+  for(let r=0;r<rows;r++){const y=r*lh;if(wy>=0&&y+lh<wy)continue;const shift=r%7===tickN%7?((tickN*37+r*13)%40-20)*.6:0;
+   c.globalAlpha=ra[r];c.fillStyle=INK;let line="";const row=g[r];for(let k=0;k<cols;k++){if(step&&Math.random()<.025)row[k]=row[k]==="0"?"1":"0";line+=row[k]}
+   c.fillText(line,shift-cw,y)}
+  c.globalAlpha=1;
+  blk.forEach(b=>{if(!b.s||step&&Math.random()<.12){b.dx=(Math.random()-.5)*36;b.y=b.s?b.y+(Math.random()-.5)*lh*4:b.y;b.s=Array.from({length:Math.ceil(b.h/lh)},()=>Array.from({length:Math.ceil(b.w/cw)},()=>Math.random()<.5?"0":"1").join(""))}c.globalAlpha=.55;c.fillStyle=BG;c.fillRect(b.x,b.y,b.w,b.h);c.globalAlpha=.9;c.fillStyle=AC;
+   b.s.forEach((s,i)=>c.fillText(s,b.x+b.dx,b.y+i*lh))
+   c.globalAlpha=.35;c.fillRect(b.x+b.dx,b.y,b.w,1);c.fillRect(b.x+b.dx,b.y+b.h,b.w,1)});
+  for(let i=0;i<2;i++){if(step&&Math.random()<.35){c.globalAlpha=.25+Math.random()*.3;c.fillStyle=AC;c.fillRect(0,Math.random()*H,W,1+Math.random()*2)}}
+  c.globalAlpha=1;
+  // center panel in site style
+  const pw=Math.min(420,W-40),ph=148,px=(W-pw)/2,py=(H-ph)/2;
+  c.fillStyle=PN;c.fillRect(px,py,pw,ph);c.strokeStyle=AC;c.lineWidth=1;c.strokeRect(px+.5,py+.5,pw-1,ph-1);
+  c.fillStyle=AC;c.fillRect(px,py,pw,40);c.fillStyle=ON;c.font=`700 18px Rajdhani,"Noto Sans KR",sans-serif`;c.textBaseline="middle";c.fillText("SYSTEM · 문제 불러오는 중",px+14,py+20);
+  const prog=Math.min(1,el/(T-FOUT)),n=12,gap=6,bw=(pw-28-gap*(n-1))/n;
+  for(let i=0;i<n;i++){const bx=px+14+i*(bw+gap),by=py+64;c.strokeStyle=INK;c.globalAlpha=.6;c.strokeRect(bx+.5,by+.5,bw-1,bw>22?22:bw-1);c.globalAlpha=1;if(i/n<prog){c.fillStyle=AC;c.fillRect(bx+3,by+3,bw-6,(bw>22?22:bw-1)-6)}}
+  c.fillStyle=INK;c.font=`600 14px ui-monospace,Consolas,monospace`;c.fillText(prog<1?`LOADING ${String(Math.floor(prog*100)).padStart(3,"0")}%  ${g[0].slice(0,8).join("")}`:"READY · 시작!",px+14,py+120);
+  c.restore();
+  if(wy>=0){c.fillStyle=AC;c.globalAlpha=.9;c.fillRect(0,wy,W,2);c.globalAlpha=.25;c.fillRect(0,wy-10,W,10);c.globalAlpha=1}
+  if(el<T)requestAnimationFrame(f);else{c.clearRect(0,0,W,H);cv.classList.remove("on");cv.style.opacity=""}};
+ requestAnimationFrame(f)};
+document.querySelectorAll("input[name=diff]").forEach(r=>r.addEventListener("change",()=>{if(st.start||st.graded)return;st.diff=r.value;showHints();save()}));
+$("rfMinus").addEventListener("click",()=>{rfQ=Math.max(1,rfQ-1);rfLabel()});$("rfPlus").addEventListener("click",()=>{rfQ=Math.min(RFMAX,rfQ+1);rfLabel()});
+$("refillBtn").addEventListener("click",()=>{const b=$("refillBtn");if(!st.start||st.graded)return;if(!b.dataset.sure){b.dataset.sure="1";b.textContent=`한 번 더 누르면 ◆${REFILL*rfQ} 충전 · 점수 −${REFPEN*rfQ}`;return}delete b.dataset.sure;st.refill=(st.refill||0)+rfQ;rfQ=1;save();showHints()});
+const startQuiz=()=>{if(st.start||st.graded)return;st.diff=(document.querySelector("input[name=diff]:checked")||{}).value||"normal";st.hl=Array(Q.length).fill(0);st.refill=0;showHints();$("gateStart").disabled=true;$("startT").disabled=true;
+ matrix(()=>{st.start=Date.now();save();lockUI();tick();paint();$("gateStart").disabled=false;scrollTo({top:0});const q=$("q1");if(q)q.querySelector("input")?.focus({preventScroll:true})})};
+$("startT").addEventListener("click",startQuiz);$("gateStart").addEventListener("click",startQuiz);
+const HREV={3:{tag:"집중 복습",how:"힌트 3단계 = 거의 답 보고 맞힌 거예요. 틀린 문제랑 똑같이 취급하세요. 볼 자료 다시 읽고, 해설 가리고 처음부터 다시 풀기."},2:{tag:"개념 복습",how:"방향은 잡았는데 혼자 끝까지는 못 간 상태. 개념을 한 줄로 정리하고 볼 자료 해당 부분만 한 번 훑기."},1:{tag:"가볍게 확인",how:"살짝 밀어 주니까 풀었어요. 개념 이름이랑 핵심 한 줄만 다시 확인하면 충분."}};
+const hintRevList=()=>{const hl=st.hl||[];return [3,2,1].map(lv=>({lv,items:Q.map((x,i)=>hl[i]===lv&&st.ans[i]===x.a?i:null).filter(v=>v!==null)})).filter(g=>g.items.length)};
+const grade=()=>{
+ let sc=0;const by={};
+ Q.forEach((x,i)=>{const v=st.ans[i],ok=v===x.a;if(ok)sc++;by[x.t]=by[x.t]||[0,0];by[x.t][1]++;if(ok)by[x.t][0]++;
+  x.o.forEach((_,j)=>{const l=$(`l${i}_${j}`);l.classList.toggle("right",j===x.a);l.classList.toggle("wrong",j===v&&!ok);$(`a${i}_${j}`).disabled=true});
+  $("e"+i).innerHTML=`<b class="${ok?"ok":"no"}">${ok?"정답":"오답"}</b> · 정답 ${L[x.a]}${v===null?" (응답 없음)":""}<br>${x.e}`;
+  $("q"+(i+1)).classList.add("done")});
+ $("score").textContent=`${sc} / ${Q.length}`;
+ $("verdict").textContent=sc>=PASS?"오, 꽤 하시는데요? 틀린 거 해설만 쓱 보고 다음 진도 나가도 됩니다.":sc>=MID?"기본은 잡혀 있어요. 근데 구멍이 좀 보임. 아래 '복습 필요' 단원만 골라서 다시 보고 오세요.":"음… 솔직히 아직 흔들려요. 괜찮아요, 다들 처음엔 그래요. 1~9차시, 주말과제, 보충학습, AI 기초반 자료 한 번만 더 훑고 다시 도전해 봅시다.";
+ $("rows").innerHTML=Object.keys(T).map(k=>{const [c,n]=by[k];const low=c<n;return `<div class="row${low?" low":""}"><span>${T[k]}</span><div class="track"><div class="fill" style="width:${c/n*100}%"></div></div><span>${c}/${n}</span></div>`}).join("");
+ const weak=Object.keys(T).filter(k=>by[k][0]<by[k][1]);
+ $("review").innerHTML=weak.length?weak.map(k=>`<li><b>${T[k]}</b>: ${Q.map((x,i)=>x.t===k&&st.ans[i]!==x.a?`${i+1}번 ${S[i][0]}`:null).filter(Boolean).join(" / ")}</li>`).join(""):"<li>전 단원 다 맞힘. 이 정도면 남한테 설명해 줘도 돼요.</li>";
+ {const gs=hintRevList(),hl=st.hl||[],wh=Q.map((x,i)=>hl[i]&&st.ans[i]!==x.a?i:null).filter(v=>v!==null);
+  $("hintRev").innerHTML=`<h4>힌트 쓰고 맞힌 문제</h4>`+(gs.length?`<p class="hrnote">맞히긴 했지만 힌트를 본 만큼 아직 내 것이 아니에요. 많이 본 문제일수록 위에 있어요.</p>`+gs.map(g=>`<div class="hrg l${g.lv}"><div class="hrt"><b>힌트 ${g.lv}단계 · ${HREV[g.lv].tag}</b><small>${g.items.length}문항</small></div><small>${HREV[g.lv].how}</small><ul>${g.items.map(i=>`<li><a href="#q${i+1}">${i+1}번</a> ${S[i][0]}<br><span>볼 자료: ${S[i][1]}</span></li>`).join("")}</ul></div>`).join(""):`<p class="hrnote">${hl.some(l=>l)?"힌트 쓴 문제는 전부 틀렸어요. 위 '복습 필요' 목록에 들어가 있어요.":"힌트 하나도 안 쓰고 풀었어요. 상남자 인정."}</p>`)+(wh.length?`<p class="hrnote">힌트 보고도 틀린 문제: ${wh.map(i=>`${i+1}번(${hl[i]}단계)`).join(", ")}. 이건 위 복습 목록에서 제일 먼저 보세요.</p>`:"");}
+ showHints();rankIt(sc);$("result").classList.add("show");$("hint").textContent="채점 끝! 결과 보고, 기록도 저장해 두세요. 나중에 '나 이거 틀렸었지' 하고 보면 좋아요.";paint();tick();
+};
+$("grade").addEventListener("click",()=>{
+ st.ans=pick();const miss=st.ans.filter(v=>v===null).length;
+ if(miss&&!$("grade").dataset.sure){$("warn").textContent=`아직 ${miss}문항 남았어요. 진짜 이대로 채점? 그럼 한 번 더 누르세요.`;$("grade").dataset.sure="1";return}
+ $("warn").textContent="";if(!st.start)st.start=Date.now();st.used=Math.floor((Date.now()-st.start)/1000);st.graded=true;save();grade();$("result").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+});
+$("reset").addEventListener("click",()=>{st={ans:Array(Q.length).fill(null),start:null,graded:false,used:0,memo:st.memo,hint:[],hl:Array(Q.length).fill(0),diff:st.diff||"normal",refill:0};showHints();$("rankMsg").textContent="";$("gradeBadge").innerHTML="";markGrade("");$("saveMsg").textContent="";save();form.reset();form.querySelectorAll("input").forEach(e=>e.disabled=false);form.querySelectorAll(".q").forEach(e=>e.classList.remove("done"));form.querySelectorAll("label").forEach(l=>l.classList.remove("right","wrong"));$("result").classList.remove("show");$("hintRev").innerHTML="";$("hint").textContent="보기 골라서 풀면 돼요. 계산 문제는 머리로 하지 말고 메모장 쓰세요. 막히면 힌트 눌러도 돼요. 근데 여러분 같은 상남자라면 힌트 따위 안 보실 거라 믿습니다.";$("warn").textContent="";delete $("grade").dataset.sure;lockUI();paint();tick();scrollTo(0,0)});
+
+const mb=$("memoBtn"),mp=$("memo"),mt=$("memoTxt");
+const memoOpen=o=>{mp.classList.toggle("open",o);mb.setAttribute("aria-expanded",o);if(o)mt.focus();else mb.focus()};
+mb.addEventListener("click",()=>memoOpen(!mp.classList.contains("open")));
+$("memoClose").addEventListener("click",()=>memoOpen(false));
+mp.addEventListener("keydown",e=>{if(e.key==="Escape")memoOpen(false)});
+mt.addEventListener("input",()=>{st.memo=mt.value;save()});
+const pad=n=>String(n).padStart(2,"0");
+const plain=h=>h.replace(/<[^>]+>/g,"").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&");
+const stamp=()=>{const d=new Date();return [d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()),pad(d.getHours())+":"+pad(d.getMinutes())]};
+const buildMd=()=>{
+ const [day,tm]=stamp();let sc=0;const by={};
+ Q.forEach((x,i)=>{by[x.t]=by[x.t]||[0,0];by[x.t][1]++;if(st.ans[i]===x.a){sc++;by[x.t][0]++}});
+ const m=[`# ${SET.name} 기록`,"",`- 날짜: ${day} ${tm}`,`- 난이도: ${DIFF[st.diff||"normal"].n} (코인 ${DIFF[st.diff||"normal"].c}개로 시작)`,`- 점수: ${sc} / ${Q.length}`,`- 걸린 시간: ${fmt(st.used)} (제한 ${mmss(TL)})`,`- 판정: ${$("verdict").textContent}`,...(st.rankInfo?[`- 등급: ${st.rankInfo.tier} (${st.rankInfo.total}점 = 정답 ${st.rankInfo.base} + 시간 보너스 ${st.rankInfo.bonus}${st.rankInfo.pen?` − 코인 ${st.rankInfo.pen}`:""}${st.rankInfo.rpen?` − 충전 ${st.rankInfo.rpen}`:""})`]:[]),"","## 단원별 결과","","| 단원 | 맞힌 수 | 상태 |","|---|---|---|"];
+ Object.keys(T).forEach(k=>{if(!by[k])return;const [c,n]=by[k];m.push(`| ${T[k]} | ${c}/${n} | ${c<n?"복습 필요":"통과"} |`)});
+ const wrong=Q.map((x,i)=>st.ans[i]!==x.a?i+1:null).filter(Boolean);
+ m.push("",`## 틀린 문항`,"",wrong.length?wrong.map(n=>n+"번").join(", "):"없음","","## 공부해야 할 것","");
+ if(!wrong.length)m.push("다 맞혔어요. 공부할 거 없음. 다음 진도 나갑시다.","");
+ else{
+  const order=Object.keys(T).filter(k=>by[k]&&by[k][0]<by[k][1]).sort((a,b)=>(by[a][0]/by[a][1])-(by[b][0]/by[b][1]));
+  m.push("제일 많이 틀린 단원부터 줄 세워 놨어요. 하나씩 체크하면서 부숴 봅시다.","");
+  order.forEach(k=>{m.push(`### ${T[k]} (${by[k][0]}/${by[k][1]})`,"");
+   Q.forEach((x,i)=>{if(x.t===k&&st.ans[i]!==x.a)m.push(`- [ ] ${S[i][0]} (${i+1}번)`,`  - 볼 자료: ${S[i][1]}`)});m.push("")});
+  m.push("### 복습 순서","","1. 위 체크리스트 자료 다시 읽고, 개념을 딱 한 줄로 정리해 보기 (한 줄로 안 되면 아직 모르는 거예요)","2. 틀린 문제는 해설 가리고 다시 풀어 보기","3. 계산 문제는 메모장에 풀이 과정 직접 써 보기. 눈으로만 보면 다 아는 것 같거든요","4. 하루 자고 퀴즈 다시 풀기. 같은 데서 또 틀리면 그게 진짜 약점이에요","");
+ }
+ {const gs=hintRevList();m.push("## 힌트 쓰고 맞힌 문제 (복습 강도)","");
+  if(!gs.length)m.push((st.hl||[]).some(l=>l)?"힌트 쓴 문제는 전부 틀렸어요. 위 '공부해야 할 것'에 들어가 있어요.":"힌트 하나도 안 쓰고 풀었어요. 따로 복습할 거 없음.","");
+  else{m.push("맞히긴 했지만 힌트를 본 만큼 아직 내 것이 아니에요. 힌트를 많이 본 문제부터 복습하세요.","");
+   gs.forEach(g=>{m.push(`### 힌트 ${g.lv}단계 · ${HREV[g.lv].tag} (${g.items.length}문항)`,"",`> ${HREV[g.lv].how}`,"");g.items.forEach(i=>m.push(`- [ ] ${S[i][0]} (${i+1}번)`,`  - 볼 자료: ${S[i][1]}`));m.push("")})}
+  const wh=Q.map((x,i)=>(st.hl||[])[i]&&st.ans[i]!==x.a?`${i+1}번(${st.hl[i]}단계)`:null).filter(Boolean);if(wh.length)m.push(`힌트 보고도 틀린 문제: ${wh.join(", ")}. '공부해야 할 것'에서 제일 먼저 보세요.`,"");}
+ m.push("## 힌트 사용","",`- 난이도: ${DIFF[st.diff||"normal"].n} (코인 ${DIFF[st.diff||"normal"].c}개)`,`- 쓴 코인: ${spent()}개 / 남은 코인: ${coinsLeft()}개`,`- 코인 충전: ${st.refill?`${st.refill}회 (+${st.refill*REFILL}개, −${st.refill*REFPEN}점)`:"안 함"}`,`- 힌트 본 문항: ${(st.hl||[]).some(l=>l)?(st.hl.map((l,i)=>l?`${i+1}번(${l}단계)`:null).filter(Boolean).join(", ")):"없음"}`,"");
+ m.push("## 문항별 기록","");
+ Q.forEach((x,i)=>{const v=st.ans[i],ok=v===x.a;
+  m.push(`### ${i+1}. ${ok?"✅":"❌"} ${plain(x.q)}`,"",`*${T[x.t]}${x.w?" · 주말과제":""}*`,"");
+  if(x.c)m.push("```python",x.c,"```","");
+  if(x.l)m.push(...x.l.map((t,k)=>`> ${"ㄱㄴㄷㄹ"[k]}. ${plain(t)}`),"");
+  x.o.forEach((o,j)=>m.push(`- ${L[j]} ${o}${j===x.a?" **(정답)**":""}${j===v&&!ok?" ← 내 답":""}`));
+  m.push("",`- 내 답: ${v===null?"응답 없음":L[v]} / 정답: ${L[x.a]}${(st.hl||[])[i]?` (힌트 ${st.hl[i]}단계까지 봄)`:""}`,...HL(i).map((t,k)=>`- 힌트 ${k+1}: ${t}`),`- 해설: ${plain(x.e)}`,`- 핵심 개념: ${S[i][0]}`,`- 볼 자료: ${S[i][1]}`,"")});
+ m.push("## 메모","",st.memo.trim()?st.memo:"(메모 없음)","");
+ {const ch=(window.calcHist?window.calcHist():[]).slice(0,20);m.push("## 계산기 기록 (최근 20개)","",ch.length?ch.map(x=>`- \`${x.ex}\` = **${x.res}**`).join("\n"):"(기록 없음)","")}
+ return m.join("\n");
+};
+const msg=t=>{$("saveMsg").textContent=t};
+let dl=null;
+(async()=>{try{dl=await window.claude?.use?.("downloads")}catch(e){dl=null}if(dl)$("saveMd").hidden=false})();
+$("saveMd").addEventListener("click",async()=>{if(!dl)return;const [day,tm]=stamp();
+ try{await dl.save({filename:`복습퀴즈_기록_${day}_${tm.replace(":","")}.md`,data:buildMd()});msg("저장 완료!")}
+ catch(e){const c=e&&e.code;msg(c==="declined"?"저장 취소했어요.":c==="rate_limited"?"잠깐 있다가 다시 눌러 보세요.":"여기선 파일 저장이 안 돼요. 대신 '기록 복사' 눌러서 붙여 넣으세요.");if(c==="unavailable"||c==="host_unavailable"||c==="not_granted")$("saveMd").hidden=true}});
+$("copyMd").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(buildMd());msg("복사 완료! 아무 데나 붙여 넣으세요.")}catch(e){msg("복사 실패… 다시 한 번 눌러 보세요.")}});
+(()=>{const sp=document.getElementById("setPick");document.getElementById("setName").textContent=SET.name;document.getElementById("setSub").textContent=SET.sub;
+sp.innerHTML=Object.entries(SETS).map(([k,s])=>`<button type="button" class="setb${k===CUR?" on":""}" data-k="${k}" ${s.ready===false?"disabled":""} aria-pressed="${k===CUR}"><span class="sn">${s.name}${s.ready===false?" · 준비 중":k===CUR?" · 선택됨":""}</span><span class="sr">범위: ${s.range}</span></button>`).join("");
+sp.addEventListener("click",e=>{const b=e.target.closest(".setb");if(!b||b.disabled||b.dataset.k===CUR)return;try{localStorage.setItem("cvset",b.dataset.k)}catch(_){}location.reload()})})();
+const boot=d=>{if(d&&Array.isArray(d.ans))st=d;st.memo=st.memo||"";st.hint=st.hint||[];st.hl=st.hl||Array(Q.length).fill(0);st.diff=st.diff||"normal";{const r=document.querySelector(`input[name=diff][value=${st.diff}]`);if(r)r.checked=true}showHints();$("memoTxt").value=st.memo;st.ans.forEach((v,i)=>{if(v!==null){const r=$(`a${i}_${v}`);if(r)r.checked=true}});lockUI();paint();tick();if(st.graded)grade()};
+let init=null;try{init=JSON.parse(localStorage.getItem(SET.key))}catch(e){}
+const h=window.claude?.hot;
+if(h){h.snapshot(()=>st);h.ready(d=>boot(d&&d.ans?d:init))}else boot(init);
+addEventListener("claude:export",e=>e.detail.setRows("#quiz",Q.map((x,i)=>({"번호":i+1,"단원":T[x.t],"문제":x.q.replace(/<[^>]+>/g,""),"보기":x.o.map((o,j)=>L[j]+" "+o).join(" / "),"정답":L[x.a],"해설":x.e.replace(/<[^>]+>/g,""),"내 답":st.ans[i]===null?"":L[st.ans[i]]}))));
+}
+(()=>{const b=document.getElementById("themeBtn"),r=document.documentElement;const set=d=>{r.classList.toggle("dark",d);b.textContent=d?"라이트":"다크";b.setAttribute("aria-label",d?"라이트 모드로 전환":"다크 모드로 전환");try{localStorage.setItem("cvtheme",d?"dark":"light")}catch(e){}};let d=false;try{d=localStorage.getItem("cvtheme")==="dark"}catch(e){}set(d);b.onclick=()=>set(!r.classList.contains("dark"))})();
+const winDrag=(id,key)=>{const mp=document.getElementById(id),hd=mp.querySelector("header");let sx,sy,ox,oy,on=false;
+const clamp=(x,y)=>[Math.min(Math.max(0,x),Math.max(0,innerWidth-mp.offsetWidth)),Math.min(Math.max(0,y),Math.max(0,innerHeight-mp.offsetHeight))];
+const place=(x,y)=>{[x,y]=clamp(x,y);Object.assign(mp.style,{left:x+"px",top:y+"px",right:"auto",bottom:"auto"});return [x,y]};
+try{const p=JSON.parse(localStorage.getItem(key)||"null");if(p){const fix=()=>{if(mp.classList.contains("open")){mp.style.width=Math.min(p.w,innerWidth-16)+"px";mp.style.height=Math.min(p.h,innerHeight-16)+"px";place(p.x,p.y);obs.disconnect()}};const obs=new MutationObserver(fix);obs.observe(mp,{attributes:true,attributeFilter:["class"]});fix()}}catch(e){}
+const keep=()=>{try{const r=mp.getBoundingClientRect();localStorage.setItem(key,JSON.stringify({x:r.left,y:r.top,w:r.width,h:r.height}))}catch(e){}};
+hd.addEventListener("pointerdown",e=>{if(e.target.closest("button")||e.button!==0)return;const r=mp.getBoundingClientRect();mp.style.width=r.width+"px";mp.style.height=r.height+"px";sx=e.clientX;sy=e.clientY;ox=r.left;oy=r.top;on=true;mp.classList.add("drag");hd.setPointerCapture(e.pointerId);e.preventDefault()});
+hd.addEventListener("pointermove",e=>{if(on)place(ox+e.clientX-sx,oy+e.clientY-sy)});
+const end=()=>{if(!on)return;on=false;mp.classList.remove("drag");keep()};
+hd.addEventListener("pointerup",end);hd.addEventListener("pointercancel",end);
+window.ResizeObserver&&new ResizeObserver(()=>{if(mp.classList.contains("open")&&mp.style.left)keep()}).observe(mp);
+addEventListener("resize",()=>{if(mp.style.left){const r=mp.getBoundingClientRect();place(r.left,r.top)}});
+hd.addEventListener("dblclick",e=>{if(e.target.closest("button"))return;mp.removeAttribute("style");try{localStorage.removeItem(key)}catch(_){}});
+};
+const winResize=(id,key)=>{const mp=document.getElementById(id);const MW=260,MH=200;
+mp.querySelectorAll(".rz").forEach(g=>{let s=null;
+g.addEventListener("pointerdown",e=>{if(e.button!==0)return;const r=mp.getBoundingClientRect();s={x:e.clientX,y:e.clientY,l:r.left,t:r.top,w:r.width,h:r.height,d:g.dataset.d};Object.assign(mp.style,{left:r.left+"px",top:r.top+"px",width:r.width+"px",height:r.height+"px",right:"auto",bottom:"auto"});mp.classList.add("drag");g.setPointerCapture(e.pointerId);e.preventDefault()});
+g.addEventListener("pointermove",e=>{if(!s)return;const dx=e.clientX-s.x,dy=e.clientY-s.y;let {l,t,w,h}=s;
+if(s.d.includes("e"))w=Math.min(Math.max(MW,s.w+dx),innerWidth-l);
+if(s.d.includes("s"))h=Math.min(Math.max(MH,s.h+dy),innerHeight-t);
+if(s.d.includes("w")){w=Math.max(MW,Math.min(s.w-dx,s.l+s.w));l=s.l+s.w-w}
+if(s.d.includes("n")){h=Math.max(MH,Math.min(s.h-dy,s.t+s.h));t=s.t+s.h-h}
+Object.assign(mp.style,{left:l+"px",top:t+"px",width:w+"px",height:h+"px"})});
+const end=()=>{if(!s)return;s=null;mp.classList.remove("drag");try{const r=mp.getBoundingClientRect();localStorage.setItem(key,JSON.stringify({x:r.left,y:r.top,w:r.width,h:r.height}))}catch(_){}};
+g.addEventListener("pointerup",end);g.addEventListener("pointercancel",end)})};
+[["memo","cvmemopos"],["calc","cvcalcpos"]].forEach(([i,k])=>{winDrag(i,k);winResize(i,k);document.getElementById(i).addEventListener("pointerdown",()=>{document.querySelectorAll("#memo,#calc").forEach(w=>w.classList.toggle("front",w.id===i))},true)});
+(()=>{const $=i=>document.getElementById(i),cw=$("calc"),cb=$("calcBtn"),ex=$("cExpr"),out=$("cRes"),hl=$("cHist");
+let hist=[];try{hist=JSON.parse(localStorage.getItem("cvcalc")||"[]")}catch(e){}
+const saveH=()=>{try{localStorage.setItem("cvcalc",JSON.stringify(hist.slice(0,40)))}catch(e){}};
+const F={sqrt:Math.sqrt,ln:Math.log,log:Math.log10,exp:Math.exp,abs:Math.abs,sin:Math.sin,cos:Math.cos,tan:Math.tan,round:Math.round};
+const C={π:Math.PI,pi:Math.PI,e:Math.E};
+const calc=src=>{const s=src.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-").replace(/,/g,"");
+ const tk=[];let i=0;while(i<s.length){const c=s[i];if(/\s/.test(c)){i++;continue}
+  const m=s.slice(i).match(/^(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/i);if(m&&!(m[2]===undefined&&false)){tk.push({t:"n",v:parseFloat(m[0])});i+=m[0].length;continue}
+  const w=s.slice(i).match(/^(π|[a-z]+)/i);if(w){tk.push({t:"id",v:w[0].toLowerCase()});i+=w[0].length;continue}
+  if("+-*/^()%".includes(c)){tk.push({t:c});i++;continue}throw "알 수 없는 문자: "+c}
+ let p=0;const pk=()=>tk[p],nx=()=>tk[p++];
+ const prim=()=>{const t=nx();if(!t)throw "식이 덜 끝났어요";
+  if(t.t==="n")return t.v;
+  if(t.t==="("){const v=add();if(!pk()||pk().t!==")")throw "괄호가 안 닫혔어요";p++;return v}
+  if(t.t==="id"){if(t.v in F){if(!pk()||pk().t!=="(")throw t.v+" 뒤에 ( 가 필요해요";p++;const v=add();if(!pk()||pk().t!==")")throw "괄호가 안 닫혔어요";p++;return F[t.v](v)}
+   if(t.v in C)return C[t.v];throw "모르는 이름: "+t.v}
+  throw "식이 이상해요"};
+ const post=()=>{let v=prim();while(pk()&&pk().t==="%"){p++;v=v/100}while(pk()&&(pk().t==="n"||pk().t==="("||pk().t==="id")){v*=prim()}return v};
+ const pow=()=>{const b=post();if(pk()&&pk().t==="^"){p++;return Math.pow(b,unary())}return b};
+ const unary=()=>{if(pk()&&(pk().t==="-"||pk().t==="+")){const n=nx();const v=unary();return n.t==="-"?-v:v}return pow()};
+ const mul=()=>{let v=unary();while(pk()&&(pk().t==="*"||pk().t==="/")){const o=nx().t,r=unary();v=o==="*"?v*r:v/r}return v};
+ const add=()=>{let v=mul();while(pk()&&(pk().t==="+"||pk().t==="-")){const o=nx().t,r=mul();v=o==="+"?v+r:v-r}return v};
+ if(!tk.length)return null;const v=add();if(p<tk.length)throw "식이 이상해요";if(!isFinite(v))throw "계산할 수 없어요 (0으로 나누기?)";return v};
+const fmtN=v=>{if(v===null)return "0";const r=Math.abs(v)>=1e12||(Math.abs(v)<1e-6&&v!==0)?v.toExponential(6):String(+v.toPrecision(12));return r};
+const live=()=>{out.classList.remove("err");try{const v=calc(ex.value);out.textContent=v===null?"0":"= "+fmtN(v)}catch(e){out.textContent="…"}};
+const draw=()=>{hl.innerHTML=hist.length?hist.map((h,i)=>`<li data-i="${i}" title="다시 불러오기"><span>${h.ex.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}</span><b>${h.res}</b></li>`).join(""):'<li class="empty">아직 계산 기록 없음</li>'};
+const run=()=>{try{const v=calc(ex.value);if(v===null)return;const r=fmtN(v);out.classList.remove("err");out.textContent="= "+r;hist.unshift({ex:ex.value,res:r});hist=hist.slice(0,40);saveH();draw();ex.value=r;ex.select()}catch(e){out.classList.add("err");out.textContent=String(e)}};
+const ins=v=>{const a=ex.selectionStart??ex.value.length,b=ex.selectionEnd??a;ex.value=ex.value.slice(0,a)+v+ex.value.slice(b);const c=a+v.length;ex.focus();ex.setSelectionRange(c,c);live()};
+cw.querySelectorAll(".k").forEach(k=>k.addEventListener("click",()=>{const t=k.dataset.t,v=k.dataset.v;
+ if(t==="clr"){ex.value="";live();ex.focus()}else if(t==="bs"){const a=ex.selectionStart,b=ex.selectionEnd;if(a!==b){ex.value=ex.value.slice(0,a)+ex.value.slice(b);ex.setSelectionRange(a,a)}else if(a>0){ex.value=ex.value.slice(0,a-1)+ex.value.slice(a);ex.setSelectionRange(a-1,a-1)}ex.focus();live()}
+ else if(t==="eq")run();else ins(v)}));
+ex.addEventListener("input",live);ex.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();run()}else if(e.key==="Escape"){open(false)}});
+hl.addEventListener("click",e=>{const li=e.target.closest("li[data-i]");if(!li)return;ex.value=hist[+li.dataset.i].ex;ex.focus();live()});
+$("cToMemo").addEventListener("click",()=>{const mt=$("memoTxt");const last=hist[0];const line=last?`${last.ex} = ${last.res}`:ex.value;if(!line)return;mt.value=(mt.value&&!mt.value.endsWith("\n")?mt.value+"\n":mt.value)+line+"\n";mt.dispatchEvent(new Event("input"));const b=$("cToMemo");b.textContent="붙였어요!";setTimeout(()=>b.textContent="메모장에 붙이기",1200)});
+const open=o=>{cw.classList.toggle("open",o);cb.setAttribute("aria-expanded",o);if(o){document.querySelectorAll("#memo,#calc").forEach(w=>w.classList.toggle("front",w===cw));ex.focus()}else cb.focus()};
+cb.addEventListener("click",()=>open(!cw.classList.contains("open")));$("calcClose").addEventListener("click",()=>open(false));
+window.calcHist=()=>hist;draw();live()})();
+</script>
+<canvas id="matrix" aria-hidden="true"></canvas>
+</body>
+</html>
